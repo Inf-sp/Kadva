@@ -1,39 +1,92 @@
 <script>
-  import Logo from "../images/Logo.svg";
-  import SearchLogo from "../images/search.svg";
-  // import Photoblock1 from "../images/photoblock1.png";
-  // import Photoblock2 from "../images/photoblock2.png";
-  // import Photoblock3 from "../images/photoblock3.png";
-  // import Photoblock4 from "../images/photoblock4.png";
-  import Boschlogo from "../images/Boschlogo.png";
-  import BackgroundVideo from "../video/fon.mp4";
+  import logo from "../images/logo.svg";
+  import searchlogo from "../images/search.svg";
+  import cartlogo from "../images/cart.svg";
+  import logowhite from "../images/logowhite.svg";
+
+  let isBurgerMenuOpen = false;
+
+  function toggleBurgerMenu() {
+    isBurgerMenuOpen = !isBurgerMenuOpen;
+    const logoTop = document.querySelector(".logo-top");
+    const burgerMenuButton = document.querySelector(".burger-menu-button");
+    if (isBurgerMenuOpen) {
+      logoTop.style.background =
+        "linear-gradient(90deg, #e62a33 0%, #e41616 58%, #c12127 85%, #aa2022 100%)";
+        burgerMenuButton.style.background = "black";
+        burgerMenuButton.style.outline = "22px solid black";
+      } else {
+      logoTop.style.background = "";
+      burgerMenuButton.style.background = "";
+      burgerMenuButton.style.outline = "";
+    }
+  }
 </script>
 
-<nav class="main-desktop">
-  <div class="logo-top">
-    <img src={Logo} alt="Logo" class="Logo" />
-    <img src={SearchLogo} alt="SearchLogo" class="SearchLogo" />
+<div class="main-desktop">
+  <nav class="logo-top">
+    <img src={logo} alt="logo" class="logo" />
+    <img src={logowhite} alt="logowhite" class="logowhite" />
+    
+    <div class="logo-searchcart">
+      <img src={searchlogo} alt="searchlogo" class="searchlogo" />
+      <img src={cartlogo} alt="cartlogo" class="cartlogo" />
+    </div>
+  </nav>
+  <!-- Burger menu for mobile version -->
+  <nav class="burger-menu">
+    <button on:click={toggleBurgerMenu} class="burger-menu-button">
+      {#if isBurgerMenuOpen}
+        ✕
+      {:else}
+        ☰
+      {/if}
+    </button>
+    <ul style="display: {isBurgerMenuOpen ? 'block' : 'none'};">
+      <li>Магазин</li>
+      <li>Сервис</li>
+      <li>Контакты</li>
+    </ul>
+  </nav>
+
+  <div class="button-row">
+    <button class="button-main">Магазин</button>
+    <button class="button-main">Сервис</button>
+    <button class="button-main">Контакты</button>
   </div>
-  <div class="row">
-    <button class="button">МАГАЗИН</button>
-    <button class="button">СЕРВИС</button>
-    <button class="button">КОНТАКТЫ</button>
-  </div>
-</nav>
+</div>
 
 <div class="info">
-  <h3 class="textred">О нас</h3>
-  <h2 class="textbold">«К2-СПЕЦТЕХ»</h2>
-  <p class="textnormal">
-    Наши запчасти - это гарантия надежности и долгой службы вашей специальной
-    автотехники. Мы проводим плановое и сервисное обслуживание строительной и
-    другой техники. Наши высококвалифицированные специалисты осуществляют ремонт
-    двигателей и трансмиссий в полном соответствии со стандартами
-    производителей. В нашем распоряжении современный техцентр с новейшим
-    оборудованием и инструментами. <br /><br /> В ассортименте запчасти для: китайских,
-    японских, корейских и американских производителей: XCMG, SDLG, XGMA, Lonking,
-    SEM, Shantui, Shacman, HOWO, Hitachi, Hyundai, Cat, Doosan и других.
-  </p>
+  <div class="logo-bottom">
+    <img src={logo} alt="logo" />
+    <div class="phone">
+      <h1 class="textphonebold">8 800 770-00-59</h1>
+      <h2 class="textphonegray">Бесплатно для звонков по РФ</h2>
+    </div>
+  </div>
+  <h3 class="textlinkgray">
+    Политика конфиденциальности <br />
+    Пользовательское соглашение
+  </h3>
+  <div class="logo-bottom">
+    <div>
+      <p class="textgray">
+        Обращаем Ваше внимание на то, что данный интернет-сайт носит
+        исключительно информационный характер <br />и ни при каких условиях не
+        является публичной офертой, определяемой положениями <br />Статьи 437
+        Гражданского кодекса Российской Федерации.
+      </p>
+      <h2 class="textbold">© 2024 ООО «КСТ»</h2>
+    </div>
+    <div class="adress">
+      <h1 class="textphonebold">info@oookst.com<br /></h1>
+      <h2 class="textwhite">
+        <br />
+        Центральный офис: <br />
+        443056 г. Самара, ул. Подшипниковая, д. 8, стр. 2, оф. 215
+      </h2>
+    </div>
+  </div>
 </div>
 
 <style>
@@ -46,19 +99,37 @@
     min-height: 100vh;
   }
 
+  .logowhite{
+    display:none;
+  }
+
   .info {
     background: black;
-    padding: 1% 2%;
+    padding: 1% 3%;
   }
 
   .logo-top {
     display: flex;
-    padding: 1% 2%;
+    padding: 1% 3%;
     justify-content: space-between;
   }
 
-  .SearchLogo {
-    float: right;
+  .logo-searchcart {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-right: 10px;
+  }
+
+  .searchlogo {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .logo-bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
   }
 
   .textbold {
@@ -69,28 +140,62 @@
     word-wrap: break-word;
   }
 
-  .textnormal {
+  .textphonebold {
     color: white;
-    font-size: 12px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 400;
-    word-wrap: break-word;
-    margin: 0;
-  }
-
-  .textred {
-    color: #aa2022;
-    font-size: 12px;
+    font-size: 16px;
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
-    text-transform: uppercase;
     word-wrap: break-word;
-    margin: 0;
+    text-align: right;
+    line-height: 1;
   }
 
-  .button {
+  .textphonegray {
+    color: gray;
+    font-size: 10px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300;
+    word-wrap: break-word;
+    text-align: right;
+    line-height: 1;
+  }
+
+  .textwhite {
+    color: white;
+    font-size: 10px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300;
+    word-wrap: break-word;
+    text-align: right;
+    line-height: 1;
+  }
+
+  .textgray {
+    color: gray;
+    font-size: 10px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300;
+    word-wrap: break-word;
+  }
+
+  .textlinkgray {
+    color: gray;
+    font-size: 10px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300;
+    word-wrap: break-word;
+    text-decoration: underline;
+  }
+
+  .button-row {
     display: flex;
-    height: 35px;
+    gap: 2%;
+    padding: 80vh 3% 2% 3%;
+    height: 40px;
+  }
+
+  .button-main {
+    display: flex;
     background: linear-gradient(
       90deg,
       #e62a33 0%,
@@ -102,10 +207,74 @@
     border-radius: 11px;
     color: white;
     font-family: "Montserrat", sans-serif;
-    font-weight: 600;
+    font-weight: 400;
     font-size: 14px;
-    text-transform: uppercase;
+    text-align: center;
     cursor: pointer;
-    margin-right: 50px;
+    padding: 10px 2%;
+  }
+
+  .button-main:hover {
+    background: black;
+  }
+
+  .burger-menu {
+    display: none;
+  }
+
+  @media only screen and (max-width: 800px) {
+    .logo{
+    display:none;
+  }
+
+  .logowhite{
+    display:block;
+  }
+
+    .burger-menu {
+      display: block;
+    }
+
+    .logo-top {
+      display: flex;
+      padding: 2% 12% 2% 3%;
+      justify-content: space-between;
+    }
+
+    .burger-menu-button {
+      background-color: transparent;
+      border: 0;
+      padding: 0;
+      color: white;
+      font-weight: 600;
+      font-size: 48px;
+      position: absolute;
+      top: -2px;
+      right: 3%;
+    }
+
+    .button-row {
+      display: none;
+    }
+
+    .burger-menu ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .burger-menu li {
+      padding: 32px;
+      background-color: black;
+      color: white;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 400;
+      font-size: 28px;
+      /* border-bottom: 1px solid white; */
+    }
+
+    .burger-menu ul :last-child {
+      padding-bottom: 80vh;
+    }
   }
 </style>
