@@ -1,4 +1,5 @@
 <script>
+  import fon from "../video/fon.mp4";
   import logo from "../images/logo.svg";
   import searchlogo from "../images/search.svg";
   import cartlogo from "../images/cart.svg";
@@ -7,28 +8,23 @@
   import cat from "../images/catlogo.png";
   import wei from "../images/weilogo.png";
   import elementlogo from "../images/elementlogo.svg";
+  import Footer from "../lib/footer.svelte"
 
   let isBurgerMenuOpen = false;
 
   function toggleBurgerMenu() {
     isBurgerMenuOpen = !isBurgerMenuOpen;
     const logoTop = document.querySelector(".logo-top");
-    const burgerMenuButton = document.querySelector(".burger-menu-button");
     if (isBurgerMenuOpen) {
-      logoTop.style.background =
-        "linear-gradient(90deg, #e62a33 0%, #e41616 58%, #c12127 85%, #aa2022 100%)";
-      burgerMenuButton.style.background = "black";
-      burgerMenuButton.style.outline = "22px solid black";
+      logoTop.style.background = "black";
     } else {
       logoTop.style.background = "";
-      burgerMenuButton.style.background = "";
-      burgerMenuButton.style.outline = "";
     }
   }
 </script>
 
 <div class="main-desktop">
-  <nav class="logo-top">
+  <div class="logo-top">
     <img src={logo} alt="logo" class="logo" />
     <img src={logowhite} alt="logowhite" class="logowhite" />
     <div class="logo-searchcart">
@@ -36,34 +32,30 @@
       <h1 class="textphoneboldtop">8 800 770-00-59</h1>
       <img src={searchlogo} alt="searchlogo" class="searchlogo" />
       <img src={cartlogo} alt="cartlogo" class="cartlogo" />
+      <button on:click={toggleBurgerMenu} class="burger-menu-button">
+        {#if isBurgerMenuOpen}
+          ✕
+        {:else}
+          ☰
+        {/if}
+      </button>
     </div>
-  </nav>
-
-  <!-- Burger menu for mobile version -->
+  </div>
+  <!-- Burger menu  -->
   <nav class="burger-menu">
-    <button on:click={toggleBurgerMenu} class="burger-menu-button">
-      {#if isBurgerMenuOpen}
-        ✕
-      {:else}
-        ☰
-      {/if}
-    </button>
     <ul style="display: {isBurgerMenuOpen ? 'block' : 'none'};">
-      <li>Магазин</li>
-      <li>Сервис</li>
-      <li>Контакты</li>
+      <li><a href="/shop">Магазин</a></li>
+      <li><a href="/service">Сервис</a></li>
+      <li><a href="/contact">Контакты</a></li>
     </ul>
   </nav>
-
-  <div class="button-row">
-    <button class="button-main">Магазин</button>
-    <button class="button-main">Сервис</button>
-    <button class="button-main">Контакты</button>
-  </div>
+  <video autoplay muted loop id="background-video">
+    <source src={fon} type="video/mp4" />
+  </video>
 </div>
 
 <div class="aboutmain">
-  <img src={elementlogo} alt="elementlogo" />
+  <img src={elementlogo} alt="elementlogo" class="elementlogo" />
   <p class="textabout">
     Компания «К2-СПЕЦТЕХ» - это гарантия надежности и долгой службы вашей
     специальной автотехники. Мы проводим плановое и сервисное обслуживание
@@ -102,59 +94,87 @@
     </div>
     <button class="repairbutton"> Добавить в корзину </button>
   </div>
-</div>
-
-<div class="info">
-  <div class="logo-bottom">
-    <img src={logo} alt="logo" />
-    <div class="phone">
-      <h1 class="textphonebold">8 800 770-00-59</h1>
-      <h2 class="textphonegray">Бесплатно для звонков по РФ</h2>
+  <div class="RepairBlock">
+    <p class="textFon1">Элемент масляного фильтра</p>
+    <div class="repairboxflex">
+      <p class="textFon2">WP7/WP8 1002003545 (Аналог) КАЧЕСТВО</p>
+      <img src={wei} alt="weilogo" class="weilogo" />
     </div>
+    <button class="repairbutton"> Добавить в корзину </button>
   </div>
-  <h3 class="textlinkgray">
-    Политика конфиденциальности <br />
-    Пользовательское соглашение
-  </h3>
-  <div class="logo-bottom">
-    <div>
-      <p class="textgray">
-        Обращаем Ваше внимание на то, что данный сайт носит исключительно
-        информационный характер <br />и ни при каких условиях не является
-        публичной офертой, определяемой положениями <br />Статьи 437
-        Гражданского кодекса Российской Федерации.
-      </p>
-      <h2 class="textbold">© 2024 ООО «КСТ»</h2>
+  <div class="RepairBlock">
+    <p class="textFon1">Элемент масляного фильтра</p>
+    <div class="repairboxflex">
+      <p class="textFon2">WP7/WP8 1002003545 (Аналог) КАЧЕСТВО</p>
+      <img src={wei} alt="weilogo" class="weilogo" />
     </div>
-    <div class="adress">
-      <h2 class="textwhite">
-        <br />
-        Центральный офис: <br />
-        443056 г. Самара, ул. Подшипниковая, д. 8, стр. 2, оф. 215
-        <br /><br /><br />
-      </h2>
-      <h1 class="textphonebold">info@oookst.com<br /></h1>
-    </div>
+    <button class="repairbutton"> Добавить в корзину </button>
   </div>
 </div>
+<Footer />
 
 <style>
   @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
 
   .main-desktop {
-    background-image: url("../video/fon.mp4");
-    background-size: cover;
-    background-position: center;
+    position: relative;
     min-height: 100vh;
+  }
+
+  #background-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
   }
 
   .logowhite {
     display: none;
+    width: 120px;
+    height: 50px;
   }
 
-  .info {
-    background: black;
-    padding: 1% 5%;
+  .logo {
+    width: 120px;
+    height: 50px;
+  }
+
+  .burger-menu-button {
+    background-color: transparent;
+    border: 0;
+    padding: 0;
+    color: white;
+    font-weight: 600;
+    font-size: 48px;
+    min-width: 45px;
+    margin-top: -10px;
+  }
+
+  .burger-menu ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .burger-menu li {
+    padding: 32px 5%;
+    background-color: black;
+    color: white;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 400;
+    font-size: 28px;
+  }
+
+  .burger-menu ul :last-child {
+    padding-bottom: 80vh;
+  }
+
+  .burger-menu a {
+    text-decoration: none;
+    color: inherit;
   }
 
   .logo-top {
@@ -167,7 +187,6 @@
     display: flex;
     justify-content: space-between;
     gap: 30px;
-    margin-right: 10px;
   }
 
   .searchlogo {
@@ -181,25 +200,6 @@
     margin-top: 10px;
   }
 
-  .textbold {
-    color: white;
-    font-size: 14px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    word-wrap: break-word;
-  }
-
-  .textphonebold {
-    color: white;
-    font-size: 16px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    word-wrap: break-word;
-    text-align: right;
-    line-height: 1;
-    margin: 0%;
-  }
-
   .textphoneboldtop {
     color: white;
     font-size: 16px;
@@ -208,17 +208,7 @@
     word-wrap: break-word;
     text-align: right;
     line-height: 1;
-  }
-
-  .textphonegray {
-    color: gray;
-    font-size: 10px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
-    text-align: right;
-    line-height: 1;
-    margin-top: 2%;
+    min-width: 30%;
   }
 
   .textwhite {
@@ -243,66 +233,18 @@
   .aboutmain {
     display: flex;
     margin: 20px 320px;
-    justify-content: center; 
-
+    justify-content: center;
   }
 
-  .textgray {
-    color: gray;
-    font-size: 10px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
-  }
-
-  .textlinkgray {
-    color: gray;
-    font-size: 10px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
-    text-decoration: underline;
-  }
-
-  .button-row {
-    display: flex;
-    gap: 2%;
-    padding: 80vh 3% 2% 3%;
-    height: 40px;
-  }
-
-  .button-main {
-    display: flex;
-    background: linear-gradient(
-      90deg,
-      #e62a33 0%,
-      #e41616 58%,
-      #c12127 85%,
-      #aa2022 100%
-    );
-    border: none;
-    border-radius: 11px;
-    color: white;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 400;
-    font-size: 14px;
-    text-align: center;
-    cursor: pointer;
-    padding: 10px 2%;
-  }
-
-  .button-main:hover {
-    background: black;
-  }
-
-  .burger-menu {
-    display: none;
+  .elementlogo {
+    width: 90px;
+    height: 220px;
   }
 
   .Repair {
     display: flex;
     gap: 30px;
-    justify-content: center; 
+    justify-content: center;
   }
 
   .RepairBlock {
@@ -313,6 +255,8 @@
     box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
     width: 300px;
     height: 200px;
+    display: flex;
+    flex-direction: column;
   }
 
   .repairboxflex {
@@ -339,6 +283,7 @@
     font-size: 14px;
     text-transform: uppercase;
     cursor: pointer;
+    margin-top: auto;
   }
 
   .textFon1 {
@@ -368,52 +313,6 @@
 
     .textphoneboldtop {
       display: none;
-    }
-
-    .burger-menu {
-      display: block;
-    }
-
-    .logo-top {
-      display: flex;
-      padding: 2% 12% 2% 3%;
-      justify-content: space-between;
-    }
-
-    .burger-menu-button {
-      background-color: transparent;
-      border: 0;
-      padding: 0;
-      color: white;
-      font-weight: 600;
-      font-size: 48px;
-      position: absolute;
-      top: -2px;
-      right: 3%;
-    }
-
-    .button-row {
-      display: none;
-    }
-
-    .burger-menu ul {
-      list-style-type: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .burger-menu li {
-      padding: 32px;
-      background-color: black;
-      color: white;
-      font-family: "Montserrat", sans-serif;
-      font-weight: 400;
-      font-size: 28px;
-      /* border-bottom: 1px solid white; */
-    }
-
-    .burger-menu ul :last-child {
-      padding-bottom: 80vh;
     }
   }
 </style>
