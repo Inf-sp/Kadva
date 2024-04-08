@@ -211,16 +211,6 @@
     min-width: 30%;
   }
 
-  .textwhite {
-    color: white;
-    font-size: 10px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
-    text-align: right;
-    line-height: 1;
-  }
-
   .textabout {
     color: black;
     font-size: 20px;
