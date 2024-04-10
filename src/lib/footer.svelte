@@ -9,10 +9,10 @@
     </div>
     <div class="footer-text-container">
       <div>
-        <h2 class="textbold">info@oookst.com</h2>
-        <br />
         <h2 class="textbold">8 800 770-00-59</h2>
         <p class="textgray">Бесплатно для звонков по РФ</p>
+        <br />
+        <h2 class="textbold">info@oookst.com</h2>
       </div>
       <div>
         <h3 class="textwhite">
@@ -104,13 +104,13 @@
     flex: 6;
     display: flex;
     flex-direction: column;
-    gap: 2%;
-    padding: 3% 5%;
+    gap: 10%;
+    padding: 2% 6%;
   }
 
   .right-footer {
     flex: 4;
-    padding: 3% 5%;
+    padding: 2% 6% 0% 0%;
   }
 
   .footerdesk-container {
@@ -246,6 +246,7 @@
 
     .right-footer {
       order: 1;
+      padding: 10% 6%;
     }
 
     .footerdesk-container {

@@ -22,8 +22,8 @@
       <img src={logowhite} alt="logowhite" class="logowhite" />
     </a>
     <div class="logo-searchcart">
-      <h1 class="textmailphone">info@oookst.com</h1>
       <h1 class="textmailphone">8 800 770-00-59</h1>
+      <h1 class="textmailphone">info@oookst.com</h1>
     </div>
     <div class="logo-searchcart">
       <img src={searchlogo} alt="searchlogo" class="searchlogo" />
@@ -74,6 +74,7 @@
     font-size: 48px;
     min-width: 45px;
     margin-top: -10px;
+
   }
 
   .burger-menu ul {
@@ -83,11 +84,11 @@
   }
 
   .burger-menu li {
-    padding: 32px 5%;
+    padding: 6%;
     background-color: black;
     color: white;
     font-family: "Montserrat", sans-serif;
-    font-weight: 400;
+    font-weight: 600;
     font-size: 28px;
   }
 
@@ -102,7 +103,7 @@
 
   .logo-top {
     display: flex;
-    padding: 1% 5%;
+    padding: 1% 6%;
     justify-content: space-between;
   }
 
@@ -127,8 +128,11 @@
   }
 
   @media only screen and (max-width: 800px) {
-    .textphoneboldtop {
-      display: none;
+    .textmailphone {
+      display: none;      
     }
+
+    
   }
+
 </style>

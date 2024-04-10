@@ -3,7 +3,6 @@
   import logo from "../images/logo.svg";
   import searchlogo from "../images/search.svg";
   import cartlogo from "../images/cart.svg";
-  import logowhite from "../images/logowhite.svg";
   import bosch from "../images/boschlogo.svg";
   import elementlogo from "../images/elementlogo.svg";
   import Footer from "../lib/footer.svelte";
@@ -34,8 +33,9 @@
     <img src={logo} alt="logo" class="logo" />
     <img src={logo} alt="logowhite" class="logowhite" />
     <div class="logo-searchcart">
-      <h1 class="textmailphone">info@oookst.com</h1>
       <h1 class="textmailphone">8 800 770-00-59</h1>
+      <h1 class="textmailphone">info@oookst.com</h1>
+
     </div>
     <div class="logo-searchcart">
       <img src={searchlogo} alt="searchlogo" class="searchlogo" />
@@ -64,20 +64,25 @@
 </div>
 
 <div class="aboutmain">
-  <h1 class="textred">УВАЖАЕМЫЕ ГОСПОДА!</h1>
+  <h1 class="textred"><strong>УВАЖАЕМЫЕ ГОСПОДА!</strong></h1>
   <p class="textabout">
-    Компания ООО «КАДВА СПЕЦТЕХ» - это гарантия надёжности и долгой службы вашей
-    специальной автотехники. Мы проводим плановое и сервисное обслуживание
-    строительной и другой техники. Наши высококвалифицированные специалисты
-    осуществляют ремонт двигателей и трансмиссий в полном соответствии
-    со стандартами производителей. В нашем распоряжении современный техцентр
-    с новейшим оборудованием и инструментами.
+    <strong>Компания ООО «КАДВА СПЕЦТЕХ» </strong>- это гарантия надёжности
+    и долгой службы вашей специальной автотехники. Мы проводим плановое
+    и сервисное обслуживание строительной и другой техники. Наши
+    высококвалифицированные специалисты осуществляют ремонт двигателей
+    и трансмиссий в полном соответствии со стандартами производителей. В нашем
+    распоряжении современный техцентр с новейшим оборудованием и инструментами.
   </p>
   <img src={elementlogo} alt="elementlogo" class="elementlogo" />
 </div>
 
 <div class="brands">
   <h1 class="textbigblack">Мы поставщики запчастей, фильтров и масел</h1>
+  <p class="textabout">
+    Огромный выбор оригинальных и неоригинальных запчастей. Мы проконсультируем
+    и окажем помощь в подборе запчастей. У нас есть гарантия качества
+    на все продаваемые детали.
+  </p>
   <div class="brands-container">
     <img src={brand1} alt="Brand 1" />
     <img src={brand2} alt="Brand 2" />
@@ -88,10 +93,11 @@
     <img src={brand7} alt="Brand 7" />
     <img src={brand8} alt="Brand 8" />
   </div>
+  <br />
 </div>
 
 <div class="Repair">
-  <h1 class="textbigblack">Самый популярный товар по скидке</h1>
+  <h1 class="textbigblack">Лучший выбор скидочных предложений на популярные товары!</h1>
   <p class="textabout">
     Постоянное обновление ассортимента. Наличие основных расходных деталей
     и фильтров. Наличие собственного сервиса с возможностью ремонта различных
@@ -186,11 +192,11 @@
   }
 
   .burger-menu li {
-    padding: 32px 5%;
+    padding: 6%;
     background-color: black;
     color: white;
     font-family: "Montserrat", sans-serif;
-    font-weight: 400;
+    font-weight: 600;
     font-size: 28px;
   }
 
@@ -205,7 +211,7 @@
 
   .logo-top {
     display: flex;
-    padding: 1% 5%;
+    padding: 1% 6%;
     justify-content: space-between;
   }
 
@@ -241,17 +247,19 @@
 
   .textabout {
     color: black;
-    font-size: 22px;
+    font-size: 18px;
     font-family: "Montserrat", sans-serif;
     font-weight: 300;
     word-wrap: break-word;
     line-height: 1.5;
     text-align: center;
+    padding: 1% 5%;
+
   }
 
   .aboutmain {
     display: center;
-    padding: 5% 10%;
+    padding: 1% 10%;
   }
 
   .elementlogo {
@@ -286,17 +294,17 @@
   }
 
   .brands-container img {
-    max-height: 50px;
+    max-height: 45px;
     margin: 20px;
   }
 
   .Repair {
     display: center;
-    padding: 5% 10%;
+    padding: 2% 6%;
   }
 
   .repairbox {
-    display: flex;    
+    display: flex;
     justify-content: space-between;
     gap: 5%;
   }
@@ -330,11 +338,11 @@
       #aa2022 100%
     );
     border: none;
-    border-radius: 11px;
+    border-radius: 8px;
     color: white;
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
-    font-size: 14px;
+    font-size: 12px;
     text-transform: uppercase;
     cursor: pointer;
     margin-top: auto;
@@ -345,11 +353,11 @@
     height: 36px;
     background: black;
     border: none;
-    border-radius: 11px;
+    border-radius: 8px;
     color: white;
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
-    font-size: 14px;
+    font-size: 12px;
     text-transform: uppercase;
     cursor: pointer;
     margin-top: auto;
@@ -361,14 +369,18 @@
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     word-wrap: break-word;
+    text-align: center;
   }
 
   .textFon2 {
     color: gray;
-    font-size: 12px;
+    font-size: 14px;
     font-family: "Montserrat", sans-serif;
     font-weight: 300;
     word-wrap: break-word;
+    text-align: center;
+    margin: 0%;
+
   }
 
   @media only screen and (max-width: 800px) {
@@ -385,12 +397,12 @@
     }
 
     .aboutmain {
-      padding: 5% 10%;
+      padding: 2% 6%;
     }
 
     .repairbox {
       flex-wrap: wrap;
-      gap:2%;
+      gap: 2%;
     }
 
     .RepairBlock {
