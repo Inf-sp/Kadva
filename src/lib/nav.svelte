@@ -22,8 +22,10 @@
       <img src={logowhite} alt="logowhite" class="logowhite" />
     </a>
     <div class="logo-searchcart">
-      <h1 class="textphoneboldtop">info@oookst.com</h1>
-      <h1 class="textphoneboldtop">8 800 770-00-59</h1>
+      <h1 class="textmailphone">info@oookst.com</h1>
+      <h1 class="textmailphone">8 800 770-00-59</h1>
+    </div>
+    <div class="logo-searchcart">
       <img src={searchlogo} alt="searchlogo" class="searchlogo" />
       <img src={cartlogo} alt="cartlogo" class="cartlogo" />
       <button on:click={toggleBurgerMenu} class="burger-menu-button">
@@ -115,15 +117,13 @@
     justify-content: space-between;
   }
 
-  .textphoneboldtop {
+  .textmailphone {
     color: white;
-    font-size: 16px;
+    font-size: 18px;
     font-family: "Montserrat", sans-serif;
-    font-weight: 600;
+    font-weight: 300;
     word-wrap: break-word;
-    text-align: right;
-    line-height: 1;
-    min-width: 30%;
+    text-align: center;
   }
 
   @media only screen and (max-width: 800px) {

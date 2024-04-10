@@ -4,11 +4,17 @@
   import searchlogo from "../images/search.svg";
   import cartlogo from "../images/cart.svg";
   import logowhite from "../images/logowhite.svg";
-  import bosch from "../images/boschlogo.png";
-  import cat from "../images/catlogo.png";
-  import wei from "../images/weilogo.png";
+  import bosch from "../images/boschlogo.svg";
   import elementlogo from "../images/elementlogo.svg";
-  import Footer from "../lib/footer.svelte"
+  import Footer from "../lib/footer.svelte";
+  import brand1 from "../images/brands/1.svg";
+  import brand2 from "../images/brands/2.svg";
+  import brand3 from "../images/brands/3.svg";
+  import brand4 from "../images/brands/4.svg";
+  import brand5 from "../images/brands/5.svg";
+  import brand6 from "../images/brands/6.svg";
+  import brand7 from "../images/brands/7.svg";
+  import brand8 from "../images/brands/8.svg";
 
   let isBurgerMenuOpen = false;
 
@@ -26,10 +32,12 @@
 <div class="main-desktop">
   <div class="logo-top">
     <img src={logo} alt="logo" class="logo" />
-    <img src={logowhite} alt="logowhite" class="logowhite" />
+    <img src={logo} alt="logowhite" class="logowhite" />
     <div class="logo-searchcart">
-      <h1 class="textphoneboldtop">info@oookst.com</h1>
-      <h1 class="textphoneboldtop">8 800 770-00-59</h1>
+      <h1 class="textmailphone">info@oookst.com</h1>
+      <h1 class="textmailphone">8 800 770-00-59</h1>
+    </div>
+    <div class="logo-searchcart">
       <img src={searchlogo} alt="searchlogo" class="searchlogo" />
       <img src={cartlogo} alt="cartlogo" class="cartlogo" />
       <button on:click={toggleBurgerMenu} class="burger-menu-button">
@@ -52,65 +60,83 @@
   <video autoplay muted loop id="background-video">
     <source src={fon} type="video/mp4" />
   </video>
+  <h1 class="textbig">Наши запчасти - это гарантия надежности</h1>
 </div>
 
 <div class="aboutmain">
-  <img src={elementlogo} alt="elementlogo" class="elementlogo" />
+  <h1 class="textred">УВАЖАЕМЫЕ ГОСПОДА!</h1>
   <p class="textabout">
-    Компания «К2-СПЕЦТЕХ» - это гарантия надежности и долгой службы вашей
-    специальной автотехники. Мы проводим плановое и сервисное обслуживание
-    строительной и другой техники. Наши высококвалифицированные специалисты
-    осуществляют ремонт двигателей и трансмиссий в полном соответствии со
-    стандартами производителей.
-    <br /><br />
-    В нашем распоряжении современный техцентр с новейшим оборудованием и инструментами.
+    Компания ООО «КАДВА СПЕЦТЕХ» - это гарантия надёжности и долгой службы вашей
+    специальной автотехники. Мы проводим плановое и сервисное обслуживание
+    строительной и другой техники. Наши высококвалифицированные специалисты
+    осуществляют ремонт двигателей и трансмиссий в полном соответствии
+    со стандартами производителей. В нашем распоряжении современный техцентр
+    с новейшим оборудованием и инструментами.
   </p>
+  <img src={elementlogo} alt="elementlogo" class="elementlogo" />
+</div>
+
+<div class="brands">
+  <h1 class="textbigblack">Мы поставщики запчастей, фильтров и масел</h1>
+  <div class="brands-container">
+    <img src={brand1} alt="Brand 1" />
+    <img src={brand2} alt="Brand 2" />
+    <img src={brand3} alt="Brand 3" />
+    <img src={brand4} alt="Brand 4" />
+    <img src={brand5} alt="Brand 5" />
+    <img src={brand6} alt="Brand 6" />
+    <img src={brand7} alt="Brand 7" />
+    <img src={brand8} alt="Brand 8" />
+  </div>
 </div>
 
 <div class="Repair">
-  <div class="RepairBlock">
-    <p class="textFon1">Топливный насос высокого давления</p>
-    <div class="repairboxflex">
+  <h1 class="textbigblack">Самый популярный товар по скидке</h1>
+  <p class="textabout">
+    Постоянное обновление ассортимента. Наличие основных расходных деталей
+    и фильтров. Наличие собственного сервиса с возможностью ремонта различных
+    узлов вашей техники.
+  </p>
+
+  <div class="repairbox">
+    <div class="RepairBlock">
+      <p class="textFon1">Топливный насос высокого давления</p>
       <p class="textFon2">
         ОРИГИНАЛ ТНВД COMMON RAIL Weichai WP7 Евро4-5 610800080979 BOSCH
       </p>
       <img src={bosch} alt="boschlogo" class="boschlogo" />
+      <button class="repairbutton"> Добавить </button>
     </div>
-    <button class="repairbutton"> Добавить в корзину </button>
-  </div>
-  <div class="RepairBlock">
-    <p class="textFon1">Втулка</p>
-    <div class="repairboxflex">
-      <p class="textFon2">40x50x45 54A0019 XGMA</p>
-      <img src={cat} alt="catlogo" class="catlogo" />
+
+    <div class="RepairBlock">
+      <p class="textFon1">Топливный насос высокого давления</p>
+      <p class="textFon2">
+        ОРИГИНАЛ ТНВД COMMON RAIL Weichai WP7 Евро4-5 610800080979 BOSCH
+      </p>
+      <img src={bosch} alt="boschlogo" class="boschlogo" />
+      <button class="repairbuttonblack"> Перейти в корзину </button>
     </div>
-    <button class="repairbutton"> Добавить в корзину </button>
-  </div>
-  <div class="RepairBlock">
-    <p class="textFon1">Элемент масляного фильтра</p>
-    <div class="repairboxflex">
-      <p class="textFon2">WP7/WP8 1002003545 (Аналог) КАЧЕСТВО</p>
-      <img src={wei} alt="weilogo" class="weilogo" />
+
+    <div class="RepairBlock">
+      <p class="textFon1">Топливный насос высокого давления</p>
+      <p class="textFon2">
+        ОРИГИНАЛ ТНВД COMMON RAIL Weichai WP7 Евро4-5 610800080979 BOSCH
+      </p>
+      <img src={bosch} alt="boschlogo" class="boschlogo" />
+      <button class="repairbutton"> Добавить </button>
     </div>
-    <button class="repairbutton"> Добавить в корзину </button>
-  </div>
-  <div class="RepairBlock">
-    <p class="textFon1">Элемент масляного фильтра</p>
-    <div class="repairboxflex">
-      <p class="textFon2">WP7/WP8 1002003545 (Аналог) КАЧЕСТВО</p>
-      <img src={wei} alt="weilogo" class="weilogo" />
+
+    <div class="RepairBlock">
+      <p class="textFon1">Топливный насос высокого давления</p>
+      <p class="textFon2">
+        ОРИГИНАЛ ТНВД COMMON RAIL Weichai WP7 Евро4-5 610800080979 BOSCH
+      </p>
+      <img src={bosch} alt="boschlogo" class="boschlogo" />
+      <button class="repairbutton"> Добавить </button>
     </div>
-    <button class="repairbutton"> Добавить в корзину </button>
-  </div>
-  <div class="RepairBlock">
-    <p class="textFon1">Элемент масляного фильтра</p>
-    <div class="repairboxflex">
-      <p class="textFon2">WP7/WP8 1002003545 (Аналог) КАЧЕСТВО</p>
-      <img src={wei} alt="weilogo" class="weilogo" />
-    </div>
-    <button class="repairbutton"> Добавить в корзину </button>
   </div>
 </div>
+
 <Footer />
 
 <style>
@@ -194,70 +220,108 @@
     justify-content: space-between;
   }
 
-  .logo-bottom {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 10px;
+  .textmailphone {
+    color: white;
+    font-size: 18px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300;
+    word-wrap: break-word;
+    text-align: center;
   }
 
-  .textphoneboldtop {
+  .textbig {
     color: white;
-    font-size: 16px;
+    font-size: 38px;
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     word-wrap: break-word;
-    text-align: right;
-    line-height: 1;
-    min-width: 30%;
+    text-align: center;
+    padding-top: 10%;
   }
 
   .textabout {
     color: black;
-    font-size: 20px;
+    font-size: 22px;
     font-family: "Montserrat", sans-serif;
     font-weight: 300;
     word-wrap: break-word;
     line-height: 1.5;
+    text-align: center;
   }
 
   .aboutmain {
-    display: flex;
-    margin: 20px 320px;
-    justify-content: center;
+    display: center;
+    padding: 5% 10%;
   }
 
   .elementlogo {
-    width: 90px;
-    height: 220px;
+    margin: center;
+    max-height: 50px;
+  }
+
+  .textbigblack {
+    color: black;
+    font-size: 22px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .textred {
+    color: rgb(255, 0, 0);
+    font-size: 22px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    word-wrap: break-word;
+    line-height: 1;
+    min-width: 30%;
+    padding: 1% 5%;
+    text-align: center;
+  }
+
+  .brands-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .brands-container img {
+    max-height: 50px;
+    margin: 20px;
   }
 
   .Repair {
-    display: flex;
-    gap: 30px;
-    justify-content: center;
+    display: center;
+    padding: 5% 10%;
+  }
+
+  .repairbox {
+    display: flex;    
+    justify-content: space-between;
+    gap: 5%;
   }
 
   .RepairBlock {
     background-image: url("../images/fonblockrepair.png");
+    background-repeat: no-repeat;
+    background-position: center;
     border-radius: 20px;
     padding: 10px 20px 20px 20px;
     margin: 1.5% 0;
     box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
-    width: 300px;
-    height: 200px;
     display: flex;
     flex-direction: column;
+    align-items: center;
   }
 
-  .repairboxflex {
-    display: flex;
-    gap: 20px;
-    align-items: center;
+  .RepairBlock img {
+    width: 50%;
+    height: 50%;
   }
 
   .repairbutton {
     width: 100%;
-    height: 35px;
+    height: 36px;
     background: linear-gradient(
       90deg,
       #e62a33 0%,
@@ -265,6 +329,21 @@
       #c12127 85%,
       #aa2022 100%
     );
+    border: none;
+    border-radius: 11px;
+    color: white;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: auto;
+  }
+
+  .repairbuttonblack {
+    width: 100%;
+    height: 36px;
+    background: black;
     border: none;
     border-radius: 11px;
     color: white;
@@ -301,8 +380,21 @@
       display: block;
     }
 
-    .textphoneboldtop {
+    .textmailphone {
       display: none;
+    }
+
+    .aboutmain {
+      padding: 5% 10%;
+    }
+
+    .repairbox {
+      flex-wrap: wrap;
+      gap:2%;
+    }
+
+    .RepairBlock {
+      width: 35%;
     }
   }
 </style>

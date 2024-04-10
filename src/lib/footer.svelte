@@ -1,51 +1,48 @@
 <script>
-  import logo from "../images/logo.svg";
   import footerdesk from "../images/footerdesk.svg";
 </script>
 
 <footer class="info">
   <div class="left-footer">
-    <img src={logo} alt="logo" class="logo" />
-    <img src={footerdesk} alt="footerdesk" class="footerdesk" />
+    <div class="footerdesk-container">
+      <img src={footerdesk} alt="footerdesk" class="footerdesk" />
+    </div>
     <div class="footer-text-container">
       <div>
-        <h2 class="textphonebold">info@oookst.com</h2>
+        <h2 class="textbold">info@oookst.com</h2>
         <br />
-        <h2 class="textphonebold">8 800 770-00-59</h2>
-        <p class="textphonegray">Бесплатно для звонков по РФ</p>
+        <h2 class="textbold">8 800 770-00-59</h2>
+        <p class="textgray">Бесплатно для звонков по РФ</p>
       </div>
-    </div>
-    <div>
-      <h3 class="textwhite">
-        <br />
-        Центральный офис: <br />
-        443056 г. Самара, ул. Подшипниковая, д. 8, стр. 2, оф. 215
-        <br /><br /><br />
-      </h3>
-    </div>
-    <p class="textlinkgray">
-      Политика конфиденциальности <br />
-      Пользовательское соглашение
-    </p>
-    <div class="logo-bottom">
       <div>
-        <p class="textgray">
-          Обращаем Ваше внимание на то, что данный сайт носит исключительно
-          информационный характер <br />и ни при каких условиях не является
-          публичной офертой, определяемой положениями <br />Статьи 437
-          Гражданского кодекса Российской Федерации.
-        </p>
-        <h2 class="textbold">© 2024 ООО «КСТ»</h2>
+        <h3 class="textwhite">
+          443056 г. Самара, ул. Подшипниковая, д. 8, стр. 2, оф. 215
+          <br />
+        </h3>
+      </div>
+      <p class="textlinkgray">Пользовательское соглашение</p>
+      <div class="logo-bottom">
+        <div>
+          <p class="textgray">
+            Обращаем ваше внимание на то, что данный интернет-сайт носит
+            исключительно информационный характер и ни при каких условиях
+            не является публичной офертой, определяемой положениями Статьи
+            437 Гражданского кодекса Российской Федерации.
+          </p>
+          <br />
+          <h2 class="textbold">© 2024 ООО «КСТ» <br /></h2>
+        </div>
       </div>
     </div>
   </div>
   <div class="right-footer">
-    <h1 class="feedback-main">ОБРАТНАЯ СВЯЗЬ</h1>
+    <h1 class="textbig">ОБРАТНАЯ СВЯЗЬ</h1>
     <br />
-    <p class="feedback-paragraph">
+    <p class="textwhite">
       Если вы хотите запросить коммерческое предложение, сервисное обслуживание
       или просто сказать привет, напишите нам!
     </p>
+    <br />
     <form>
       <div>
         <label for="name">Представьтесь <span class="star">*</span></label><br
@@ -84,11 +81,12 @@
       </div>
       <br />
       <div>
-      <input type="checkbox" class="myCheckbox" name="myCheckbox" required />
-      <label for="myCheckbox">Я согласен с Политикой конфиденциальности</label
-      ><br /><br />
-      <button type="submit" class="submit-button">Отправить</button>
-    </div>
+        <input type="checkbox" class="myCheckbox" name="myCheckbox" required />
+        <label for="myCheckbox" class="textgray"
+          >Я согласен с Политикой конфиденциальности</label
+        ><br /><br />
+        <button type="submit" class="submit-button">Отправить</button>
+      </div>
     </form>
   </div>
 </footer>
@@ -98,71 +96,58 @@
 
   .info {
     background: black;
-    padding: 3% 5%;
-    min-height: 70vh;
+    height: 100vh;
     display: flex;
-    gap: 5%;
   }
 
   .left-footer {
-    flex: 7;
+    flex: 6;
+    display: flex;
+    flex-direction: column;
+    gap: 2%;
+    padding: 3% 5%;
   }
 
   .right-footer {
-    flex: 3;
-    padding: 0 calc(6% + 10px);
+    flex: 4;
+    padding: 3% 5%;
+  }
+
+  .footerdesk-container {
+    flex: 4;
+  }
+
+  .footerdesk {
+    max-height: 90%;
   }
 
   .footer-text-container {
-    padding-top: 15%;
+    flex: 6;
   }
 
-  .logo {
-    display: none;
-  }
-
-  .textphonebold {
-    color: white;
-    font-size: 16px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    word-wrap: break-word;
-    line-height: 1;
-    margin: 0%;
-  }
-
-  .textphonegray, input::placeholder {
+  input::placeholder {
     color: gray;
-    font-size: 10px;
+    font-size: 14px;
     font-family: "Montserrat", sans-serif;
     font-weight: 300;
     word-wrap: break-word;
     line-height: 1;
+    padding-left: 16px;
   }
 
-  .feedback-main {
+  .textbig {
     color: white;
-    font-size: 32px;
+    font-size: 22px;
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     word-wrap: break-word;
     line-height: 1;
-    margin: 0%;
-  }
-
-  .feedback-paragraph {
-    color: white;
-    font-size: 16px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
-    line-height: 1;
-    margin-bottom: 5%;
+    margin: 0;
   }
 
   .textwhite {
     color: white;
-    font-size: 10px;
+    font-size: 14px;
     font-family: "Montserrat", sans-serif;
     font-weight: 300;
     word-wrap: break-word;
@@ -171,12 +156,11 @@
 
   label {
     color: white;
-    font-size: 10px;
+    font-size: 14px;
     font-family: "Montserrat", sans-serif;
     font-weight: 300;
     word-wrap: break-word;
     line-height: 1;
-    margin: 10px;
   }
 
   .star {
@@ -185,15 +169,16 @@
 
   .textgray {
     color: gray;
-    font-size: 10px;
+    font-size: 12px;
     font-family: "Montserrat", sans-serif;
     font-weight: 300;
     word-wrap: break-word;
+    margin: 0;
   }
 
   .textlinkgray {
     color: gray;
-    font-size: 10px;
+    font-size: 12px;
     font-family: "Montserrat", sans-serif;
     font-weight: 300;
     word-wrap: break-word;
@@ -206,27 +191,31 @@
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     word-wrap: break-word;
+    line-height: 1;
+    margin: 0;
   }
 
-  .name, .email, .phone {
-    width: 95%;
-    height: 35px;
+  .name,
+  .email,
+  .phone {
+    width: 100%;
+    height: 36px;
     border-radius: 11px;
     border: 0;
-    padding: 0 10px;
+    margin: 15px 0;
   }
 
   .message {
-    width: 95%;
-    height: 135px;
+    width: 100%;
+    height: 70px;
     border-radius: 11px;
     border: 0;
-    padding: 0 10px;
+    margin: 15px 0;
   }
 
   .submit-button {
     width: 100%;
-    height: 35px;
+    height: 36px;
     background: linear-gradient(
       90deg,
       #e62a33 0%,
@@ -243,5 +232,24 @@
     text-transform: uppercase;
     cursor: pointer;
     margin-top: auto;
+  }
+
+  @media only screen and (max-width: 800px) {
+    .info {
+      flex-direction: column;
+      height: auto;
+    }
+
+    .left-footer {
+      order: 2;
+    }
+
+    .right-footer {
+      order: 1;
+    }
+
+    .footerdesk-container {
+      display: none;
+    }
   }
 </style>
