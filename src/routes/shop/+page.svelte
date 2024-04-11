@@ -5,10 +5,12 @@
 </script>
 
 <Nav />
-<div class="textlink"><p>Главная - Магазин</p></div>
+<div><p class="textlink"><a href="/">Главная</a> - Магазин</p></div>
 
 <div class="Repair">
-  <h1 class="textbigblack">Лучший выбор скидочных предложений на популярные товары!</h1>
+  <h1 class="textbigblack">
+    Лучший выбор скидочных предложений на популярные товары!
+  </h1>
   <p class="textabout">
     Постоянное обновление ассортимента. Наличие основных расходных деталей
     и фильтров. Наличие собственного сервиса с возможностью ремонта различных
@@ -16,7 +18,6 @@
   </p>
 
   <div class="repairbox">
-
     <div class="parent-container">
       <div class="RepairBlock">
         <p class="textFon1">Топливный насос высокого давления</p>
@@ -187,9 +188,22 @@
     padding-top: 2%;
   }
 
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  a:hover {
+    color: black;
+  }
+
   @media only screen and (max-width: 800px) {
     .repairbox {
       flex-direction: column;
+    }
+
+    .textabout {
+      font-size: 16px;
     }
   }
 </style>

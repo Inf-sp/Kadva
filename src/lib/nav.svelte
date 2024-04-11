@@ -42,7 +42,7 @@
     <ul style="display: {isBurgerMenuOpen ? 'block' : 'none'};">
       <li><a href="/shop">Магазин</a></li>
       <li><a href="/service">Сервис</a></li>
-      <li><a href="/contact">Контакты</a></li>
+      <li><a href="/contact">О компании</a></li>
     </ul>
   </nav>
 </div>
@@ -74,7 +74,6 @@
     font-size: 48px;
     min-width: 45px;
     margin-top: -10px;
-
   }
 
   .burger-menu ul {
@@ -84,7 +83,7 @@
   }
 
   .burger-menu li {
-    padding: 6%;
+    padding: 3% 6%;
     background-color: black;
     color: white;
     font-family: "Montserrat", sans-serif;
@@ -99,6 +98,10 @@
   a {
     text-decoration: none;
     color: inherit;
+  }
+
+  a:hover {
+    color: red;
   }
 
   .logo-top {
@@ -129,10 +132,7 @@
 
   @media only screen and (max-width: 800px) {
     .textmailphone {
-      display: none;      
+      display: none;
     }
-
-    
   }
-
 </style>

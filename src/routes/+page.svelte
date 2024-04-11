@@ -35,7 +35,6 @@
     <div class="logo-searchcart">
       <h1 class="textmailphone">8 800 770-00-59</h1>
       <h1 class="textmailphone">info@oookst.com</h1>
-
     </div>
     <div class="logo-searchcart">
       <img src={searchlogo} alt="searchlogo" class="searchlogo" />
@@ -54,7 +53,7 @@
     <ul style="display: {isBurgerMenuOpen ? 'block' : 'none'};">
       <li><a href="/shop">Магазин</a></li>
       <li><a href="/service">Сервис</a></li>
-      <li><a href="/contact">Контакты</a></li>
+      <li><a href="/contact">О компании</a></li>
     </ul>
   </nav>
   <video autoplay muted loop id="background-video">
@@ -79,9 +78,9 @@
 <div class="brands">
   <h1 class="textbigblack">Мы поставщики запчастей, фильтров и масел</h1>
   <p class="textabout">
-    Огромный выбор оригинальных и неоригинальных запчастей. Мы проконсультируем
-    и окажем помощь в подборе запчастей. У нас есть гарантия качества
-    на все продаваемые детали.
+    У нас имеется широкий выбор оригинальных и неоригинальных запчастей, а также
+    мы предоставляем консультации и помощь в подборе, гарантируя качество всех
+    продаваемых деталей.
   </p>
   <div class="brands-container">
     <img src={brand1} alt="Brand 1" />
@@ -97,7 +96,9 @@
 </div>
 
 <div class="Repair">
-  <h1 class="textbigblack">Лучший выбор скидочных предложений на популярные товары!</h1>
+  <h1 class="textbigblack">
+    Лучший выбор скидочных предложений на популярные товары!
+  </h1>
   <p class="textabout">
     Постоянное обновление ассортимента. Наличие основных расходных деталей
     и фильтров. Наличие собственного сервиса с возможностью ремонта различных
@@ -105,40 +106,44 @@
   </p>
 
   <div class="repairbox">
-    <div class="RepairBlock">
-      <p class="textFon1">Топливный насос высокого давления</p>
-      <p class="textFon2">
-        ОРИГИНАЛ ТНВД COMMON RAIL Weichai WP7 Евро4-5 610800080979 BOSCH
-      </p>
-      <img src={bosch} alt="boschlogo" class="boschlogo" />
-      <button class="repairbutton"> Добавить </button>
+    <div class="parent-container">
+      <div class="RepairBlock">
+        <p class="textFon1">Топливный насос высокого давления</p>
+        <p class="textFon2">
+          ОРИГИНАЛ ТНВД COMMON RAIL Weichai WP7 Евро4-5 610800080979 BOSCH
+        </p>
+        <img src={bosch} alt="boschlogo" class="boschlogo" />
+        <button class="repairbutton"> Добавить </button>
+      </div>
+
+      <div class="RepairBlock">
+        <p class="textFon1">Топливный насос высокого давления</p>
+        <p class="textFon2">
+          ОРИГИНАЛ ТНВД COMMON RAIL Weichai WP7 Евро4-5 610800080979 BOSCH
+        </p>
+        <img src={bosch} alt="boschlogo" class="boschlogo" />
+        <button class="repairbuttonblack"> Перейти в корзину </button>
+      </div>
     </div>
 
-    <div class="RepairBlock">
-      <p class="textFon1">Топливный насос высокого давления</p>
-      <p class="textFon2">
-        ОРИГИНАЛ ТНВД COMMON RAIL Weichai WP7 Евро4-5 610800080979 BOSCH
-      </p>
-      <img src={bosch} alt="boschlogo" class="boschlogo" />
-      <button class="repairbuttonblack"> Перейти в корзину </button>
-    </div>
+    <div class="parent-container">
+      <div class="RepairBlock">
+        <p class="textFon1">Топливный насос высокого давления</p>
+        <p class="textFon2">
+          ОРИГИНАЛ ТНВД COMMON RAIL Weichai WP7 Евро4-5 610800080979 BOSCH
+        </p>
+        <img src={bosch} alt="boschlogo" class="boschlogo" />
+        <button class="repairbutton"> Добавить </button>
+      </div>
 
-    <div class="RepairBlock">
-      <p class="textFon1">Топливный насос высокого давления</p>
-      <p class="textFon2">
-        ОРИГИНАЛ ТНВД COMMON RAIL Weichai WP7 Евро4-5 610800080979 BOSCH
-      </p>
-      <img src={bosch} alt="boschlogo" class="boschlogo" />
-      <button class="repairbutton"> Добавить </button>
-    </div>
-
-    <div class="RepairBlock">
-      <p class="textFon1">Топливный насос высокого давления</p>
-      <p class="textFon2">
-        ОРИГИНАЛ ТНВД COMMON RAIL Weichai WP7 Евро4-5 610800080979 BOSCH
-      </p>
-      <img src={bosch} alt="boschlogo" class="boschlogo" />
-      <button class="repairbutton"> Добавить </button>
+      <div class="RepairBlock">
+        <p class="textFon1">Топливный насос высокого давления</p>
+        <p class="textFon2">
+          ОРИГИНАЛ ТНВД COMMON RAIL Weichai WP7 Евро4-5 610800080979 BOSCH
+        </p>
+        <img src={bosch} alt="boschlogo" class="boschlogo" />
+        <button class="repairbutton"> Добавить </button>
+      </div>
     </div>
   </div>
 </div>
@@ -192,7 +197,7 @@
   }
 
   .burger-menu li {
-    padding: 6%;
+    padding: 3% 6%;
     background-color: black;
     color: white;
     font-family: "Montserrat", sans-serif;
@@ -207,6 +212,10 @@
   .burger-menu a {
     text-decoration: none;
     color: inherit;
+  }
+
+  .burger-menu a:hover {
+    color: red;
   }
 
   .logo-top {
@@ -242,7 +251,7 @@
     font-weight: 600;
     word-wrap: break-word;
     text-align: center;
-    padding-top: 10%;
+    padding: 10%;
   }
 
   .textabout {
@@ -254,16 +263,14 @@
     line-height: 1.5;
     text-align: center;
     padding: 1% 5%;
-
   }
 
   .aboutmain {
-    display: center;
     padding: 1% 10%;
+    text-align: center;
   }
 
   .elementlogo {
-    margin: center;
     max-height: 50px;
   }
 
@@ -303,10 +310,15 @@
     padding: 2% 6%;
   }
 
+  .parent-container {
+    display: flex;
+    gap: 5%;
+  }
+
   .repairbox {
     display: flex;
     justify-content: space-between;
-    gap: 5%;
+    gap: 2.5%;
   }
 
   .RepairBlock {
@@ -380,7 +392,6 @@
     word-wrap: break-word;
     text-align: center;
     margin: 0%;
-
   }
 
   @media only screen and (max-width: 800px) {
