@@ -59,13 +59,23 @@
   <video autoplay muted loop id="background-video">
     <source src={fon} type="video/mp4" />
   </video>
+
+
   <h1 class="textbig">Наши запчасти - это гарантия надежности</h1>
+
+  <div class="container">
+    <div class="chevron"></div>
+    <div class="chevron"></div>
+    <div class="chevron"></div>
+  </div>  
+
 </div>
+
 
 <div class="aboutmain">
   <h1 class="textred"><strong>УВАЖАЕМЫЕ ГОСПОДА!</strong></h1>
   <p class="textabout">
-    <strong>Компания ООО «КАДВА СПЕЦТЕХ» </strong>- это гарантия надёжности
+    ООО «КАДВА СПЕЦТЕХ» - это гарантия надёжности
     и долгой службы вашей специальной автотехники. Мы проводим плановое
     и сервисное обслуживание строительной и другой техники. Наши
     высококвалифицированные специалисты осуществляют ремонт двигателей
@@ -168,6 +178,91 @@
     z-index: -1;
   }
 
+
+.container {
+  width: 24px;
+  height: 24px;
+  text-align: center;
+  padding: 11% 49% 0 49%;
+}
+
+.chevron {
+  position: absolute;
+  width: 28px;
+  height: 8px;
+  opacity: 0;
+  transform: scale3d(0.5, 0.5, 0.5);
+  animation: move 3s ease-out infinite;
+}
+
+.chevron:first-child {
+  animation: move 3s ease-out 1s infinite;
+}
+
+.chevron:nth-child(2) {
+  animation: move 3s ease-out 2s infinite;
+}
+
+.chevron:before,
+.chevron:after {
+  content: ' ';
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 51%;
+  background: #fff;
+}
+
+.chevron:before {
+  left: 0;
+  transform: skew(0deg, 30deg);
+}
+
+.chevron:after {
+  right: 0;
+  width: 50%;
+  transform: skew(0deg, -30deg);
+}
+
+@keyframes move {
+  25% {
+    opacity: 1;
+
+  }
+  33% {
+    opacity: 1;
+    transform: translateY(30px);
+  }
+  67% {
+    opacity: 1;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(55px) scale3d(0.5, 0.5, 0.5);
+  }
+}
+
+.text {
+  display: block;
+  margin-top: 75px;
+  margin-left: -30px;
+  font-family: "Helvetica Neue", "Helvetica", Arial, sans-serif;
+  font-size: 12px;
+  color: #fff;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: .25;
+  animation: pulse 2s linear alternate infinite;
+}
+
+@keyframes pulse {
+  to {
+    opacity: 1;
+  }
+}
+
+
   .logowhite {
     display: none;
     width: 120px;
@@ -262,7 +357,8 @@
     word-wrap: break-word;
     line-height: 1.5;
     text-align: center;
-    padding: 1% 5%;
+    padding: 0% 10%;
+    margin-top: 0%;
   }
 
   .aboutmain {

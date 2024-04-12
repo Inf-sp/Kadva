@@ -1,41 +1,80 @@
 <script>
   import Nav from "../../lib/nav.svelte";
   import Footer from "../../lib/footer.svelte";
-  import faces from "../../images/faces.png";
-  import map from "../../images/map.png";
+  import worker from "../../images/worker.png";
+  import telegram from "../../images/telegram.svg";
+  import whatsapp from "../../images/whatsapp.svg";
+  import viber from "../../images/viber.svg";
 </script>
 
 <Nav />
+
 <div class="main-container">
   <div><p class="textlink"><a href="/">Главная</a> - О компании</p></div>
   <div>
+    <br />
+    <h1 class="textbigblack">ООО «КАДВА СПЕЦТЕХ»</h1>
     <p class="textabout">
-      Компания ООО «КАДВА СПЕЦТЕХ» - это гарантия надёжности и долгой службы
-      вашей специальной автотехники. Мы проводим плановое и сервисное
-      обслуживание строительной и др. техники. Наши высококвалифицированные
-      специалисты осуществляют ремонт двигателей и трансмиссий в полном
-      соответствии со стандартами производителей.
-      <br /><br />
-      В нашем распоряжении современный техцентр с новейшим оборудованием и инструментами.
+      Наша компания — это гарантия надёжности и долгой службы вашей специальной
+      автотехники. Мы проводим плановое и сервисное обслуживание
+      строительной и другой техники. Наши высококвалифицированные специалисты
+      осуществляют ремонт двигателей и трансмиссий в полном соответствии
+      со стандартами производителей.
     </p>
   </div>
-  <div class="about-container">
-    <img src={faces} alt="Faces" />
-    <div class="middle-div">
-      <p class="textabout">
-        Центральный офис: г. Самара 443056, Самарская область, г Самара,
-        Подшипниковая ул,  влд. 8 стр. 2, офис 215<br /><br />
-        Тел. 8 800 770-00-59<br /><br />
-        Время работы: Пн-Пт — с 8:00 до 17:00<br />
-        На складе обед с 12:00 до 13:00 Сб, Вс — выходной<br /><br />
-        ОГРН 1226300030285<br />
-        ИНН 6316280059<br />
-        КПП 631601001<br />
-      </p>
+  <br />
+  <div>
+    <h1 class="textbigblack">Центральный офис в Самаре</h1>
+
+    <p class="textabout">
+      443056, Самарская область, г Самара, Подшипниковая ул,  влд. 8 стр. 2,
+      офис 215
+    </p>
+  </div>
+
+  <div class="worker">
+    <h1 class="textbigblack">
+      По интересующим вопросам вы можете обратиться к нашим сотрудникам
+    </h1>
+    <p class="textabout">
+      Время работы: Пн-Пт — с 9:00 до 18:00, Сб и Вс — выходной
+    </p>
+
+    <div class="workerbox">
+      <div class="workerblock">
+        <img src={worker} alt="worker" class="worker" />
+        <p class="textFon1">ИВАНОВ ИВАН</p>
+        <p class="textFon2">Руководитель отдела продаж</p>
+        <div class="contact-icons">
+          <img src={whatsapp} alt="whatsapp" class="whatsapp" />
+          <img src={telegram} alt="telegram" class="telegram" />
+        </div>
+      </div>
+
+      <div class="workerblock">
+        <img src={worker} alt="worker" class="worker" />
+        <p class="textFon1">ИВАНОВ ИВАН</p>
+        <p class="textFon2">Руководитель отдела продаж</p>
+        <div class="contact-icons">
+          <img src={whatsapp} alt="whatsapp" class="whatsapp" />
+          <img src={telegram} alt="telegram" class="telegram" />
+          <img src={viber} alt="viber" class="viber" />
+        </div>
+      </div>
+
+      <div class="workerblock">
+        <img src={worker} alt="worker" class="worker" />
+        <p class="textFon1">ИВАНОВ ИВАН</p>
+        <p class="textFon2">Руководитель отдела продаж</p>
+        <div class="contact-icons">
+          <img src={whatsapp} alt="whatsapp" class="whatsapp" />
+          <img src={telegram} alt="telegram" class="telegram" />
+        </div>
+      </div>
     </div>
-    <img src={map} alt="Map" />
   </div>
 </div>
+
 <Footer />
 
 <style>
@@ -72,24 +111,98 @@
     word-wrap: break-word;
     line-height: 1.5;
     text-align: center;
+    margin-top: 0%;
+    padding: 0% 10%;
+
   }
 
-  .about-container {
+  .textbigblack {
+    color: black;
+    font-size: 22px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .textbigblack {
+    color: black;
+    font-size: 22px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .worker {
     display: flex;
-    gap: 2.5%;
-    justify-content: center;
-    padding: 2.5% 0;
+    flex-direction: column;
+    padding: 2% 6% 0 6%;
   }
 
-  .middle-div {
-    max-width: 35%;
+  .workerbox {
+    display: flex;
+    justify-content: center;
+    gap: 5%;
+  }
+
+  .workerblock {
+    padding: 10px 20px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contact-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20%;
+    margin-top: 5%;
+  }
+
+  .contact-icons img {
+    max-height: 30px;
+  }
+  .telegram {
+    max-height: 30px;
+  }
+
+  .viber {
+    max-height: 30px;
+    max-height: 30px;
+  }
+
+  .whatsapp {
+    max-width: 30px;
+    max-height: 30px;
+  }
+
+  .textFon1 {
+    color: black;
+    font-size: 14px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    word-wrap: break-word;
+    text-align: center;
+    margin-top: 3%;
+    margin-bottom: 1%;
+  }
+
+  .textFon2 {
+    color: gray;
+    font-size: 14px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300;
+    word-wrap: break-word;
+    text-align: center;
+    margin: 0%;
   }
 
   @media only screen and (max-width: 800px) {
-    .about-container {
-      align-items: center;
+    .workerbox {
       flex-wrap: wrap;
-      flex-direction: column;
+    }
+
+    .textabout {
+      font-size: 16px;
     }
   }
 </style>

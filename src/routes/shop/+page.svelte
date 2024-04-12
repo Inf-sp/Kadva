@@ -71,6 +71,9 @@
     word-wrap: break-word;
     line-height: 1.5;
     text-align: center;
+    padding: 0% 10%;
+    margin-top: 0%;
+
   }
 
   .textbigblack {
