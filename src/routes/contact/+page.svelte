@@ -11,68 +11,56 @@
 
 <div class="main-container">
   <div><p class="textlink"><a href="/">Главная</a> - О компании</p></div>
-  <div>
-    <br />
-    <h1 class="textbigblack">ООО «КАДВА СПЕЦТЕХ»</h1>
-    <p class="textabout">
-      Наша компания — это гарантия надёжности и долгой службы вашей специальной
-      автотехники. Мы проводим плановое и сервисное обслуживание
-      строительной и другой техники. Наши высококвалифицированные специалисты
-      осуществляют ремонт двигателей и трансмиссий в полном соответствии
-      со стандартами производителей.
-    </p>
-  </div>
-  <br />
-  <div>
-    <h1 class="textbigblack">Центральный офис в Самаре</h1>
+  <h1 class="textbigblack">ООО «КАДВА СПЕЦТЕХ»</h1>
+  <h1 class="textbigblack">ЦЕНТРАЛЬНЫЙ ОФИС В САМАРЕ</h1>
+  <p class="textabout">
+    443056, Самарская область, г Самара, Подшипниковая ул,  влд. 8 стр. 2,офис
+    215
+  </p>
+</div>
 
-    <p class="textabout">
-      443056, Самарская область, г Самара, Подшипниковая ул,  влд. 8 стр. 2,
-      офис 215
-    </p>
-  </div>
+<div class="worker">
+  <h1 class="textbigblack">
+    По интересующим вопросам вы можете обратиться к нашим сотрудникам
+  </h1>
 
-  <div class="worker">
-    <h1 class="textbigblack">
-      По интересующим вопросам вы можете обратиться к нашим сотрудникам
-    </h1>
-    <p class="textabout">
-      Время работы: Пн-Пт — с 9:00 до 18:00, Сб и Вс — выходной
-    </p>
-
-    <div class="workerbox">
-      <div class="workerblock">
-        <img src={worker} alt="worker" class="worker" />
-        <p class="textFon1">ИВАНОВ ИВАН</p>
-        <p class="textFon2">Руководитель отдела продаж</p>
-        <div class="contact-icons">
-          <img src={whatsapp} alt="whatsapp" class="whatsapp" />
-          <img src={telegram} alt="telegram" class="telegram" />
-        </div>
-      </div>
-
-      <div class="workerblock">
-        <img src={worker} alt="worker" class="worker" />
-        <p class="textFon1">ИВАНОВ ИВАН</p>
-        <p class="textFon2">Руководитель отдела продаж</p>
-        <div class="contact-icons">
-          <img src={whatsapp} alt="whatsapp" class="whatsapp" />
-          <img src={telegram} alt="telegram" class="telegram" />
-          <img src={viber} alt="viber" class="viber" />
-        </div>
-      </div>
-
-      <div class="workerblock">
-        <img src={worker} alt="worker" class="worker" />
-        <p class="textFon1">ИВАНОВ ИВАН</p>
-        <p class="textFon2">Руководитель отдела продаж</p>
-        <div class="contact-icons">
-          <img src={whatsapp} alt="whatsapp" class="whatsapp" />
-          <img src={telegram} alt="telegram" class="telegram" />
-        </div>
+  <div class="workerbox">
+    <div class="workerblock">
+      <img src={worker} alt="worker" class="worker" />
+      <p class="textFon1">ИВАНОВ ИВАН</p>
+      <p class="textFon2">Руководитель отдела продаж</p>
+      <div class="contact-icons">
+        <img src={whatsapp} alt="whatsapp" class="whatsapp" />
+        <img src={telegram} alt="telegram" class="telegram" />
       </div>
     </div>
+
+    <div class="workerblock">
+      <img src={worker} alt="worker" class="worker" />
+      <p class="textFon1">ИВАНОВ ИВАН</p>
+      <p class="textFon2">Руководитель отдела продаж</p>
+      <div class="contact-icons">
+        <img src={whatsapp} alt="whatsapp" class="whatsapp" />
+        <img src={telegram} alt="telegram" class="telegram" />
+        <img src={viber} alt="viber" class="viber" />
+      </div>
+    </div>
+
+    <div class="workerblock">
+      <img src={worker} alt="worker" class="worker" />
+      <p class="textFon1">ИВАНОВ ИВАН</p>
+      <p class="textFon2">Руководитель отдела продаж</p>
+      <div class="contact-icons">
+        <img src={whatsapp} alt="whatsapp" class="whatsapp" />
+        <img src={telegram} alt="telegram" class="telegram" />
+      </div>
+    </div>
+    <br/>
   </div>
+  <p class="textabout">
+    Время работы: Пн-Пт — с 9:00 до 18:00, Сб и Вс — выходной
+  </p>
+  <br/>
 </div>
 
 <Footer />
@@ -81,7 +69,7 @@
   @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
 
   .main-container {
-    padding: 0 6% 3% 6%;
+    padding: 0 6% 0% 6%;
   }
 
   .textlink {
@@ -113,7 +101,6 @@
     text-align: center;
     margin-top: 0%;
     padding: 0% 10%;
-
   }
 
   .textbigblack {

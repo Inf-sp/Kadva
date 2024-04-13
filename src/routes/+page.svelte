@@ -37,8 +37,8 @@
       <h1 class="textmailphone">info@oookst.com</h1>
     </div>
     <div class="logo-searchcart">
-      <img src={searchlogo} alt="searchlogo" class="searchlogo" />
-      <img src={cartlogo} alt="cartlogo" class="cartlogo" />
+      <a href="/shop"><img src={searchlogo} alt="searchlogo" class="navicon" /></a>
+      <a href="/cart"><img src={cartlogo} alt="cartlogo" class="navicon" /></a>
       <button on:click={toggleBurgerMenu} class="burger-menu-button">
         {#if isBurgerMenuOpen}
           ✕
@@ -60,27 +60,24 @@
     <source src={fon} type="video/mp4" />
   </video>
 
-
   <h1 class="textbig">Наши запчасти - это гарантия надежности</h1>
 
   <div class="container">
     <div class="chevron"></div>
     <div class="chevron"></div>
     <div class="chevron"></div>
-  </div>  
-
+  </div>
 </div>
-
 
 <div class="aboutmain">
   <h1 class="textred"><strong>УВАЖАЕМЫЕ ГОСПОДА!</strong></h1>
   <p class="textabout">
-    ООО «КАДВА СПЕЦТЕХ» - это гарантия надёжности
-    и долгой службы вашей специальной автотехники. Мы проводим плановое
-    и сервисное обслуживание строительной и другой техники. Наши
-    высококвалифицированные специалисты осуществляют ремонт двигателей
-    и трансмиссий в полном соответствии со стандартами производителей. В нашем
-    распоряжении современный техцентр с новейшим оборудованием и инструментами.
+    ООО «КАДВА СПЕЦТЕХ» - это гарантия надёжности и долгой службы вашей
+    специальной автотехники. Мы проводим плановое и сервисное обслуживание
+    строительной и другой техники. Наши высококвалифицированные специалисты
+    осуществляют ремонт двигателей и трансмиссий в полном соответствии
+    со стандартами производителей. В нашем распоряжении современный техцентр
+    с новейшим оборудованием и инструментами.
   </p>
   <img src={elementlogo} alt="elementlogo" class="elementlogo" />
 </div>
@@ -178,90 +175,74 @@
     z-index: -1;
   }
 
-
-.container {
-  width: 24px;
-  height: 24px;
-  text-align: center;
-  padding: 11% 49% 0 49%;
-}
-
-.chevron {
-  position: absolute;
-  width: 28px;
-  height: 8px;
-  opacity: 0;
-  transform: scale3d(0.5, 0.5, 0.5);
-  animation: move 3s ease-out infinite;
-}
-
-.chevron:first-child {
-  animation: move 3s ease-out 1s infinite;
-}
-
-.chevron:nth-child(2) {
-  animation: move 3s ease-out 2s infinite;
-}
-
-.chevron:before,
-.chevron:after {
-  content: ' ';
-  position: absolute;
-  top: 0;
-  height: 100%;
-  width: 51%;
-  background: #fff;
-}
-
-.chevron:before {
-  left: 0;
-  transform: skew(0deg, 30deg);
-}
-
-.chevron:after {
-  right: 0;
-  width: 50%;
-  transform: skew(0deg, -30deg);
-}
-
-@keyframes move {
-  25% {
-    opacity: 1;
-
+  .container {
+    width: 24px;
+    height: 24px;
+    text-align: center;
+    padding: 11% 49% 0 49%;
   }
-  33% {
-    opacity: 1;
-    transform: translateY(30px);
-  }
-  67% {
-    opacity: 1;
-    transform: translateY(40px);
-  }
-  100% {
+
+  .chevron {
+    position: absolute;
+    width: 28px;
+    height: 8px;
     opacity: 0;
-    transform: translateY(55px) scale3d(0.5, 0.5, 0.5);
+    transform: scale3d(0.5, 0.5, 0.5);
+    animation: move 3s ease-out infinite;
   }
-}
 
-.text {
-  display: block;
-  margin-top: 75px;
-  margin-left: -30px;
-  font-family: "Helvetica Neue", "Helvetica", Arial, sans-serif;
-  font-size: 12px;
-  color: #fff;
-  text-transform: uppercase;
-  white-space: nowrap;
-  opacity: .25;
-  animation: pulse 2s linear alternate infinite;
-}
-
-@keyframes pulse {
-  to {
-    opacity: 1;
+  .chevron:first-child {
+    animation: move 3s ease-out 1s infinite;
   }
-}
 
+  .chevron:nth-child(2) {
+    animation: move 3s ease-out 2s infinite;
+  }
+
+  .chevron:before,
+  .chevron:after {
+    content: " ";
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 51%;
+    background: #fff;
+  }
+
+  .chevron:before {
+    left: 0;
+    transform: skew(0deg, 30deg);
+  }
+
+  .chevron:after {
+    right: 0;
+    width: 50%;
+    transform: skew(0deg, -30deg);
+  }
+
+  @keyframes move {
+    25% {
+      opacity: 1;
+    }
+    33% {
+      opacity: 1;
+      transform: translateY(30px);
+    }
+    67% {
+      opacity: 1;
+      transform: translateY(40px);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(55px) scale3d(0.5, 0.5, 0.5);
+    }
+  }
+
+  @keyframes pulse {
+    to {
+      opacity: 1;
+    }
+  }
 
   .logowhite {
     display: none;
@@ -325,9 +306,8 @@
     gap: 30px;
   }
 
-  .searchlogo {
-    display: flex;
-    justify-content: space-between;
+  .navicon {
+    padding-top: 9px;
   }
 
   .textmailphone {

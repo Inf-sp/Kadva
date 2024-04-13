@@ -1,52 +1,82 @@
 <script>
   import Nav from "../../lib/nav.svelte";
   import Footer from "../../lib/footer.svelte";
-  import brand1 from "../../images/brands/1.svg";
-  import brand2 from "../../images/brands/2.svg";
-  import brand3 from "../../images/brands/3.svg";
-  import brand4 from "../../images/brands/4.svg";
-  import brand5 from "../../images/brands/5.svg";
-  import brand6 from "../../images/brands/6.svg";
-  import brand7 from "../../images/brands/7.svg";
-  import brand8 from "../../images/brands/8.svg";
 </script>
 
 <Nav />
-<div><p class="textlink"><a href="/">Главная</a> - Сервис</p></div>
-<div class="brands">
-  <h1 class="textbigblack">Мы поставщики запчастей, фильтров и масел</h1>
-  <p class="textabout">
-    У нас имеется широкий выбор оригинальных и неоригинальных запчастей, а также
-    мы предоставляем консультации и помощь в подборе, гарантируя качество всех
-    продаваемых деталей.
-  </p>
-  <div class="brands-container">
-    <img src={brand1} alt="Brand 1" />
-    <img src={brand2} alt="Brand 2" />
-    <img src={brand3} alt="Brand 3" />
-    <img src={brand4} alt="Brand 4" />
-    <img src={brand5} alt="Brand 5" />
-    <img src={brand6} alt="Brand 6" />
-    <img src={brand7} alt="Brand 7" />
-    <img src={brand8} alt="Brand 8" />
+<div class="main-container">
+  <div><p class="textlink"><a href="/">Главная</a> - Сервис</p></div>
+  <h1 class="textbigblack">От подбора до доставки</h1>
+
+  <div class="servistable">
+    <div class="block-container">
+      <div class="block">
+        <div class="blockico">🛠️</div>
+        <div class="twotext">
+          <p class="textFon1">Изобилие вариантов</p>
+          <p class="textFon2">
+            Широкий выбор оригинальных и неоригинальных деталей для вашей
+            техники.
+          </p>
+        </div>
+      </div>
+      <div class="block">
+        <div class="blockico">🔍</div>
+        <div class="twotext">
+          <p class="textFon1">Экспертные советы</p>
+          <p class="textFon2">
+            Профессиональные консультации при подборе идеальных деталей.
+          </p>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="block-container">
+      <div class="block">
+        <div class="blockico">🚚</div>
+        <div class="twotext">
+          <p class="textFon1">Прямо к вам</p>
+          <p class="textFon2">Доставка по всей России прямо к вам.</p>
+        </div>
+      </div>
+      <div class="block">
+        <div class="blockico">🔒</div>
+        <div class="twotext">
+          <p class="textFon1">Надежная гарантия</p>
+          <p class="textFon2">Гарантия качества через строгий контроль.</p>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="block-container">
+      <div class="block">
+        <div class="blockico">👨‍🔧</div>
+        <div class="twotext">
+          <p class="textFon1">Всегда готовы</p>
+          <p class="textFon2">
+            Квалифицированные специалисты всегда готовы помочь.
+          </p>
+        </div>
+      </div>
+      <div class="block">
+        <div class="blockico">💼</div>
+        <div class="twotext">
+          <p class="textFon1">Выгода</p>
+          <p class="textFon2">
+            Оптовые цены и специальные предложения для бизнес-партнёров.
+          </p>
+        </div>
+      </div>
+    </div>
   </div>
   <br />
-
-  <h1 class="textbigblack">От подбора до доставки:</h1>
-  <p class="textabout">
-    🛠️ Широкий выбор оригинальных и неоригинальных деталей; <br />
-    🔍 Профессиональные консультации при подборе;<br />
-    🚚 Доставка по всей России; <br />
-    🔒 Гарантия качества через строгий контроль;<br />
-    👨‍🔧 Квалифицированные специалисты всегда готовы помочь;<br />
-    💼 Оптовые цены и специальные предложения для бизнес-партнёров;<br />
-    💰 Удобные условия оплаты для вашего комфорта.<br />
-    <br /><br />
-    Наш приоритет — гарантировать высокое качество запчастей и обслуживания, чтобы ваш бизнес
-    процветал, основываясь на надёжности, качестве и вашем удовлетворении.
-  </p>
-
-  <br />
+    <div>
+      <p class="textabout"><br />
+      Наш приоритет — гарантировать высокое качество запчастей и обслуживания,
+        чтобы ваш бизнес процветал, основываясь на надёжности, качестве и вашем удовлетворении.</p>
+    </div>
 </div>
 
 <Footer />
@@ -54,19 +84,27 @@
 <style>
   @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
 
-  .brands-container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+  .main-container {
+    padding: 0 6% 3% 6%;
   }
 
-  .brands {
-    padding: 1% 6%;
+  .textlink {
+    color: gray;
+    font-size: 14px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300;
+    word-wrap: break-word;
+    text-align: center;
+    padding-top: 2%;
   }
 
-  .brands-container img {
-    max-height: 45px;
-    margin: 20px;
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  a:hover {
+    color: black;
   }
 
   .textabout {
@@ -97,26 +135,69 @@
     text-align: center;
   }
 
-  .textlink {
+  .twotext {
+    display: flex;
+    flex-direction: column;
+    padding: 0 6%;
+    gap: 5%;
+  }
+
+  .servistable {
+    display: flex;
+    justify-content: center;
+    gap: 5%;
+    padding: 2% 0;
+  }
+
+  .block-container {
+    max-width: 30%;
+    display: flex;
+    flex-direction: column;
+    gap: 15%;
+  }
+
+  .block {
+    display: flex;
+    padding: 0 20px;
+    min-height: 50%;
+  }
+
+  .blockico {
+    display: flex;
+    justify-content: center;
+    gap: 20%;
+    margin-top: 5%;
+  }
+
+  .textFon1 {
+    color: black;
+    font-size: 14px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    word-wrap: break-word;
+    text-align: left;
+    margin-bottom: 1%;
+  }
+
+  .textFon2 {
     color: gray;
     font-size: 14px;
     font-family: "Montserrat", sans-serif;
     font-weight: 300;
     word-wrap: break-word;
-    text-align: center;
-    padding-top: 2%;
-  }
-
-  a {
-    text-decoration: none;
-    color: inherit;
-  }
-
-  a:hover {
-    color: black;
+    text-align: left;
+    margin: 0%;
   }
 
   @media only screen and (max-width: 800px) {
+    .servistable {
+      flex-direction: column;
+    }
+
+    .block-container {
+      max-width: 100%;
+    }
+
     .textabout {
       font-size: 16px;
     }

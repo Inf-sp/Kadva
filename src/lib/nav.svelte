@@ -26,8 +26,8 @@
       <h1 class="textmailphone">info@oookst.com</h1>
     </div>
     <div class="logo-searchcart">
-      <img src={searchlogo} alt="searchlogo" class="searchlogo" />
-      <img src={cartlogo} alt="cartlogo" class="cartlogo" />
+      <a href="/shop"><img src={searchlogo} alt="searchlogo" class="navicon" /></a>
+      <a href="/cart"><img src={cartlogo} alt="cartlogo" class="navicon" /></a>
       <button on:click={toggleBurgerMenu} class="burger-menu-button">
         {#if isBurgerMenuOpen}
           ✕
@@ -116,9 +116,8 @@
     gap: 30px;
   }
 
-  .searchlogo {
-    display: flex;
-    justify-content: space-between;
+  .navicon {
+    padding-top: 9px;
   }
 
   .textmailphone {
