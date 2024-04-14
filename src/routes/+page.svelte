@@ -26,6 +26,14 @@
       logoTop.style.background = "";
     }
   }
+
+  function scrollToAbout() {
+    const aboutMain = document.querySelector(".aboutmain");
+    if (aboutMain) {
+      aboutMain.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
 </script>
 
 <div class="main-desktop">
@@ -37,7 +45,9 @@
       <h1 class="textmailphone">info@oookst.com</h1>
     </div>
     <div class="logo-searchcart">
-      <a href="/shop"><img src={searchlogo} alt="searchlogo" class="navicon" /></a>
+      <a href="/shop"
+        ><img src={searchlogo} alt="searchlogo" class="navicon" /></a
+      >
       <a href="/cart"><img src={cartlogo} alt="cartlogo" class="navicon" /></a>
       <button on:click={toggleBurgerMenu} class="burger-menu-button">
         {#if isBurgerMenuOpen}
@@ -62,7 +72,7 @@
 
   <h1 class="textbig">Наши запчасти - это гарантия надежности</h1>
 
-  <div class="container">
+  <div class="container" on:click={scrollToAbout}>
     <div class="chevron"></div>
     <div class="chevron"></div>
     <div class="chevron"></div>
@@ -180,6 +190,10 @@
     height: 24px;
     text-align: center;
     padding: 11% 49% 0 49%;
+  }
+
+  .container:hover {
+    cursor: pointer;
   }
 
   .chevron {
@@ -382,12 +396,12 @@
   }
 
   .Repair {
-    display: center;
     padding: 2% 6%;
   }
 
   .parent-container {
     display: flex;
+    justify-content: center;
     gap: 5%;
   }
 
@@ -479,21 +493,27 @@
       display: block;
     }
 
+    .container {
+      padding: 60% 49% 0 49%;
+    }
+
     .textmailphone {
       display: none;
     }
 
-    .aboutmain {
+    .aboutmain,
+    .brands {
       padding: 2% 6%;
     }
 
     .repairbox {
       flex-wrap: wrap;
-      gap: 2%;
     }
 
     .RepairBlock {
-      width: 35%;
+      flex-grow: 0;
+      flex-shrink: 0;
+      flex-basis: 35%;
     }
   }
 </style>

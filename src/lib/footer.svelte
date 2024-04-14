@@ -1,5 +1,24 @@
 <script>
   import footerdesk from "../images/footerdesk.svg";
+
+  window.onscroll = function () {
+    const button = document.querySelector(".scroll-to-top");
+    if (
+      window.pageYOffset >
+      document.body.offsetHeight - window.outerHeight - 100
+    ) {
+      button.style.display = "flex";
+    } else {
+      button.style.display = "none";
+    }
+  };
+
+  function scrollToTop() {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }
 </script>
 
 <footer class="info">
@@ -90,6 +109,7 @@
       </div>
     </form>
   </div>
+  <button class="scroll-to-top" on:click={scrollToTop}>↑</button>
 </footer>
 
 <style>
@@ -233,6 +253,23 @@
     text-transform: uppercase;
     cursor: pointer;
     margin-top: auto;
+  }
+
+  .scroll-to-top {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: black;
+    color: red;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
   }
 
   @media only screen and (max-width: 800px) {

@@ -12,7 +12,6 @@
 <div class="main-container">
   <div><p class="textlink"><a href="/">Главная</a> - О компании</p></div>
   <h1 class="textbigblack">ООО «КАДВА СПЕЦТЕХ»</h1>
-  <h1 class="textbigblack">ЦЕНТРАЛЬНЫЙ ОФИС В САМАРЕ</h1>
   <p class="textabout">
     443056, Самарская область, г Самара, Подшипниковая ул,  влд. 8 стр. 2,офис
     215
@@ -55,12 +54,12 @@
         <img src={telegram} alt="telegram" class="telegram" />
       </div>
     </div>
-    <br/>
+    <br />
   </div>
   <p class="textabout">
     Время работы: Пн-Пт — с 9:00 до 18:00, Сб и Вс — выходной
   </p>
-  <br/>
+  <br />
 </div>
 
 <Footer />
