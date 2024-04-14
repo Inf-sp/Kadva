@@ -1,5 +1,6 @@
 <script>
   import fon from "../video/fon.mp4";
+  import poster from "../video/poster.jpg";
   import logo from "../images/logo.svg";
   import searchlogo from "../images/search.svg";
   import cartlogo from "../images/cart.svg";
@@ -66,7 +67,7 @@
       <li><a href="/contact">О компании</a></li>
     </ul>
   </nav>
-  <video autoplay muted loop id="background-video">
+  <video autoplay muted loop playsinline poster={poster} id="background-video">
     <source src={fon} type="video/mp4" />
   </video>
 
@@ -431,7 +432,7 @@
 
   .repairbutton {
     width: 100%;
-    height: 36px;
+    min-height: 36px;
     background: linear-gradient(
       90deg,
       #e62a33 0%,
@@ -452,7 +453,7 @@
 
   .repairbuttonblack {
     width: 100%;
-    height: 36px;
+    min-height: 36px;
     background: black;
     border: none;
     border-radius: 8px;

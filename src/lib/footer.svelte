@@ -51,7 +51,7 @@
             не является публичной офертой, определяемой положениями Статьи
             437 Гражданского кодекса Российской Федерации.
           </p>
-          <br /> <br />
+          <br />
           <h2 class="textbold">© 2024 ООО «КСТ» <br /></h2>
         </div>
       </div>
@@ -71,7 +71,7 @@
         />
         <input
           type="text"
-          class="name"
+          id="name"
           name="name"
           placeholder="Как вас зовут?"
           required
@@ -82,7 +82,7 @@
         ><br />
         <input
           type="email"
-          class="email"
+          id="email"
           name="email"
           placeholder="info@mail.ru"
           required
@@ -92,18 +92,18 @@
         <label for="phone">Телефон</label><br />
         <input
           type="tel"
-          class="phone"
+          id="phone"
           name="phone"
           placeholder="+7 800 770 00 59"
         /><br />
       </div>
       <div>
         <label for="message">Сообщение <span class="star">*</span></label><br />
-        <input type="text" class="message" name="message" required /><br />
+        <input type="text" id="message" name="message" required /><br />
       </div>
       <br />
       <div>
-        <input type="checkbox" class="myCheckbox" name="myCheckbox" required />
+        <input type="checkbox" id="myCheckbox" name="myCheckbox" required />
         <label for="myCheckbox" class="textgray"
           >Я согласен с Политикой конфиденциальности</label
         ><br /><br />
@@ -218,9 +218,9 @@
     margin: 0;
   }
 
-  .name,
-  .email,
-  .phone {
+  #name,
+  #email,
+  #phone {
     width: 100%;
     height: 36px;
     border-radius: 11px;
@@ -228,7 +228,7 @@
     margin: 15px 0;
   }
 
-  .message {
+  #message {
     width: 100%;
     height: 70px;
     border-radius: 11px;
@@ -282,6 +282,7 @@
 
     .left-footer {
       order: 2;
+      padding: 0 6% 6% 6%;
     }
 
     .right-footer {
