@@ -1,17 +1,19 @@
 <script>
   import footerdesk from "../images/footerdesk.svg";
 
-  window.onscroll = function () {
-    const button = document.querySelector(".scroll-to-top");
-    if (
-      window.pageYOffset >
-      document.body.offsetHeight - window.outerHeight - 100
-    ) {
-      button.style.display = "flex";
-    } else {
-      button.style.display = "none";
-    }
-  };
+  if (typeof window !== "undefined") {
+    window.onscroll = function () {
+      const button = document.querySelector(".scroll-to-top");
+      if (
+        window.pageYOffset >
+        document.body.offsetHeight - window.outerHeight - 100
+      ) {
+        button.style.display = "flex";
+      } else {
+        button.style.display = "none";
+      }
+    };
+  }
 
   function scrollToTop() {
     window.scrollTo({
