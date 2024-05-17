@@ -336,7 +336,7 @@
 
   .textbig {
     color: white;
-    font-size: 38px;
+    font-size: 48px;
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     word-wrap: break-word;

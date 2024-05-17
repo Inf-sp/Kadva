@@ -112,6 +112,10 @@
     </form>
   </div>
   <button class="scroll-to-top" on:click={scrollToTop}>↑</button>
+<!--
+  Hi, I'm Dmitry M. - Web and UI/UX Designer, and a Svelte enthusiast. Crafting intuitive web applications with a blend of aesthetic brilliance and seamless user experience. Explore more at my GitHub https://github.com/Inf-sp
+-->
+
 </footer>
 
 <style>

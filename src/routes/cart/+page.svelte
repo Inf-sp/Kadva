@@ -24,10 +24,10 @@
   @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
 
   img {
-    max-width: 100%; /* Максимальная ширина изображения */
-    height: auto; /* Автоматический расчет высоты */
-    display: block; /* Чтобы применить margin: auto; */
-    margin: 0 auto; /* Центрирование изображения по горизонтали */
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
 }
 
 .cartmobile {
