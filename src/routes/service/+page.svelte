@@ -175,7 +175,7 @@
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     word-wrap: break-word;
-    text-align: left;
+    text-align: center;
     margin-bottom: 1%;
   }
 
@@ -185,7 +185,7 @@
     font-family: "Montserrat", sans-serif;
     font-weight: 300;
     word-wrap: break-word;
-    text-align: left;
+    text-align: center;
     margin: 0%;
   }
 
@@ -197,6 +197,12 @@
     .block-container {
       max-width: 100%;
     }
+
+
+  .block {
+    display: block;
+    padding: 0%;
+  }
 
     .textabout {
       font-size: 16px;

@@ -11,10 +11,6 @@
   import brand2 from "../images/brands/2.svg";
   import brand3 from "../images/brands/3.svg";
   import brand4 from "../images/brands/4.svg";
-  import brand5 from "../images/brands/5.svg";
-  import brand6 from "../images/brands/6.svg";
-  import brand7 from "../images/brands/7.svg";
-  import brand8 from "../images/brands/8.svg";
 
   let isBurgerMenuOpen = false;
 
@@ -83,15 +79,76 @@
 <div class="aboutmain">
   <h1 class="textred"><strong>УВАЖАЕМЫЕ ГОСПОДА!</strong></h1>
   <p class="textabout">
-    ООО «КАДВА СПЕЦТЕХ» - это гарантия надёжности и долгой службы вашей
-    специальной автотехники. Мы проводим плановое и сервисное обслуживание
-    строительной и другой техники. Наши высококвалифицированные специалисты
-    осуществляют ремонт двигателей и трансмиссий в полном соответствии
-    со стандартами производителей. В нашем распоряжении современный техцентр
-    с новейшим оборудованием и инструментами.
+    ООО «КАДВА СПЕЦТЕХ» - это гарантия надёжности и долгой службы вашей специальной автотехники. Наш магазин предоставляет клиентам возможность легко и удобно приобрести необходимые запчасти. Мы предлагаем конкурентоспособные цены и оперативную доставку по всей России. Наша команда экспертов всегда готова помочь вам с выбором подходящих деталей. 
+    <div class="servistable">
+      <div class="block-container">
+        <div class="block">
+          <div class="blockico">🛠️</div>
+          <div class="twotext">
+            <p class="textFon1">Изобилие вариантов</p>
+            <p class="textFon2">
+              Широкий выбор оригинальных и неоригинальных деталей для вашей
+              техники.
+            </p>
+          </div>
+        </div>
+        <div class="block">
+          <div class="blockico">🔍</div>
+          <div class="twotext">
+            <p class="textFon1">Экспертные советы</p>
+            <p class="textFon2">
+              Профессиональные консультации при подборе идеальных деталей.
+            </p>
+          </div>
+        </div>
+      </div>
+  
+  
+      <div class="block-container">
+        <div class="block">
+          <div class="blockico">🚚</div>
+          <div class="twotext">
+            <p class="textFon1">Прямо к вам</p>
+            <p class="textFon2">Доставка по всей России прямо к вам.</p>
+          </div>
+        </div>
+        <div class="block">
+          <div class="blockico">🔒</div>
+          <div class="twotext">
+            <p class="textFon1">Надежная гарантия</p>
+            <p class="textFon2">Гарантия качества через строгий контроль.</p>
+          </div>
+        </div>
+      </div>
+  
+  
+      <div class="block-container">
+        <div class="block">
+          <div class="blockico">👨‍🔧</div>
+          <div class="twotext">
+            <p class="textFon1">Всегда готовы</p>
+            <p class="textFon2">
+              Квалифицированные специалисты всегда готовы помочь.
+            </p>
+          </div>
+        </div>
+        <div class="block">
+          <div class="blockico">💼</div>
+          <div class="twotext">
+            <p class="textFon1">Выгода</p>
+            <p class="textFon2">
+              Оптовые цены и специальные предложения для бизнес-партнёров.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+    <p class="textabout">
+    Мы понимаем, что надёжность и производительность вашей специальной техники играют важную роль в вашем бизнесе. Поэтому мы стремимся предоставить нашим клиентам только лучшие запчасти и высокий уровень обслуживания. Наш магазин — это не просто место покупки, это партнёрство, направленное на ваш успех. С нами вы можете быть уверены, что ваша техника всегда будет в отличной рабочей форме. Сделайте правильный выбор, выбирая нашу компанию для поставки запчастей и сервиса. Надёжность, качество и удовлетворённость клиентов — наши приоритеты.
   </p>
-  <img src={elementlogo} alt="elementlogo" class="elementlogo" />
 </div>
+
 
 <div class="brands">
   <h1 class="textbigblack">Мы поставщики запчастей, фильтров и масел</h1>
@@ -105,10 +162,6 @@
     <img src={brand2} alt="Brand 2" />
     <img src={brand3} alt="Brand 3" />
     <img src={brand4} alt="Brand 4" />
-    <img src={brand5} alt="Brand 5" />
-    <img src={brand6} alt="Brand 6" />
-    <img src={brand7} alt="Brand 7" />
-    <img src={brand8} alt="Brand 8" />
   </div>
   <br />
 </div>
@@ -336,7 +389,7 @@
 
   .textbig {
     color: white;
-    font-size: 48px;
+    font-size: 45px;
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     word-wrap: break-word;
@@ -352,8 +405,63 @@
     word-wrap: break-word;
     line-height: 1.5;
     text-align: center;
-    padding: 0% 10%;
+    padding: 0% 5%;
     margin-top: 0%;
+  }
+
+
+  .twotext {
+    display: flex;
+    flex-direction: column;
+    padding: 0 6%;
+    gap: 5%;
+  }
+
+  .servistable {
+    display: flex;
+    justify-content: center;
+    gap: 5%;
+    padding: 2% 0;
+  }
+
+  .block-container {
+    max-width: 30%;
+    display: flex;
+    flex-direction: column;
+    gap: 15%;
+  }
+
+  .block {
+    display: flex;
+    padding: 0 20px;
+    min-height: 50%;
+  }
+
+  .blockico {
+    display: flex;
+    justify-content: center;
+    gap: 20%;
+    margin-top: 5%;
+  }
+
+  .textFon1 {
+    color: black;
+    font-size: 14px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    word-wrap: break-word;
+    text-align: left;
+    margin-bottom: 1%;
+  }
+
+  .textFon2 {
+    color: gray;
+    font-size: 14px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300;
+    word-wrap: break-word;
+    text-align: left;
+    margin: 0%;
   }
 
   .aboutmain {
@@ -495,13 +603,18 @@
     }
 
     .container {
-      padding: 60% 49% 0 49%;
+      padding: 40% 49% 0 49%;
     }
 
     .textmailphone {
       display: none;
     }
 
+    .textabout {
+      padding: 0% 0%;
+      font-size: 14px;
+    }
+   
     .aboutmain,
     .brands {
       padding: 2% 6%;
@@ -516,5 +629,18 @@
       flex-shrink: 0;
       flex-basis: 35%;
     }
+
+    .servistable {
+      flex-direction: column;
+    }
+
+    .block-container {
+      max-width: 100%;
+    }
+
+    .block {
+    display: block;
+    padding: 0%;
+  }
   }
 </style>

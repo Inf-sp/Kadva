@@ -287,15 +287,20 @@
     .left-footer {
       order: 2;
       padding: 0 6% 6% 6%;
+      text-align: center;
     }
 
     .right-footer {
       order: 1;
       padding: 10% 6%;
+      text-align: center;
+
     }
 
     .footerdesk-container {
       display: none;
+      text-align: center;
+
     }
   }
 </style>
