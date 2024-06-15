@@ -4,8 +4,9 @@
   import logo from "../images/logo.svg";
   import searchlogo from "../images/search.svg";
   import cartlogo from "../images/cart.svg";
-  import bosch from "../images/boschlogo.svg";
-  import elementlogo from "../images/elementlogo.svg";
+  import ico1 from "../images/ico1.svg";
+  import ico2 from "../images/ico2.svg";
+  import ico3 from "../images/ico3.svg";
   import Footer from "../lib/footer.svelte";
   import brand1 from "../images/brands/1.svg";
   import brand2 from "../images/brands/2.svg";
@@ -30,7 +31,6 @@
       aboutMain.scrollIntoView({ behavior: "smooth" });
     }
   }
-
 </script>
 
 <div class="main-desktop">
@@ -63,7 +63,7 @@
       <li><a href="/contact">О компании</a></li>
     </ul>
   </nav>
-  <video autoplay muted loop playsinline poster={poster} id="background-video">
+  <video autoplay muted loop playsinline {poster} id="background-video">
     <source src={fon} type="video/mp4" />
   </video>
 
@@ -79,145 +79,140 @@
 <div class="aboutmain">
   <h1 class="textred"><strong>УВАЖАЕМЫЕ ГОСПОДА!</strong></h1>
   <p class="textabout">
-    ООО «КАДВА СПЕЦТЕХ» - это гарантия надёжности и долгой службы вашей специальной автотехники. Наш магазин предоставляет клиентам возможность легко и удобно приобрести необходимые запчасти. Мы предлагаем конкурентоспособные цены и оперативную доставку по всей России. Наша команда экспертов всегда готова помочь вам с выбором подходящих деталей. 
-    <div class="servistable">
-      <div class="block-container">
-        <div class="block">
-          <div class="blockico">🛠️</div>
-          <div class="twotext">
-            <p class="textFon1">Изобилие вариантов</p>
-            <p class="textFon2">
-              Широкий выбор оригинальных и неоригинальных деталей для вашей
-              техники.
-            </p>
-          </div>
-        </div>
-        <div class="block">
-          <div class="blockico">🔍</div>
-          <div class="twotext">
-            <p class="textFon1">Экспертные советы</p>
-            <p class="textFon2">
-              Профессиональные консультации при подборе идеальных деталей.
-            </p>
-          </div>
+    ООО «КАДВА СПЕЦТЕХ» - это гарантия надёжности и долгой службы вашей
+    специальной автотехники. Наш магазин предоставляет клиентам возможность
+    легко и удобно приобрести необходимые запчасти. Мы предлагаем
+    конкурентоспособные цены и оперативную доставку по всей России. Наша команда
+    экспертов всегда готова помочь вам с выбором подходящих деталей.
+  </p>
+  <div class="servistable">
+    <div class="block-container">
+      <div class="block">
+        <div class="twotext">
+          <p class="textFon1">🛠️<br /> ИЗОБИЛИЕ ВАРИАНТОВ</p>
+          <p class="textFon2">
+            Широкий выбор оригинальных и неоригинальных деталей для вашей
+            техники
+          </p>
         </div>
       </div>
-  
-  
-      <div class="block-container">
-        <div class="block">
-          <div class="blockico">🚚</div>
-          <div class="twotext">
-            <p class="textFon1">Прямо к вам</p>
-            <p class="textFon2">Доставка по всей России прямо к вам.</p>
-          </div>
-        </div>
-        <div class="block">
-          <div class="blockico">🔒</div>
-          <div class="twotext">
-            <p class="textFon1">Надежная гарантия</p>
-            <p class="textFon2">Гарантия качества через строгий контроль.</p>
-          </div>
-        </div>
-      </div>
-  
-  
-      <div class="block-container">
-        <div class="block">
-          <div class="blockico">👨‍🔧</div>
-          <div class="twotext">
-            <p class="textFon1">Всегда готовы</p>
-            <p class="textFon2">
-              Квалифицированные специалисты всегда готовы помочь.
-            </p>
-          </div>
-        </div>
-        <div class="block">
-          <div class="blockico">💼</div>
-          <div class="twotext">
-            <p class="textFon1">Выгода</p>
-            <p class="textFon2">
-              Оптовые цены и специальные предложения для бизнес-партнёров.
-            </p>
-          </div>
+      <div class="block">
+        <div class="twotext">
+          <p class="textFon1">🔍<br /> ЭКСПЕРТНЫЕ СОВЕТЫ</p>
+          <p class="textFon2">
+            Профессиональные консультации при подборе идеальных деталей
+          </p>
         </div>
       </div>
     </div>
-    <br>
-    <p class="textabout">
-    Мы понимаем, что надёжность и производительность вашей специальной техники играют важную роль в вашем бизнесе. Поэтому мы стремимся предоставить нашим клиентам только лучшие запчасти и высокий уровень обслуживания. Наш магазин — это не просто место покупки, это партнёрство, направленное на ваш успех. С нами вы можете быть уверены, что ваша техника всегда будет в отличной рабочей форме. Сделайте правильный выбор, выбирая нашу компанию для поставки запчастей и сервиса. Надёжность, качество и удовлетворённость клиентов — наши приоритеты.
+
+    <div class="block-container">
+      <div class="block">
+        <div class="twotext">
+          <p class="textFon1">🚚<br />РАЗНЫЕ СПОСОБЫ ДОСТАВКИ</p>
+          <p class="textFon2">
+            Доставляем сами, транспортными компаниями или самовывоз
+          </p>
+        </div>
+      </div>
+      <div class="block">
+        <div class="twotext">
+          <p class="textFon1">🔒<br />ГАРАНТИЯ НА ВСЕ ЗАПЧАСТИ</p>
+          <p class="textFon2">
+            На все запасные части действует гарантия завода-производителя
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="block-container">
+      <div class="block">
+        <div class="twotext">
+          <p class="textFon1">👨‍🔧<br />ЗАМЕНА И МОНТАЖ</p>
+          <p class="textFon2">
+            Наши механики могут установить или заменить любые детали, купленные
+            у нас
+          </p>
+        </div>
+      </div>
+      <div class="block">
+        <div class="twotext">
+          <p class="textFon1">💼<br />СКИДКИ</p>
+          <p class="textFon2">
+            Вы получаете скидку на стоимость работы механиков при покупке
+            запчастей у нас
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <br />
+  <p class="textabout">
+    Мы понимаем, что надёжность и производительность вашей специальной техники
+    играют важную роль в вашем бизнесе. Поэтому мы стремимся предоставить нашим
+    клиентам только лучшие запчасти и высокий уровень обслуживания.
+    Наш магазин — это не просто место покупки, это партнёрство, направленное
+    на ваш успех. С нами вы можете быть уверены, что ваша техника всегда будет
+    в отличной рабочей форме. Сделайте правильный выбор, выбирая нашу компанию
+    для поставки запчастей и сервиса. Надёжность, качество и удовлетворённость
+    клиентов — наши приоритеты.
   </p>
 </div>
 
-
 <div class="brands">
-  <h1 class="textbigblack">Мы поставщики запчастей, фильтров и масел</h1>
-  <p class="textabout">
-    У нас имеется широкий выбор оригинальных и неоригинальных запчастей, а также
-    мы предоставляем консультации и помощь в подборе, гарантируя качество всех
-    продаваемых деталей.
-  </p>
+  <h1 class="title">Мы поставщики запчастей, фильтров и масел</h1>
   <div class="brands-container">
     <img src={brand1} alt="Brand 1" />
     <img src={brand2} alt="Brand 2" />
     <img src={brand3} alt="Brand 3" />
     <img src={brand4} alt="Brand 4" />
   </div>
-  <br />
+  <p class="textabout">
+    У нас имеется широкий выбор оригинальных и неоригинальных запчастей, а также
+    мы предоставляем консультации и помощь в подборе, гарантируя качество всех
+    продаваемых деталей.
+  </p>
 </div>
 
-<div class="Repair">
-  <h1 class="textbigblack">
-    Лучший выбор скидочных предложений на популярные товары!
-  </h1>
+<div class="aboutmain">
+  <h1 class="title">Сервис</h1>
   <p class="textabout">
     Постоянное обновление ассортимента. Наличие основных расходных деталей
     и фильтров. Наличие собственного сервиса с возможностью ремонта различных
     узлов вашей техники.
   </p>
 
-  <div class="repairbox">
     <div class="parent-container">
-      <div class="RepairBlock">
-        <p class="textFon1">Топливный насос высокого давления</p>
+      <div class="RepairBlock1">
+        <img src={ico1} alt="ico1" class="ico" />
+        <p class="textFon1">ОСМОТР</p>
         <p class="textFon2">
-          ОРИГИНАЛ ТНВД COMMON RAIL Weichai WP7 Евро4-5 610800080979 BOSCH
+          Бесплатный осмотр спецтехники на предмет скрытых дефектов
         </p>
-        <img src={bosch} alt="boschlogo" class="boschlogo" />
-        <button class="repairbutton"> Добавить </button>
+        <br>
+        <button class="repairbutton"> ЗАКАЗАТЬ </button>
       </div>
 
-      <div class="RepairBlock">
-        <p class="textFon1">Топливный насос высокого давления</p>
-        <p class="textFon2">
-          ОРИГИНАЛ ТНВД COMMON RAIL Weichai WP7 Евро4-5 610800080979 BOSCH
-        </p>
-        <img src={bosch} alt="boschlogo" class="boschlogo" />
-        <button class="repairbuttonblack"> Перейти в корзину </button>
+      <div class="RepairBlock2">
+        <img src={ico2} alt="ico2" class="ico" />
+        <p class="textFon1">ДИАГНОСТИКА</p>
+        <p class="textFon2">          Услуга поможет узнать состояние всех узлов и агрегатов        </p>
+        <br>
+        <button class="repairbutton"> ЗАКАЗАТЬ </button>
       </div>
-    </div>
-
-    <div class="parent-container">
-      <div class="RepairBlock">
-        <p class="textFon1">Топливный насос высокого давления</p>
+    
+         <div class="RepairBlock3">
+        <img src={ico3} alt="ico3" class="ico" />
+        <p class="textFon1">ОБНОВЛЕНИЕ</p>
         <p class="textFon2">
-          ОРИГИНАЛ ТНВД COMMON RAIL Weichai WP7 Евро4-5 610800080979 BOSCH
+          Данная услуга поможет модернизировать Вашу технику
         </p>
-        <img src={bosch} alt="boschlogo" class="boschlogo" />
-        <button class="repairbutton"> Добавить </button>
-      </div>
+        <br>
 
-      <div class="RepairBlock">
-        <p class="textFon1">Топливный насос высокого давления</p>
-        <p class="textFon2">
-          ОРИГИНАЛ ТНВД COMMON RAIL Weichai WP7 Евро4-5 610800080979 BOSCH
-        </p>
-        <img src={bosch} alt="boschlogo" class="boschlogo" />
-        <button class="repairbutton"> Добавить </button>
+        <button class="repairbutton"> ЗАКАЗАТЬ </button>
       </div>
     </div>
   </div>
-</div>
 
 <Footer />
 
@@ -404,44 +399,35 @@
     font-weight: 300;
     word-wrap: break-word;
     line-height: 1.5;
-    text-align: center;
-    padding: 0% 5%;
-    margin-top: 0%;
+    text-align: justify;
+    padding: 0% 3%;
+    margin-top: 3%;
   }
-
 
   .twotext {
     display: flex;
     flex-direction: column;
-    padding: 0 6%;
-    gap: 5%;
+    padding: 0 3%;
   }
 
   .servistable {
     display: flex;
     justify-content: center;
     gap: 5%;
-    padding: 2% 0;
   }
 
   .block-container {
     max-width: 30%;
     display: flex;
     flex-direction: column;
-    gap: 15%;
   }
 
   .block {
     display: flex;
     padding: 0 20px;
     min-height: 50%;
-  }
-
-  .blockico {
-    display: flex;
+    text-align: justify;
     justify-content: center;
-    gap: 20%;
-    margin-top: 5%;
   }
 
   .textFon1 {
@@ -464,16 +450,13 @@
     margin: 0%;
   }
 
-  .aboutmain {
-    padding: 1% 10%;
+  .aboutmain,
+  .brands {
+    padding: 1% 4%;
     text-align: center;
   }
 
-  .elementlogo {
-    max-height: 50px;
-  }
-
-  .textbigblack {
+  .title {
     color: black;
     font-size: 22px;
     font-family: "Montserrat", sans-serif;
@@ -489,7 +472,7 @@
     word-wrap: break-word;
     line-height: 1;
     min-width: 30%;
-    padding: 1% 5%;
+    padding: 1% 3%;
     text-align: center;
   }
 
@@ -497,6 +480,7 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    gap: 3%;
   }
 
   .brands-container img {
@@ -504,24 +488,20 @@
     margin: 20px;
   }
 
-  .Repair {
-    padding: 2% 6%;
+  .ico {
+    max-height: 45px;
   }
 
   .parent-container {
     display: flex;
     justify-content: center;
-    gap: 5%;
+    gap: 6%;
+    padding: 1% 3%;
+
   }
 
-  .repairbox {
-    display: flex;
-    justify-content: space-between;
-    gap: 2.5%;
-  }
-
-  .RepairBlock {
-    background-image: url("../images/fonblockrepair.png");
+  .RepairBlock1 {
+    background-image: url("../images/fonblock1.png");
     background-repeat: no-repeat;
     background-position: center;
     border-radius: 20px;
@@ -533,9 +513,31 @@
     align-items: center;
   }
 
-  .RepairBlock img {
-    width: 50%;
-    height: 50%;
+  .RepairBlock2 {
+    background-image: url("../images/fonblock2.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 20px;
+    padding: 10px 20px 20px 20px;
+    margin: 1.5% 0;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+
+  .RepairBlock3 {
+    background-image: url("../images/fonblock3.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 20px;
+    padding: 10px 20px 20px 20px;
+    margin: 1.5% 0;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
   .repairbutton {
@@ -548,21 +550,6 @@
       #c12127 85%,
       #aa2022 100%
     );
-    border: none;
-    border-radius: 8px;
-    color: white;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    font-size: 12px;
-    text-transform: uppercase;
-    cursor: pointer;
-    margin-top: auto;
-  }
-
-  .repairbuttonblack {
-    width: 100%;
-    min-height: 36px;
-    background: black;
     border: none;
     border-radius: 8px;
     color: white;
@@ -606,6 +593,10 @@
       padding: 40% 49% 0 49%;
     }
 
+    .title {
+      font-size: 18px;
+    }
+
     .textmailphone {
       display: none;
     }
@@ -614,20 +605,14 @@
       padding: 0% 0%;
       font-size: 14px;
     }
-   
-    .aboutmain,
-    .brands {
-      padding: 2% 6%;
+
+    .aboutmain {
+      padding: 2% 3%;
     }
 
-    .repairbox {
-      flex-wrap: wrap;
-    }
-
-    .RepairBlock {
-      flex-grow: 0;
-      flex-shrink: 0;
-      flex-basis: 35%;
+    .parent-container {
+      /* flex-wrap: wrap; */
+      flex-direction: column;
     }
 
     .servistable {
@@ -639,8 +624,8 @@
     }
 
     .block {
-    display: block;
-    padding: 0%;
-  }
+      display: block;
+      padding: 0%;
+    }
   }
 </style>
