@@ -1,7 +1,6 @@
 <script>
   import logowhite from "../images/logowhite.svg";
   import searchlogo from "../images/search.svg";
-  import cartlogo from "../images/cart.svg";
 
   let isBurgerMenuOpen = false;
 
@@ -27,7 +26,6 @@
     </div>
     <div class="logo-searchcart">
       <a href="/shop"><img src={searchlogo} alt="searchlogo" class="navicon" /></a>
-      <a href="/cart"><img src={cartlogo} alt="cartlogo" class="navicon" /></a>
       <button on:click={toggleBurgerMenu} class="burger-menu-button">
         {#if isBurgerMenuOpen}
           ✕
@@ -40,7 +38,7 @@
   <!-- Burger menu  -->
   <nav class="burger-menu">
     <ul style="display: {isBurgerMenuOpen ? 'block' : 'none'};">
-      <li><a href="/shop">Магазин</a></li>
+      <li><a href="/shop">Каталог</a></li>
       <li><a href="/service">Сервис</a></li>
       <li><a href="/contact">О компании</a></li>
     </ul>

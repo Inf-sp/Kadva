@@ -3,7 +3,6 @@
   import poster from "../video/poster.jpg";
   import logo from "../images/logo.svg";
   import searchlogo from "../images/search.svg";
-  import cartlogo from "../images/cart.svg";
   import ico1 from "../images/ico1.svg";
   import ico2 from "../images/ico2.svg";
   import ico3 from "../images/ico3.svg";
@@ -45,7 +44,7 @@
       <a href="/shop"
         ><img src={searchlogo} alt="searchlogo" class="navicon" /></a
       >
-      <a href="/cart"><img src={cartlogo} alt="cartlogo" class="navicon" /></a>
+
       <button on:click={toggleBurgerMenu} class="burger-menu-button">
         {#if isBurgerMenuOpen}
           ✕
@@ -58,7 +57,7 @@
   <!-- Burger menu  -->
   <nav class="burger-menu">
     <ul style="display: {isBurgerMenuOpen ? 'block' : 'none'};">
-      <li><a href="/shop">Магазин</a></li>
+      <li><a href="/shop">Каталог</a></li>
       <li><a href="/service">Сервис</a></li>
       <li><a href="/contact">О компании</a></li>
     </ul>
@@ -69,7 +68,12 @@
 
   <h1 class="textbig">Наши запчасти - это гарантия надежности</h1>
 
-  <div class="container" on:click={scrollToAbout}>
+  <div
+    class="container"
+    role="button"
+    tabindex="0"
+    on:click={scrollToAbout}
+  >
     <div class="chevron"></div>
     <div class="chevron"></div>
     <div class="chevron"></div>
@@ -177,42 +181,51 @@
 <div class="aboutmain">
   <h1 class="title">Сервис</h1>
   <p class="textabout">
-    Постоянное обновление ассортимента. Наличие основных расходных деталей
-    и фильтров. Наличие собственного сервиса с возможностью ремонта различных
-    узлов вашей техники.
+    Добро пожаловать в наш сервисный центр по обслуживанию спецтехники.
+    Мы постоянно обновляем ассортимент и всегда имеем в наличии основные
+    расходные детали и фильтры. Наш собственный сервис предоставляет возможность
+    ремонта различных узлов вашей техники.
   </p>
 
-    <div class="parent-container">
-      <div class="RepairBlock1">
-        <img src={ico1} alt="ico1" class="ico" />
-        <p class="textFon1">ОСМОТР</p>
-        <p class="textFon2">
-          Бесплатный осмотр спецтехники на предмет скрытых дефектов
-        </p>
-        <br>
-        <button class="repairbutton"> ЗАКАЗАТЬ </button>
-      </div>
+  <div class="parent-container">
+    <div class="RepairBlock1">
+      <img src={ico1} alt="ico1" class="ico" />
+      <p class="whitetext1">ОСМОТР</p>
+      <p class="whitetext2">
+        Бесплатный осмотр спецтехники на предмет скрытых дефектов
+      </p>
+      <br />
+      <button class="repairbutton"> ЗАКАЗАТЬ </button>
+    </div>
 
-      <div class="RepairBlock2">
-        <img src={ico2} alt="ico2" class="ico" />
-        <p class="textFon1">ДИАГНОСТИКА</p>
-        <p class="textFon2">          Услуга поможет узнать состояние всех узлов и агрегатов        </p>
-        <br>
-        <button class="repairbutton"> ЗАКАЗАТЬ </button>
-      </div>
-    
-         <div class="RepairBlock3">
-        <img src={ico3} alt="ico3" class="ico" />
-        <p class="textFon1">ОБНОВЛЕНИЕ</p>
-        <p class="textFon2">
-          Данная услуга поможет модернизировать Вашу технику
-        </p>
-        <br>
+    <div class="RepairBlock2">
+      <img src={ico2} alt="ico2" class="ico" />
+      <p class="whitetext1">ДИАГНОСТИКА</p>
+      <p class="whitetext2">
+        Услуга поможет узнать состояние всех узлов и агрегатов
+      </p>
+      <br />
+      <button class="repairbutton"> ЗАКАЗАТЬ </button>
+    </div>
 
-        <button class="repairbutton"> ЗАКАЗАТЬ </button>
-      </div>
+    <div class="RepairBlock3">
+      <img src={ico3} alt="ico3" class="ico" />
+      <p class="whitetext1">ОБНОВЛЕНИЕ</p>
+      <p class="whitetext2">
+        Данная услуга поможет модернизировать Вашу технику
+      </p>
+      <br />
+
+      <button class="repairbutton"> ЗАКАЗАТЬ </button>
     </div>
   </div>
+  <p class="textabout">
+    Опыт наших специалистов и современное оснащение гарантируют высокое качество
+    ремонта по доступным ценам. Широкий выбор оригинальных запчастей на складе
+    и большой штат профессионалов позволяют нам выполнять работы в кратчайшие
+    сроки.
+  </p>
+</div>
 
 <Footer />
 
@@ -401,7 +414,6 @@
     line-height: 1.5;
     text-align: justify;
     padding: 0% 3%;
-    margin-top: 3%;
   }
 
   .twotext {
@@ -436,17 +448,35 @@
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     word-wrap: break-word;
-    text-align: left;
+    text-align: center;
     margin-bottom: 1%;
   }
 
   .textFon2 {
-    color: gray;
+    color: black;
+    font-size: 14px;
+    font-weight: 300;
+    font-family: "Montserrat", sans-serif;
+    word-wrap: break-word;
+    text-align: center;
+  }
+
+  .whitetext1 {
+    color: white;
     font-size: 14px;
     font-family: "Montserrat", sans-serif;
-    font-weight: 300;
+    font-weight: 600;
     word-wrap: break-word;
     text-align: left;
+    margin-bottom: 1%;
+  }
+
+  .whitetext2 {
+    color: white;
+    font-size: 14px;
+    font-family: "Montserrat", sans-serif;
+    word-wrap: break-word;
+    text-align: justify;
     margin: 0%;
   }
 
@@ -496,8 +526,7 @@
     display: flex;
     justify-content: center;
     gap: 6%;
-    padding: 1% 3%;
-
+    padding: 0% 1%;
   }
 
   .RepairBlock1 {
@@ -511,6 +540,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    max-width: 25%;
   }
 
   .RepairBlock2 {
@@ -524,8 +554,8 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    max-width: 25%;
   }
-
 
   .RepairBlock3 {
     background-image: url("../images/fonblock3.png");
@@ -538,18 +568,13 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    max-width: 25%;
   }
 
   .repairbutton {
     width: 100%;
     min-height: 36px;
-    background: linear-gradient(
-      90deg,
-      #e62a33 0%,
-      #e41616 58%,
-      #c12127 85%,
-      #aa2022 100%
-    );
+    background: black;
     border: none;
     border-radius: 8px;
     color: white;
@@ -559,25 +584,6 @@
     text-transform: uppercase;
     cursor: pointer;
     margin-top: auto;
-  }
-
-  .textFon1 {
-    color: black;
-    font-size: 14px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    word-wrap: break-word;
-    text-align: center;
-  }
-
-  .textFon2 {
-    color: gray;
-    font-size: 14px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
-    text-align: center;
-    margin: 0%;
   }
 
   @media only screen and (max-width: 800px) {
@@ -626,6 +632,12 @@
     .block {
       display: block;
       padding: 0%;
+    }
+
+    .RepairBlock3,
+    .RepairBlock2,
+    .RepairBlock1 {
+      max-width: none;
     }
   }
 </style>

@@ -101,21 +101,25 @@
         <label for="message">Сообщение <span class="star">*</span></label><br />
         <input type="text" id="message" name="message" required /><br />
       </div>
-      <br />
       <div>
         <input type="checkbox" id="myCheckbox" name="myCheckbox" required />
         <label for="myCheckbox" class="textgray"
-          >Я согласен с Политикой конфиденциальности</label
-        ><br /><br />
+          >    Нажимая кнопку "Отправить", я соглашаюсь на обработку моих
+          персональных данных в соответствии с Федеральным законом №152-ФЗ от
+          27.07.2006 и условиями, указанными в Согласии на обработку
+          персональных данных.</label
+        >
+
+        <br /><br />
         <button type="submit" class="submit-button">Отправить</button>
+        <br />
       </div>
     </form>
   </div>
   <button class="scroll-to-top" on:click={scrollToTop}>↑</button>
-<!--
+  <!--
   Hi, I'm Dmitry M. - Web and UI/UX Designer, and a Svelte enthusiast. Crafting intuitive web applications with a blend of aesthetic brilliance and seamless user experience. Explore more at my GitHub https://github.com/Inf-sp
 -->
-
 </footer>
 
 <style>
@@ -294,13 +298,11 @@
       order: 1;
       padding: 10% 6%;
       text-align: center;
-
     }
 
     .footerdesk-container {
       display: none;
       text-align: center;
-
     }
   }
 </style>

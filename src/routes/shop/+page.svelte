@@ -6,7 +6,7 @@
 </script>
 
 <Nav />
-<div><p class="textlink"><a href="/">Главная</a> - Магазин</p></div>
+<div><p class="textlink"><a href="/">Главная</a> - Каталог</p></div>
 
 <div class="Repair">
   <img src={table} alt="table" class="table" />

@@ -1,7 +1,13 @@
 <script>
   import Nav from "../../lib/nav.svelte";
   import Footer from "../../lib/footer.svelte";
-  import p1 from "../../images/photo/p1.jpg";
+  import p1 from "../../images/photo/serv1.jpeg";
+  import p2 from "../../images/photo/serv2.jpeg";
+  import p3 from "../../images/photo/serv3.jpeg";
+  import p4 from "../../images/photo/serv4.jpeg";
+  import p5 from "../../images/photo/serv5.jpeg";
+  import p6 from "../../images/photo/serv6.jpeg";
+
 </script>
 
 <Nav />
@@ -80,8 +86,8 @@
       </div>
     </div>
     <div class="twophoto">
-      <div class="brands-container"><img src={p1} alt="Brand 1" /></div>
-      <div class="brands-container"><img src={p1} alt="Brand 1" /></div>
+      <div class="brands-container"><img src={p2} alt="photo2" /></div>
+      <div class="brands-container"><img src={p3} alt="photo3" /></div>
     </div>
   </div>
 
@@ -89,7 +95,7 @@
 
   <div class="block">
     <div class="brands-container">
-      <img src={p1} alt="Brand 1" />
+      <img src={p5} alt="photo4" />
       <div>
         <p class="title">НАВЕСНОЕ ОБОРУДОВАНИЕ</p>
 
@@ -108,7 +114,6 @@
 
   <div class="block">
     <div class="brands-container">
-      <img src={p1} alt="Brand 1" />
       <div>
         <p class="title">ХОДОВАЯ ЧАСТЬ</p>
 
@@ -125,7 +130,11 @@
           защита, Боковая защита)
           <br />- Пальцы и Втулки
         </p>
-      </div>
+              </div>
+    </div>
+    <div class="twophoto">
+      <div class="brands-container"><img src={p4} alt="photo5" /></div>
+      <div class="brands-container"><img src={p6} alt="photo6" /></div>
     </div>
   </div>
 </div>
@@ -222,6 +231,12 @@
     .title {
       font-size: 18px;
     }
+
+    .brands-container img {
+    max-height: 100vh;
+    margin-bottom: 3%;
+  }
+
 
     .aboutmain {
       padding: 2% 3%;
