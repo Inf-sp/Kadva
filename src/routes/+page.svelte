@@ -6,6 +6,12 @@
   import ico1 from "../images/ico1.svg";
   import ico2 from "../images/ico2.svg";
   import ico3 from "../images/ico3.svg";
+  import ico4 from "../images/ico4.svg";
+  import ico5 from "../images/ico5.svg";
+  import ico6 from "../images/ico6.svg";
+  import ico7 from "../images/ico7.svg";
+  import ico8 from "../images/ico8.svg";
+  import ico9 from "../images/ico9.svg";
   import Footer from "../lib/footer.svelte";
   import brand1 from "../images/brands/1.svg";
   import brand2 from "../images/brands/2.svg";
@@ -89,67 +95,85 @@
     конкурентоспособные цены и оперативную доставку по всей России. Наша команда
     экспертов всегда готова помочь вам с выбором подходящих деталей.
   </p>
-  <div class="servistable">
-    <div class="block-container">
-      <div class="block">
-        <div class="twotext">
-          <p class="textFon1">🛠️<br /> ИЗОБИЛИЕ ВАРИАНТОВ</p>
-          <p class="textFon2">
-            Широкий выбор оригинальных и неоригинальных деталей для вашей
-            техники
-          </p>
-        </div>
-      </div>
-      <div class="block">
-        <div class="twotext">
-          <p class="textFon1">🔍<br /> ЭКСПЕРТНЫЕ СОВЕТЫ</p>
-          <p class="textFon2">
-            Профессиональные консультации при подборе идеальных деталей
-          </p>
-        </div>
-      </div>
+
+  <div class="parent-container">
+    
+    <div class="RepairBlock4">
+      <img src={ico4} alt="ico4" class="ico" />
+      <p class="whitetext1">ИЗОБИЛИЕ ВАРИАНТОВ
+      </p>
+      <p class="whitetext2">
+        Широкий выбор оригинальных и неоригинальных деталей для вашей техники
+
+      </p>
+      <br />
+      <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
     </div>
 
-    <div class="block-container">
-      <div class="block">
-        <div class="twotext">
-          <p class="textFon1">🚚<br />РАЗНЫЕ СПОСОБЫ ДОСТАВКИ</p>
-          <p class="textFon2">
-            Доставляем сами, транспортными компаниями или самовывоз
-          </p>
-        </div>
-      </div>
-      <div class="block">
-        <div class="twotext">
-          <p class="textFon1">🔒<br />ГАРАНТИЯ НА ВСЕ ЗАПЧАСТИ</p>
-          <p class="textFon2">
-            На все запасные части действует гарантия завода-производителя
-          </p>
-        </div>
-      </div>
+    <div class="RepairBlock5">
+      <img src={ico7} alt="ico7" class="ico" />
+      <p class="whitetext1">РАЗНЫЕ СПОСОБЫ ДОСТАВКИ
+      </p>
+      <p class="whitetext2">
+        Доставляем сами, транспортными компаниями или самовывоз
+
+      </p>
+      <br />
+      <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
     </div>
 
-    <div class="block-container">
-      <div class="block">
-        <div class="twotext">
-          <p class="textFon1">👨‍🔧<br />ЗАМЕНА И МОНТАЖ</p>
-          <p class="textFon2">
-            Наши механики могут установить или заменить любые детали, купленные
-            у нас
-          </p>
-        </div>
-      </div>
-      <div class="block">
-        <div class="twotext">
-          <p class="textFon1">💼<br />СКИДКИ</p>
-          <p class="textFon2">
-            Вы получаете скидку на стоимость работы механиков при покупке
-            запчастей у нас
-          </p>
-        </div>
-      </div>
+    <div class="RepairBlock6">
+      <img src={ico8} alt="ico8" class="ico" />
+      <p class="whitetext1">ЗАМЕНА И МОНТАЖ
+      </p>
+      <p class="whitetext2">
+        Наши механики могут установить или заменить любые детали, купленные у нас
+
+      </p>
+      <br />
+
+      <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
     </div>
   </div>
+
+  <div class="parent-container">
+    
+    <div class="RepairBlock7">
+      <img src={ico9} alt="ico9" class="ico" />
+      <p class="whitetext1">ЭКСПЕРТНЫЕ СОВЕТЫ
+      </p>
+      <p class="whitetext2">
+        Профессиональные консультации при подборе идеальных деталей
+
+      </p>
+      <br />
+      <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
+    </div>
+
+    <div class="RepairBlock9">
+      <img src={ico5} alt="ico5" class="ico" />
+      <p class="whitetext1">ГАРАНТИЯ НА ВСЕ ЗАПЧАСТИ
+      </p>
+      <p class="whitetext2">
+        На все запасные части действует гарантия завода-производителя
+
+      </p>
+      <br />
+      <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
+    </div>
+
+    <div class="RepairBlock8">
+      <img src={ico6} alt="ico6" class="ico" />
+      <p class="whitetext1">СКИДКИ</p>
+      <p class="whitetext2">
+        Вы получаете скидку на стоимость работы механиков при покупке запчастей у нас      </p>
+      <br />
+
+      <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
+    </div>
+  </div>
+
+  
   <br />
   <p class="textabout">
     Мы понимаем, что надёжность и производительность вашей специальной техники
@@ -196,7 +220,7 @@
         Бесплатный осмотр спецтехники на предмет скрытых дефектов
       </p>
       <br />
-      <button class="repairbutton"> ЗАКАЗАТЬ </button>
+      <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
     </div>
 
     <div class="RepairBlock2">
@@ -206,7 +230,7 @@
         Услуга поможет узнать состояние всех узлов и агрегатов
       </p>
       <br />
-      <button class="repairbutton"> ЗАКАЗАТЬ </button>
+      <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
     </div>
 
     <div class="RepairBlock3">
@@ -217,7 +241,7 @@
       </p>
       <br />
 
-      <button class="repairbutton"> ЗАКАЗАТЬ </button>
+      <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
     </div>
   </div>
   <p class="textabout">
@@ -417,58 +441,13 @@
     padding: 0% 3%;
   }
 
-  .twotext {
-    display: flex;
-    flex-direction: column;
-    padding: 0 3%;
-  }
-
-  .servistable {
-    display: flex;
-    justify-content: center;
-    gap: 5%;
-  }
-
-  .block-container {
-    max-width: 30%;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .block {
-    display: flex;
-    padding: 0 20px;
-    min-height: 50%;
-    text-align: justify;
-    justify-content: center;
-  }
-
-  .textFon1 {
-    color: black;
-    font-size: 14px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    word-wrap: break-word;
-    text-align: center;
-    margin-bottom: 1%;
-  }
-
-  .textFon2 {
-    color: black;
-    font-size: 14px;
-    font-weight: 300;
-    font-family: "Montserrat", sans-serif;
-    word-wrap: break-word;
-    text-align: center;
-  }
 
   .whitetext1 {
     color: white;
-    font-size: 14px;
+    font-size: 18px;
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     word-wrap: break-word;
-    text-align: left;
     margin-bottom: 1%;
   }
 
@@ -476,8 +455,8 @@
     color: white;
     font-size: 14px;
     font-family: "Montserrat", sans-serif;
+    font-weight: 300;
     word-wrap: break-word;
-    text-align: justify;
     margin: 0%;
   }
 
@@ -521,6 +500,7 @@
 
   .ico {
     max-height: 45px;
+    padding: 3%;
   }
 
   .parent-container {
@@ -531,9 +511,10 @@
   }
 
   .RepairBlock1 {
-    background-image: url("../images/fonblock1.png");
+    background-image: url("../images/fonblock1.jpg");
     background-repeat: no-repeat;
     background-position: center;
+    background-size: cover;
     border-radius: 20px;
     padding: 10px 20px 20px 20px;
     margin: 1.5% 0;
@@ -541,13 +522,14 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    max-width: 25%;
+    width: 90%;
   }
 
   .RepairBlock2 {
-    background-image: url("../images/fonblock2.png");
+    background-image: url("../images/fonblock2.jpg");
     background-repeat: no-repeat;
     background-position: center;
+    background-size: cover;
     border-radius: 20px;
     padding: 10px 20px 20px 20px;
     margin: 1.5% 0;
@@ -555,13 +537,14 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    max-width: 25%;
+    width: 90%;
   }
 
   .RepairBlock3 {
-    background-image: url("../images/fonblock3.png");
+    background-image: url("../images/fonblock3.jpg");
     background-repeat: no-repeat;
     background-position: center;
+    background-size: cover;
     border-radius: 20px;
     padding: 10px 20px 20px 20px;
     margin: 1.5% 0;
@@ -569,22 +552,98 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    max-width: 25%;
+    width: 90%;
   }
 
-  .repairbutton {
-    width: 100%;
-    min-height: 36px;
-    background: black;
-    border: none;
-    border-radius: 8px;
-    color: white;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    font-size: 12px;
-    text-transform: uppercase;
-    cursor: pointer;
-    margin-top: auto;
+  .RepairBlock4 {
+    background-image: url("../images/fonblock4.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    border-radius: 20px;
+    padding: 10px 20px 20px 20px;
+    margin: 1.5% 0;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+  }
+
+  .RepairBlock5 {
+    background-image: url("../images/fonblock5.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    border-radius: 20px;
+    padding: 10px 20px 20px 20px;
+    margin: 1.5% 0;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+  }
+
+
+  .RepairBlock6 {
+    background-image: url("../images/fonblock6.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    border-radius: 20px;
+    padding: 10px 20px 20px 20px;
+    margin: 1.5% 0;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+  }
+
+  .RepairBlock7 {
+    background-image: url("../images/fonblock7.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    border-radius: 20px;
+    padding: 10px 20px 20px 20px;
+    margin: 1.5% 0;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+  }
+
+  .RepairBlock8 {
+    background-image: url("../images/fonblock8.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    border-radius: 20px;
+    padding: 10px 20px 20px 20px;
+    margin: 1.5% 0;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+  }
+
+  .RepairBlock9 {
+    background-image: url("../images/fonblock9.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    border-radius: 20px;
+    padding: 10px 20px 20px 20px;
+    margin: 1.5% 0;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
   }
 
   @media only screen and (max-width: 800px) {
@@ -620,20 +679,9 @@
     .parent-container {
       /* flex-wrap: wrap; */
       flex-direction: column;
+      
     }
 
-    .servistable {
-      flex-direction: column;
-    }
-
-    .block-container {
-      max-width: 100%;
-    }
-
-    .block {
-      display: block;
-      padding: 0%;
-    }
 
     .RepairBlock3,
     .RepairBlock2,
