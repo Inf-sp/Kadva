@@ -18,15 +18,19 @@
   import brand3 from "../images/brands/3.svg";
   import brand4 from "../images/brands/4.svg";
 
+  import { onMount } from "svelte";
+
   let isBurgerMenuOpen = false;
 
   function toggleBurgerMenu() {
     isBurgerMenuOpen = !isBurgerMenuOpen;
-    const logoTop = document.querySelector(".logo-top");
-    if (isBurgerMenuOpen) {
-      logoTop.style.background = "black";
-    } else {
-      logoTop.style.background = "";
+    const header = document.querySelector(".header");
+    if (header) {
+      if (isBurgerMenuOpen) {
+        header.style.background = "black";
+      } else {
+        header.style.background = "";
+      }
     }
   }
 
@@ -36,20 +40,62 @@
       aboutMain.scrollIntoView({ behavior: "smooth" });
     }
   }
+
+  let header;
+
+  onMount(() => {
+    header = document.querySelector(".header");
+
+    let prevScrollpos = window.pageYOffset;
+
+    window.onscroll = function () {
+      const currentScrollPos = window.pageYOffset;
+
+      if (currentScrollPos > 80) {
+        header.classList.add("nottop"); // Добавить класс 'nottop' если скроллили вниз
+        header.style.background = "black";
+        header.style.boxShadow = "0px 0px 10px rgba(0, 0, 0, 0.5)";
+      } else {
+        header.classList.remove("nottop"); // Удалить класс 'nottop' если находимся в начале страницы
+        header.style.background = "transparent";
+        header.style.boxShadow = "none";
+      }
+
+      if (prevScrollpos > currentScrollPos) {
+        header.style.top = "0";
+        header.classList.add("up"); // Добавить класс 'up' при прокрутке вверх
+      } else {
+        header.style.top = "-80px";
+        header.classList.remove("up"); // Удалить класс 'up' при прокрутке вниз
+      }
+      prevScrollpos = currentScrollPos;
+    };
+
+    return () => {
+      window.onscroll = null;
+    };
+  });
 </script>
 
 <div class="main-desktop">
-  <div class="logo-top">
+  <div class="header" bind:this={header}>
     <img src={logo} alt="logo" class="logo" />
     <img src={logo} alt="logowhite" class="logowhite" />
-    <div class="logo-searchcart">
-      <h1 class="textmailphone">8 800 770-00-59</h1>
-      <h1 class="textmailphone">info@oookst.com</h1>
+
+    <nav class="menu">
+      <ul class="menuin">
+        <li><a href="/shop">КАТАЛОГ</a></li>
+        <li><a href="/service">СЕРВИС</a></li>
+        <li><a href="/contact">О КОМПАНИИ</a></li>
+      </ul>
+    </nav>
+
+    <div class="phone">
+      <h1 class="textphone">8 800 770-00-59</h1>
+      <h1 class="textphone">info@oookst.com</h1>
     </div>
     <div class="logo-searchcart">
-      <a href="/shop"
-        ><img src={searchlogo} alt="searchlogo" class="navicon" /></a
-      >
+      <a href="/shop"><img src={searchlogo} alt="search" class="search" /></a>
 
       <button on:click={toggleBurgerMenu} class="burger-menu-button">
         {#if isBurgerMenuOpen}
@@ -60,6 +106,7 @@
       </button>
     </div>
   </div>
+
   <!-- Burger menu  -->
   <nav class="burger-menu">
     <ul style="display: {isBurgerMenuOpen ? 'block' : 'none'};">
@@ -68,18 +115,14 @@
       <li><a href="/contact">О компании</a></li>
     </ul>
   </nav>
+
   <video autoplay muted loop playsinline {poster} id="background-video">
     <source src={fon} type="video/mp4" />
   </video>
 
   <h1 class="textbig">Наши запчасти - это гарантия надежности</h1>
 
-  <div
-    class="container"
-    role="button"
-    tabindex="0"
-    on:click={scrollToAbout}
-  >
+  <div class="container" role="button" tabindex="0" on:click={scrollToAbout}>
     <div class="chevron"></div>
     <div class="chevron"></div>
     <div class="chevron"></div>
@@ -90,21 +133,18 @@
   <h1 class="textred"><strong>УВАЖАЕМЫЕ ГОСПОДА!</strong></h1>
   <p class="textabout">
     ООО «КАДВА СПЕЦТЕХ» - это гарантия надёжности и долгой службы вашей
-    специальной автотехники. Наш магазин предоставляет клиентам возможность
+    специальной автотехники. Наша компания предоставляет клиентам возможность
     легко и удобно приобрести необходимые запчасти. Мы предлагаем
     конкурентоспособные цены и оперативную доставку по всей России. Наша команда
     экспертов всегда готова помочь вам с выбором подходящих деталей.
   </p>
 
   <div class="parent-container">
-    
     <div class="RepairBlock4">
       <img src={ico4} alt="ico4" class="ico" />
-      <p class="whitetext1">ИЗОБИЛИЕ ВАРИАНТОВ
-      </p>
+      <p class="whitetext1">ИЗОБИЛИЕ ВАРИАНТОВ</p>
       <p class="whitetext2">
         Широкий выбор оригинальных и неоригинальных деталей для вашей техники
-
       </p>
       <br />
       <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
@@ -112,11 +152,9 @@
 
     <div class="RepairBlock5">
       <img src={ico7} alt="ico7" class="ico" />
-      <p class="whitetext1">РАЗНЫЕ СПОСОБЫ ДОСТАВКИ
-      </p>
+      <p class="whitetext1">РАЗНЫЕ СПОСОБЫ ДОСТАВКИ</p>
       <p class="whitetext2">
         Доставляем сами, транспортными компаниями или самовывоз
-
       </p>
       <br />
       <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
@@ -124,11 +162,10 @@
 
     <div class="RepairBlock6">
       <img src={ico8} alt="ico8" class="ico" />
-      <p class="whitetext1">ЗАМЕНА И МОНТАЖ
-      </p>
+      <p class="whitetext1">ЗАМЕНА И МОНТАЖ</p>
       <p class="whitetext2">
-        Наши механики могут установить или заменить любые детали, купленные у нас
-
+        Наши механики могут установить или заменить любые детали, купленные у
+        нас
       </p>
       <br />
 
@@ -137,14 +174,11 @@
   </div>
 
   <div class="parent-container">
-    
     <div class="RepairBlock7">
       <img src={ico9} alt="ico9" class="ico" />
-      <p class="whitetext1">ЭКСПЕРТНЫЕ СОВЕТЫ
-      </p>
+      <p class="whitetext1">ЭКСПЕРТНЫЕ СОВЕТЫ</p>
       <p class="whitetext2">
         Профессиональные консультации при подборе идеальных деталей
-
       </p>
       <br />
       <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
@@ -152,11 +186,9 @@
 
     <div class="RepairBlock9">
       <img src={ico5} alt="ico5" class="ico" />
-      <p class="whitetext1">ГАРАНТИЯ НА ВСЕ ЗАПЧАСТИ
-      </p>
+      <p class="whitetext1">ГАРАНТИЯ НА ВСЕ ЗАПЧАСТИ</p>
       <p class="whitetext2">
         На все запасные части действует гарантия завода-производителя
-
       </p>
       <br />
       <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
@@ -166,20 +198,21 @@
       <img src={ico6} alt="ico6" class="ico" />
       <p class="whitetext1">СКИДКИ</p>
       <p class="whitetext2">
-        Вы получаете скидку на стоимость работы механиков при покупке запчастей у нас      </p>
+        Вы получаете скидку на стоимость работы механиков при покупке запчастей
+        у нас
+      </p>
       <br />
 
       <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
     </div>
   </div>
 
-  
   <br />
   <p class="textabout">
     Мы понимаем, что надёжность и производительность вашей специальной техники
     играют важную роль в вашем бизнесе. Поэтому мы стремимся предоставить нашим
-    клиентам только лучшие запчасти и высокий уровень обслуживания.
-    Наша компания — это не просто место покупки, это партнёрство, направленное
+    клиентам только лучшие запчасти и высокий уровень обслуживания. Наша
+    компания — это не просто место покупки, это партнёрство, направленное
     на ваш успех. С нами вы можете быть уверены, что ваша техника всегда будет
     в отличной рабочей форме. Сделайте правильный выбор, выбирая нашу компанию
     для поставки запчастей и сервиса. Надёжность, качество и удовлетворённость
@@ -212,7 +245,6 @@
   </p>
 
   <div class="parent-container">
-    
     <div class="RepairBlock1">
       <img src={ico1} alt="ico1" class="ico" />
       <p class="whitetext1">ОСМОТР</p>
@@ -258,8 +290,39 @@
   @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
 
   .main-desktop {
-    position: relative;
+    /* position: relative; */
     min-height: 100vh;
+  }
+
+  .burger-menu,
+  .burger-menu-button {
+    display: none;
+  }
+
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    padding: 1% 5%;
+    justify-content: space-between;
+    z-index: 100000;
+    align-items: center;
+    transition:
+      top 0.6s,
+      background-color 0.3s;
+    background: transparent; /* Начальное состояние */
+  }
+
+  .header ul li a {
+    position: relative;
+    margin: 0 15px;
+    text-decoration: none;
+    color: #fff;
+    letter-spacing: 2px;
+    font-weight: 500;
+    transition: 0.6s;
   }
 
   #background-video {
@@ -353,7 +416,7 @@
 
   .logo {
     width: 120px;
-    height: 50px;
+    height: 35px;
   }
 
   .burger-menu-button {
@@ -395,29 +458,47 @@
     color: red;
   }
 
-  .logo-top {
-    display: flex;
-    padding: 1% 6%;
-    justify-content: space-between;
-  }
-
-  .logo-searchcart {
+  .phone {
     display: flex;
     justify-content: space-between;
     gap: 30px;
-  }
-
-  .navicon {
     padding-top: 9px;
   }
 
-  .textmailphone {
+  .menuin {
+    gap: 30px;
+    list-style: none; /* Убираем маркеры списка */
+    padding-top: 9px;
+    margin: 0;
+    display: flex; /* Делаем меню горизонтальным */
+    justify-content: center; /* Выравниваем меню по центру (опционально) */
+  }
+
+  .menuin a:hover {
+    color: red;
+    /* Цвет фона при наведении */
+  }
+
+  .menuin a {
+    text-decoration: none;
+    color: inherit;
+    color: white;
+    font-size: 18px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    word-wrap: break-word;
+    text-align: center;
+  }
+
+  .textphone {
     color: white;
     font-size: 18px;
     font-family: "Montserrat", sans-serif;
     font-weight: 300;
     word-wrap: break-word;
     text-align: center;
+    padding: 0; /* Убираем отступы */
+    margin: 0; /* Убираем отступы */
   }
 
   .textbig {
@@ -440,7 +521,6 @@
     text-align: justify;
     padding: 0% 3%;
   }
-
 
   .whitetext1 {
     color: white;
@@ -585,7 +665,6 @@
     width: 90%;
   }
 
-
   .RepairBlock6 {
     background-image: url("../images/fonblock6.jpg");
     background-repeat: no-repeat;
@@ -646,8 +725,19 @@
     width: 90%;
   }
 
-  @media only screen and (max-width: 800px) {
+  @media only screen and (max-width: 1024px) {
     .logo {
+      display: none;
+    }
+
+    .burger-menu,
+    .burger-menu-button {
+      display: block;
+    }
+
+    .menuin,
+    .phone,
+    .search {
       display: none;
     }
 
@@ -663,10 +753,6 @@
       font-size: 18px;
     }
 
-    .textmailphone {
-      display: none;
-    }
-
     .textabout {
       padding: 0% 0%;
       font-size: 14px;
@@ -679,9 +765,7 @@
     .parent-container {
       /* flex-wrap: wrap; */
       flex-direction: column;
-      
     }
-
 
     .RepairBlock3,
     .RepairBlock2,
