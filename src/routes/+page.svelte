@@ -12,6 +12,8 @@
   import ico7 from "../images/ico7.svg";
   import ico8 from "../images/ico8.svg";
   import ico9 from "../images/ico9.svg";
+  import buter from "../images/buter.svg";
+  import close from "../images/close.svg";
   import Footer from "../lib/footer.svelte";
   import brand1 from "../images/brands/1.svg";
   import brand2 from "../images/brands/2.svg";
@@ -75,12 +77,19 @@
       window.onscroll = null;
     };
   });
+
+  // Функция для прокрутки страницы до низа
+  function scrollToBottom() {
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+  }
 </script>
 
 <div class="main-desktop">
   <div class="header" bind:this={header}>
-    <img src={logo} alt="logo" class="logo" />
-    <img src={logo} alt="logowhite" class="logowhite" />
+
+    <a href="/">
+      <img src={logo} alt="logo" class="logo" />
+    </a>
 
     <nav class="menu">
       <ul class="menuin">
@@ -91,20 +100,22 @@
     </nav>
 
     <div class="phone">
-      <h1 class="textphone">8 800 770-00-59</h1>
-      <h1 class="textphone">info@oookst.com</h1>
-    </div>
-    <div class="logo-searchcart">
-      <a href="/shop"><img src={searchlogo} alt="search" class="search" /></a>
+      <a href="tel:+78007700059" class="textphone">8 800 770-00-59 </a>
+        <img
+          src={searchlogo}
+          alt="search"
+          class="search"
+          on:click={scrollToBottom}
+        />
 
-      <button on:click={toggleBurgerMenu} class="burger-menu-button">
-        {#if isBurgerMenuOpen}
-          ✕
-        {:else}
-          ☰
-        {/if}
-      </button>
-    </div>
+        <button on:click={toggleBurgerMenu} class="burger-menu-button">
+          {#if isBurgerMenuOpen}
+          <img  src={close} alt="close" class="close"/>
+          {:else}
+          <img  src={buter} alt="buter" class="buter"/>
+          {/if}
+        </button>
+      </div>
   </div>
 
   <!-- Burger menu  -->
@@ -252,7 +263,8 @@
         Бесплатный осмотр спецтехники на предмет скрытых дефектов
       </p>
       <br />
-      <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
+      <button class="repairbutton"           on:click={scrollToBottom}
+      > ЗАКАЗАТЬ </button>
     </div>
 
     <div class="RepairBlock2">
@@ -262,7 +274,8 @@
         Услуга поможет узнать состояние всех узлов и агрегатов
       </p>
       <br />
-      <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
+      <button class="repairbutton"           on:click={scrollToBottom}
+      > ЗАКАЗАТЬ </button>
     </div>
 
     <div class="RepairBlock3">
@@ -273,7 +286,8 @@
       </p>
       <br />
 
-      <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
+      <button class="repairbutton"           on:click={scrollToBottom}
+      > ЗАКАЗАТЬ </button>
     </div>
   </div>
   <p class="textabout">
@@ -313,6 +327,7 @@
       top 0.6s,
       background-color 0.3s;
     background: transparent; /* Начальное состояние */
+    box-sizing: border-box;
   }
 
   .header ul li a {
@@ -373,6 +388,26 @@
     background: #fff;
   }
 
+  .repairbutton {
+    width: 100%;
+    height: 35px;
+    background: linear-gradient(
+      90deg,
+      #e62a33 0%,
+      #e41616 58%,
+      #c12127 85%,
+      #aa2022 100%
+    );    
+    border: none;
+    border-radius: 11px;
+    color: white;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
   .chevron:before {
     left: 0;
     transform: skew(0deg, 30deg);
@@ -408,15 +443,15 @@
     }
   }
 
-  .logowhite {
-    display: none;
-    width: 120px;
-    height: 50px;
-  }
 
   .logo {
-    width: 120px;
-    height: 35px;
+    width: 60px;
+    height: auto;
+  }
+
+  .search, .buter, .close {
+    padding-left: 15px;
+    height: 20px;
   }
 
   .burger-menu-button {
@@ -425,9 +460,7 @@
     padding: 0;
     color: white;
     font-weight: 600;
-    font-size: 48px;
     min-width: 45px;
-    margin-top: -10px;
   }
 
   .burger-menu ul {
@@ -437,7 +470,7 @@
   }
 
   .burger-menu li {
-    padding: 3% 6%;
+    padding: 15% 0% 0% 5%;
     background-color: black;
     color: white;
     font-family: "Montserrat", sans-serif;
@@ -460,9 +493,9 @@
 
   .phone {
     display: flex;
-    justify-content: space-between;
-    gap: 30px;
     padding-top: 9px;
+    padding-left: 30px;
+
   }
 
   .menuin {
@@ -494,11 +527,14 @@
     color: white;
     font-size: 18px;
     font-family: "Montserrat", sans-serif;
-    font-weight: 300;
+    font-weight: 200;
     word-wrap: break-word;
     text-align: center;
     padding: 0; /* Убираем отступы */
     margin: 0; /* Убираем отступы */
+    text-decoration: none;
+
+
   }
 
   .textbig {
@@ -726,25 +762,25 @@
   }
 
   @media only screen and (max-width: 1024px) {
-    .logo {
+   .menuin {
       display: none;
     }
+
+.logo {
+  padding: 5% 0% 5% 0%;
+
+}
 
     .burger-menu,
     .burger-menu-button {
       display: block;
     }
 
-    .menuin,
-    .phone,
-    .search {
-      display: none;
+    .textphone {
+      text-align: center;
     }
 
-    .logowhite {
-      display: block;
-    }
-
+  
     .container {
       padding: 40% 49% 0 49%;
     }

@@ -6,9 +6,7 @@
 <Nav />
 
 <div class="main-container">
-  <div><p class="textlink"><a href="/">Главная</a> - Сервис</p></div>
-  <h1 class="textbigblack">УСЛУГИ</h1>
-</div>
+  <h1 class="textbigblack"></h1></div>
 
 <div class="aboutmain">
   <div class="parent-container">
@@ -208,25 +206,6 @@
     width: 70%;
   }
 
-  .textlink {
-    color: gray;
-    font-size: 14px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
-    text-align: center;
-    padding-top: 2%;
-  }
-
-  a {
-    text-decoration: none;
-    color: inherit;
-  }
-
-  a:hover {
-    color: black;
-  }
-
   .parent-container {
     display: flex;
     justify-content: center;
@@ -266,6 +245,7 @@
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     text-align: center;
+    padding-top: 30px;
   }
 
   .block {

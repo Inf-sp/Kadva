@@ -3,8 +3,14 @@
 <svg version="1.1" id="Слой_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
 	 viewBox="0 0 67 70" style="enable-background:new 0 0 67 70;" xml:space="preserve">
 <style type="text/css">
-	.st0{fill:#FFFFFF;}
+	.st0{fill:url(#SVGID_1_);}
 </style>
+<linearGradient id="SVGID_1_" gradientUnits="userSpaceOnUse" x1="3.8375" y1="35.0125" x2="63.1" y2="35.0125">
+	<stop  offset="0" style="stop-color:#E62A33"/>
+	<stop  offset="0.3406" style="stop-color:#E41616"/>
+	<stop  offset="0.7192" style="stop-color:#C12127"/>
+	<stop  offset="1" style="stop-color:#AA2022"/>
+</linearGradient>
 <path class="st0" d="M63.1,28.8H40.8l9-9.3c-9-8.9-23.5-9.2-32.5-0.3s-9,23.3,0,32.2s23.5,8.9,32.5,0c4.5-4.4,6.7-9.6,6.7-16.1h6.6
 	c0,6.5-2.9,15-8.7,20.7c-11.6,11.5-30.3,11.5-41.9,0C1,44.6,0.9,26,12.5,14.6s30.1-11.4,41.6,0l9-9.2V28.8z M35.1,21.8v14l11.5,6.8
 	l-2.4,4l-14.1-8.4V21.8H35.1z"/>

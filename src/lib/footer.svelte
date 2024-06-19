@@ -1,64 +1,28 @@
-<script>
-  import footerdesk from "../images/footerdesk.svg";
-
-  if (typeof window !== "undefined") {
-    window.onscroll = function () {
-      const button = document.querySelector(".scroll-to-top");
-      if (
-        window.pageYOffset >
-        document.body.offsetHeight - window.outerHeight - 100
-      ) {
-        button.style.display = "flex";
-      } else {
-        button.style.display = "none";
-      }
-    };
-  }
-
-  function scrollToTop() {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  }
-</script>
-
 <footer class="info">
-  <div class="left-footer">
-    <div class="footerdesk-container">
-      <img src={footerdesk} alt="footerdesk" class="footerdesk" />
-    </div>
-    <div class="footer-text-container">
-      <div>
-        <h2 class="textbold">8 800 770-00-59</h2>
-        <p class="textgray">Бесплатно для звонков по РФ</p>
-        <br />
-        <h2 class="textbold">info@oookst.com</h2>
-      </div>
-      <br />
-      <div>
-        <h3 class="textwhite">
-          443056 г. Самара, ул. Подшипниковая, д. 8, стр. 2, оф. 215
-          <br /> <br />
-        </h3>
-      </div>
-      <p class="textlinkgray">Пользовательское соглашение</p>
-      <div class="logo-bottom">
-        <div>
-          <p class="textgray">
-            Обращаем ваше внимание на то, что данный интернет-сайт носит
-            исключительно информационный характер и ни при каких условиях
-            не является публичной офертой, определяемой положениями Статьи
-            437 Гражданского кодекса Российской Федерации.
-          </p>
-          <br />
-          <h2 class="textbold">© 2024 ООО «КСТ» <br /></h2>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="right-footer">
+
+  <div class="feedback">
     <h1 class="textbig">ОБРАТНАЯ СВЯЗЬ</h1>
+
+    <div class="footer-text-container1">
+      <h2 class="textbold">8 800 770-00-59</h2>
+      <p class="textgray">Бесплатно для звонков по РФ</p>
+      <br />
+      <h2 class="textbold">info@oookst.com</h2>
+      <br />
+
+      <p class="textgray">Все материалы являются объектом авторского права <b>ООО «КСТ»</b><br> © 2024</p>
+  </div>
+  
+</div>
+
+  <div class="left-footer">
+    
+
+
+  </div>
+
+
+  <div class="right-footer">
     <br />
     <p class="textwhite">
       Если вы хотите запросить коммерческое предложение, сервисное обслуживание
@@ -103,8 +67,8 @@
       </div>
       <div>
         <input type="checkbox" id="myCheckbox" name="myCheckbox" required />
-        <label for="myCheckbox" class="textgray"
-          >    Нажимая кнопку "Отправить", я соглашаюсь на обработку моих
+        <label for="myCheckbox" class="textgray">
+          Нажимая кнопку "Отправить", я соглашаюсь на обработку моих
           персональных данных в соответствии с Федеральным законом №152-ФЗ от
           27.07.2006 и условиями, указанными в Согласии на обработку
           персональных данных.</label
@@ -115,8 +79,17 @@
         <br />
       </div>
     </form>
+    <div class="footer-text-container2">
+      <h2 class="textbold">8 800 770-00-59</h2>
+      <p class="textgray">Бесплатно для звонков по РФ</p>
+      <br />
+      <h2 class="textbold">info@oookst.com</h2>
+      <br />
+
+      <br />
+      <p class="textgray">Все материалы являются объектом авторского права <b>ООО «КСТ»</b><br> © 2024</p>
   </div>
-  <button class="scroll-to-top" on:click={scrollToTop}>↑</button>
+  </div>
   <!--
   Hi, I'm Dmitry M. - Web and UI/UX Designer, and a Svelte enthusiast. Crafting intuitive web applications with a blend of aesthetic brilliance and seamless user experience. Explore more at my GitHub https://github.com/Inf-sp
 -->
@@ -131,29 +104,35 @@
     display: flex;
   }
 
+  .footer-text-container2 {
+    display: none;
+
+  }
+
   .left-footer {
-    flex: 6;
+    flex: 5;
     display: flex;
     flex-direction: column;
     gap: 10%;
-    padding: 2% 6%;
+    padding: 8% 5%;
   }
+
 
   .right-footer {
-    flex: 4;
-    padding: 2% 6% 0% 0%;
+    flex: 7;
+    padding: 5% 5% 0% 0%;
   }
 
-  .footerdesk-container {
-    flex: 4;
+  .feedback {
+    flex: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 10%;
+    padding: 8% 5%;
   }
 
-  .footerdesk {
-    max-height: 90%;
-  }
-
-  .footer-text-container {
-    flex: 6;
+  .footer-text-container1 {
+    flex: 5;
   }
 
   input::placeholder {
@@ -168,7 +147,7 @@
 
   .textbig {
     color: white;
-    font-size: 22px;
+    font-size: 28px;
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     word-wrap: break-word;
@@ -205,15 +184,6 @@
     font-weight: 300;
     word-wrap: break-word;
     margin: 0;
-  }
-
-  .textlinkgray {
-    color: gray;
-    font-size: 12px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
-    text-decoration: underline;
   }
 
   .textbold {
@@ -265,44 +235,43 @@
     margin-top: auto;
   }
 
-  .scroll-to-top {
-    display: none;
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background-color: black;
-    color: red;
-    border: none;
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    font-size: 24px;
-    cursor: pointer;
-    align-items: center;
-    justify-content: center;
-  }
-
   @media only screen and (max-width: 800px) {
     .info {
       flex-direction: column;
-      height: auto;
+      height: 100vh;
     }
 
     .left-footer {
-      order: 2;
-      padding: 0 6% 6% 6%;
+      order: 3;
+      padding: 3% 5%;
       text-align: center;
     }
+
+    .footer-text-container2 {
+    display: block;
+
+  }
+
+  .footer-text-container1 {
+    display: none;
+
+  }
+
 
     .right-footer {
-      order: 1;
-      padding: 10% 6%;
+      order: 2;
+      padding: 3% 5%;
       text-align: center;
     }
 
-    .footerdesk-container {
-      display: none;
+    .feedback {
+      order: 1;
+      padding: 5% 5%;
       text-align: center;
     }
   }
+
+
+ 
+  
 </style>

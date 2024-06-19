@@ -1,40 +1,104 @@
 <script>
-  import logowhite from "../images/logowhite.svg";
+  import logo from "../images/logo.svg";
   import searchlogo from "../images/search.svg";
+  import buter from "../images/buter.svg";
+  import close from "../images/close.svg";
+
+  import { onMount } from "svelte";
 
   let isBurgerMenuOpen = false;
 
   function toggleBurgerMenu() {
     isBurgerMenuOpen = !isBurgerMenuOpen;
-    const logoTop = document.querySelector(".logo-top");
-    if (isBurgerMenuOpen) {
-      logoTop.style.background = "black";
-    } else {
-      logoTop.style.background = "";
+    const header = document.querySelector(".header");
+    if (header) {
+      if (isBurgerMenuOpen) {
+        header.style.background = "black";
+      } else {
+        header.style.background = "";
+      }
     }
+  }
+
+  function scrollToAbout() {
+    const aboutMain = document.querySelector(".aboutmain");
+    if (aboutMain) {
+      aboutMain.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
+  let header;
+
+  onMount(() => {
+    header = document.querySelector(".header");
+
+    let prevScrollpos = window.pageYOffset;
+
+    window.onscroll = function () {
+      const currentScrollPos = window.pageYOffset;
+
+      if (currentScrollPos > 80) {
+        header.classList.add("nottop"); // Добавить класс 'nottop' если скроллили вниз
+        header.style.background = "black";
+        header.style.boxShadow = "0px 0px 10px rgba(0, 0, 0, 0.5)";
+      } else {
+        header.classList.remove("nottop"); // Удалить класс 'nottop' если находимся в начале страницы
+      }
+
+      if (prevScrollpos > currentScrollPos) {
+        header.style.top = "0";
+        header.classList.add("up"); // Добавить класс 'up' при прокрутке вверх
+      } else {
+        header.style.top = "-80px";
+        header.classList.remove("up"); // Удалить класс 'up' при прокрутке вниз
+      }
+      prevScrollpos = currentScrollPos;
+    };
+
+    return () => {
+      window.onscroll = null;
+    };
+  });
+
+  // Функция для прокрутки страницы до низа
+  function scrollToBottom() {
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
   }
 </script>
 
 <div class="main-desktop">
-  <div class="logo-top">
+  <div class="header" bind:this={header}>
     <a href="/">
-      <img src={logowhite} alt="logowhite" class="logowhite" />
+      <img src={logo} alt="logo" class="logo" />
     </a>
-    <div class="logo-searchcart">
-      <h1 class="textmailphone">8 800 770-00-59</h1>
-      <h1 class="textmailphone">info@oookst.com</h1>
-    </div>
-    <div class="logo-searchcart">
-      <a href="/shop"><img src={searchlogo} alt="searchlogo" class="navicon" /></a>
+
+    <nav class="menu">
+      <ul class="menuin">
+        <li><a href="/shop">КАТАЛОГ</a></li>
+        <li><a href="/service">СЕРВИС</a></li>
+        <li><a href="/contact">О КОМПАНИИ</a></li>
+      </ul>
+    </nav>
+
+    <div class="phone">
+      <a href="tel:+78007700059" class="textphone">8 800 770-00-59 </a>
+      <img
+        src={searchlogo}
+        alt="search"
+        class="search"
+        on:click={scrollToBottom}
+      />
+
       <button on:click={toggleBurgerMenu} class="burger-menu-button">
         {#if isBurgerMenuOpen}
-          ✕
+          <img src={close} alt="close" class="close" />
         {:else}
-          ☰
+          <img src={buter} alt="buter" class="buter" />
         {/if}
       </button>
     </div>
   </div>
+
   <!-- Burger menu  -->
   <nav class="burger-menu">
     <ul style="display: {isBurgerMenuOpen ? 'block' : 'none'};">
@@ -48,19 +112,68 @@
 <style>
   @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
 
-  .main-desktop {
-    background: linear-gradient(
-      90deg,
-      #e62a33 0%,
-      #e41616 58%,
-      #c12127 85%,
-      #aa2022 100%
-    );
+  .burger-menu-button {
+    display: none;
   }
 
-  .logowhite {
-    width: 120px;
-    height: 50px;
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    padding: 1% 5%;
+    justify-content: space-between;
+    z-index: 100000;
+    align-items: center;
+    transition:
+      top 0.6s,
+      background-color 0.3s;
+    background: black;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+    box-sizing: border-box;
+  }
+
+  .header ul li a {
+    position: relative;
+    margin: 0 15px;
+    text-decoration: none;
+    color: #fff;
+    letter-spacing: 2px;
+    font-weight: 500;
+    transition: 0.6s;
+  }
+
+  .menuin {
+    gap: 30px;
+    list-style: none; /* Убираем маркеры списка */
+    padding-top: 9px;
+    margin: 0;
+    display: flex; /* Делаем меню горизонтальным */
+    justify-content: center; /* Выравниваем меню по центру (опционально) */
+  }
+
+  .menuin a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    transition: color 0.6s;
+  }
+
+  .menuin a:hover {
+    color: red;
+  }
+
+  .textphone {
+    color: white;
+    font-size: 18px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 200;
+    text-align: center;
+    margin: 0;
+    text-decoration: none;
   }
 
   .burger-menu-button {
@@ -69,9 +182,34 @@
     padding: 0;
     color: white;
     font-weight: 600;
-    font-size: 48px;
     min-width: 45px;
-    margin-top: -10px;
+  }
+
+  .phone {
+    display: flex;
+    padding-top: 9px;
+    padding-left: 30px;
+  }
+
+  .logo {
+    width: 60px;
+    height: auto;
+  }
+
+  .search,
+  .buter,
+  .close {
+    padding-left: 15px;
+    height: 20px;
+  }
+
+  .burger-menu-button {
+    background-color: transparent;
+    border: 0;
+    padding: 0;
+    color: white;
+    font-weight: 600;
+    min-width: 45px;
   }
 
   .burger-menu ul {
@@ -81,7 +219,7 @@
   }
 
   .burger-menu li {
-    padding: 3% 6%;
+    padding: 15% 0% 0% 5%;
     background-color: black;
     color: white;
     font-family: "Montserrat", sans-serif;
@@ -93,43 +231,33 @@
     padding-bottom: 80vh;
   }
 
-  a {
+  .burger-menu a {
     text-decoration: none;
     color: inherit;
   }
 
-  a:hover {
+  .burger-menu a:hover {
     color: red;
   }
 
-  .logo-top {
-    display: flex;
-    padding: 1% 6%;
-    justify-content: space-between;
-  }
+  @media only screen and (max-width: 1024px) {
+    /* .logo {
+      display: none;
+    } */
 
-  .logo-searchcart {
-    display: flex;
-    justify-content: space-between;
-    gap: 30px;
-  }
+    .logo {
+  padding: 5% 0% 5% 0%;
 
-  .navicon {
-    padding-top: 9px;
-  }
+}
 
-  .textmailphone {
-    color: white;
-    font-size: 18px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
-    text-align: center;
-  }
+    .burger-menu-button {
+      display: block;
+    }
 
-  @media only screen and (max-width: 800px) {
-    .textmailphone {
+    .menuin {
       display: none;
     }
+
+ 
   }
 </style>

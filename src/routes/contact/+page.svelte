@@ -10,19 +10,19 @@
 <Nav />
 
 <div class="main-container">
-  <div><p class="textlink"><a href="/">Главная</a> - О компании</p></div>
-  <br>
+  <h1 class="textbigblack"></h1>
+
   <p class="textabout">
-    <b>ООО «КАДВА СПЕЦТЕХ» </b>- это гарантия надёжности и долгой службы вашей
-    специальной автотехники. Наша компания предоставляет клиентам возможность
-    легко и удобно приобрести необходимые запчасти. Мы предлагаем
-    конкурентоспособные цены и оперативную доставку по всей России. Наша команда
-    экспертов всегда готова помочь вам с выбором подходящих деталей.
+    <b>ООО «КАДВА СПЕЦТЕХ» </b> - это гарантия надёжности и долгой службы вашей специальной
+    автотехники. Наша компания предоставляет клиентам возможность легко и удобно
+    приобрести необходимые запчасти. Мы предлагаем конкурентоспособные цены
+    и оперативную доставку по всей России. Наша команда экспертов всегда готова
+    помочь вам с выбором подходящих деталей.
   </p>
 </div>
 
 <div class="worker">
-  <h1 class="textbigblack">
+  <h1 class="textbig">
     По интересующим вопросам вы можете обратиться к нашим сотрудникам
   </h1>
 
@@ -79,25 +79,6 @@
     padding: 0 6% 0% 6%;
   }
 
-  .textlink {
-    color: gray;
-    font-size: 14px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
-    text-align: center;
-    padding-top: 2%;
-  }
-
-  a {
-    text-decoration: none;
-    color: inherit;
-  }
-
-  a:hover {
-    color: black;
-  }
-
   .textabout {
     color: black;
     font-size: 18px;
@@ -105,9 +86,8 @@
     font-weight: 300;
     word-wrap: break-word;
     line-height: 1.5;
-    text-align: center;
+    text-align: justify;
     margin-top: 0%;
-    padding: 0% 10%;
   }
 
   .textbigblack {
@@ -116,9 +96,10 @@
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     text-align: center;
+    padding-top: 70px;
   }
 
-  .textbigblack {
+  .textbig {
     color: black;
     font-size: 22px;
     font-family: "Montserrat", sans-serif;
