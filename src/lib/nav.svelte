@@ -76,7 +76,7 @@
       <ul class="menuin">
         <li><a href="/shop">КАТАЛОГ</a></li>
         <li><a href="/service">СЕРВИС</a></li>
-        <li><a href="/contact">О КОМПАНИИ</a></li>
+        <li><a href="/contact">О НАС</a></li>
       </ul>
     </nav>
 

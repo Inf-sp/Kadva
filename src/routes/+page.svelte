@@ -19,6 +19,13 @@
   import brand2 from "../images/brands/2.svg";
   import brand3 from "../images/brands/3.svg";
   import brand4 from "../images/brands/4.svg";
+  import brand5 from "../images/brands/5.svg";
+  import brand6 from "../images/brands/6.svg";
+  import brand7 from "../images/brands/7.svg";
+  import brand8 from "../images/brands/8.svg";
+  import brand9 from "../images/brands/9.svg";
+  import brand10 from "../images/brands/10.svg";
+  import brand11 from "../images/brands/11.svg";
 
   import { onMount } from "svelte";
 
@@ -95,7 +102,7 @@
       <ul class="menuin">
         <li><a href="/shop">КАТАЛОГ</a></li>
         <li><a href="/service">СЕРВИС</a></li>
-        <li><a href="/contact">О КОМПАНИИ</a></li>
+        <li><a href="/contact">О НАС</a></li>
       </ul>
     </nav>
 
@@ -123,7 +130,7 @@
     <ul style="display: {isBurgerMenuOpen ? 'block' : 'none'};">
       <li><a href="/shop">Каталог</a></li>
       <li><a href="/service">Сервис</a></li>
-      <li><a href="/contact">О компании</a></li>
+      <li><a href="/contact">О нас</a></li>
     </ul>
   </nav>
 
@@ -238,6 +245,14 @@
     <img src={brand2} alt="Brand 2" />
     <img src={brand3} alt="Brand 3" />
     <img src={brand4} alt="Brand 4" />
+    <img src={brand5} alt="Brand 5" />
+    <img src={brand6} alt="Brand 6" />
+    <img src={brand7} alt="Brand 7" />
+    <img src={brand8} alt="Brand 8" />
+    <img src={brand9} alt="Brand 9" />
+    <img src={brand10} alt="Brand 10" />
+    <img src={brand11} alt="Brand 11" />
+    
   </div>
   <p class="textabout">
     У нас имеется широкий выбор оригинальных и неоригинальных запчастей, а также

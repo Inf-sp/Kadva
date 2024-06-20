@@ -1,29 +1,25 @@
 <footer class="info">
 
   <div class="feedback">
+    <br />
     <h1 class="textbig">ОБРАТНАЯ СВЯЗЬ</h1>
-
-    <div class="footer-text-container1">
+    <div class="footerdesk">
       <h2 class="textbold">8 800 770-00-59</h2>
       <p class="textgray">Бесплатно для звонков по РФ</p>
       <br />
       <h2 class="textbold">info@oookst.com</h2>
       <br />
+    </div>
+      <div class="footerdesk">
 
-      <p class="textgray">Все материалы являются объектом авторского права <b>ООО «КСТ»</b><br> © 2024</p>
-  </div>
-  
+      <p class="textgray">Все материалы являются объектом авторского права<br><b>ООО «КСТ»</b> © 2024</p>
+    </div>
+
 </div>
 
-  <div class="left-footer">
-    
-
-
-  </div>
-
+  
 
   <div class="right-footer">
-    <br />
     <p class="textwhite">
       Если вы хотите запросить коммерческое предложение, сервисное обслуживание
       или просто сказать привет, напишите нам!
@@ -79,15 +75,13 @@
         <br />
       </div>
     </form>
-    <div class="footer-text-container2">
+    <div class="footermobile">
       <h2 class="textbold">8 800 770-00-59</h2>
       <p class="textgray">Бесплатно для звонков по РФ</p>
       <br />
       <h2 class="textbold">info@oookst.com</h2>
       <br />
-
-      <br />
-      <p class="textgray">Все материалы являются объектом авторского права <b>ООО «КСТ»</b><br> © 2024</p>
+      <p class="textgray">Все материалы являются объектом авторского права<br><b>ООО «КСТ»</b> © 2024</p>
   </div>
   </div>
   <!--
@@ -104,36 +98,30 @@
     display: flex;
   }
 
-  .footer-text-container2 {
+  .footermobile {
     display: none;
 
   }
 
-  .left-footer {
-    flex: 5;
-    display: flex;
-    flex-direction: column;
-    gap: 10%;
-    padding: 8% 5%;
-  }
-
 
   .right-footer {
-    flex: 7;
-    padding: 5% 5% 0% 0%;
+    flex: 4;
+    padding: 7% 5%;
   }
 
   .feedback {
-    flex: 5;
+    /* flex: 5;
     display: flex;
     flex-direction: column;
-    gap: 10%;
-    padding: 8% 5%;
+    gap: 10%; */
+    padding: 5% 5%;
   }
 
-  .footer-text-container1 {
-    flex: 5;
+  .footerdesk {
+    flex: 1;
+    padding: 38% 0%;
   }
+  
 
   input::placeholder {
     color: gray;
@@ -150,9 +138,8 @@
     font-size: 28px;
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
-    word-wrap: break-word;
-    line-height: 1;
-    margin: 0;
+    letter-spacing: 2px;
+
   }
 
   .textwhite {
@@ -241,32 +228,28 @@
       height: 100vh;
     }
 
-    .left-footer {
-      order: 3;
-      padding: 3% 5%;
-      text-align: center;
-    }
-
-    .footer-text-container2 {
+    
+  .footermobile {
     display: block;
+    padding-top: 5%;
 
   }
 
-  .footer-text-container1 {
+  .footerdesk {
     display: none;
 
   }
 
-
     .right-footer {
       order: 2;
-      padding: 3% 5%;
+      padding: 0% 5%;
       text-align: center;
     }
 
     .feedback {
-      order: 1;
-      padding: 5% 5%;
+      /* order: 1;
+      padding: 5% 5%; */
+      padding-top: 5%;
       text-align: center;
     }
   }
