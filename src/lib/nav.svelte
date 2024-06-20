@@ -181,7 +181,7 @@
  
 
   .logo {
-    width: 100px;
+    width: 60px;
     height: auto;
   }
 
@@ -190,7 +190,7 @@
   .close,
   .phone {
     padding-left: 15px;
-    height: 20px;
+    height: 25px;
     display: flex;
 
   }

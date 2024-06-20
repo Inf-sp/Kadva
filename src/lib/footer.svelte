@@ -5,7 +5,7 @@
 
   <div class="feedback">
     <br />
-    <img src={logo} alt="logo" class="logo" />
+    <!-- <img src={logo} alt="logo" class="logo" /> -->
 
     <h1 class="textbig">ОБРАТНАЯ СВЯЗЬ</h1>
     <br>
@@ -113,15 +113,11 @@
 
   .right-footer {
     flex: 4;
-    padding: 6% 5%;
+    padding: 10% 5%;
   }
 
   .feedback {
-    /* flex: 5;
-    display: flex;
-    flex-direction: column;
-    gap: 10%; */
-    padding: 0% 5%;
+       padding: 5% 5%;
   }
 
   .footerdesk {

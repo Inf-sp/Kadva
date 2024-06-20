@@ -151,9 +151,9 @@
   <video autoplay muted loop playsinline {poster} id="background-video">
     <source src={fon} type="video/mp4" />
   </video>
-  <h1 class="textsmall">Сила в движении, сила в партнерстве</h1>
+  <h1 class="textsmall">Сила в партнерстве</h1>
 
-  <h1 class="textbig">Наши запчасти - это гарантия надежности</h1>
+  <!-- <h1 class="textbig">Наши запчасти - это гарантия надежности</h1> -->
 
   <div class="container" role="button" tabindex="0" on:click={scrollToAbout}>
     <div class="chevron"></div>
@@ -388,7 +388,7 @@
     width: 24px;
     height: 24px;
     text-align: center;
-    padding: 11% 49% 0 49%;
+    padding: 51% 49% 0 49%;
   }
 
   .container:hover {
@@ -478,7 +478,7 @@
   }
 
   .logo {
-    width: 100px;
+    width: 60px;
     height: auto;
   }
 
@@ -487,7 +487,7 @@
   .close,
   .phone {
     padding-left: 15px;
-    height: 20px;
+    height: 25px;
     display: flex;
 
 
@@ -623,13 +623,13 @@
 
   .textsmall {
     color: white;
-    font-size: 12px;
+    font-size: 14px;
     font-family: "Montserrat", sans-serif;
-    font-weight: 300;
+    font-weight: 200;
     word-wrap: break-word;
     margin: 0;
     padding: 5% 5%;
-    /* font-style: italic; */
+    font-style: italic;
 
   }
 
@@ -830,7 +830,7 @@
     }
 
     .container {
-      padding: 40% 49% 0 49%;
+      padding: 90% 49% 0 49%;
     }
 
     .title {
