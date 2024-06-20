@@ -1,8 +1,15 @@
+<script>  import logo from "../images/logo.svg";
+</script>
+
 <footer class="info">
 
   <div class="feedback">
     <br />
+    <img src={logo} alt="logo" class="logo" />
+
     <h1 class="textbig">ОБРАТНАЯ СВЯЗЬ</h1>
+    <br>
+
     <div class="footerdesk">
       <h2 class="textbold">8 800 770-00-59</h2>
       <p class="textgray">Бесплатно для звонков по РФ</p>
@@ -67,7 +74,7 @@
           Нажимая кнопку "Отправить", я соглашаюсь на обработку моих
           персональных данных в соответствии с Федеральным законом №152-ФЗ от
           27.07.2006 и условиями, указанными в Согласии на обработку
-          персональных данных.</label
+          ПД.</label
         >
 
         <br /><br />
@@ -106,7 +113,7 @@
 
   .right-footer {
     flex: 4;
-    padding: 7% 5%;
+    padding: 6% 5%;
   }
 
   .feedback {
@@ -114,12 +121,12 @@
     display: flex;
     flex-direction: column;
     gap: 10%; */
-    padding: 5% 5%;
+    padding: 0% 5%;
   }
 
   .footerdesk {
     flex: 1;
-    padding: 38% 0%;
+    padding: 35% 0%;
   }
   
 
@@ -175,7 +182,7 @@
 
   .textbold {
     color: white;
-    font-size: 14px;
+    font-size: 18px;
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     word-wrap: break-word;
@@ -222,6 +229,10 @@
     margin-top: auto;
   }
 
+  .logo {
+    height: 40px;
+  }
+
   @media only screen and (max-width: 800px) {
     .info {
       flex-direction: column;
@@ -249,12 +260,29 @@
     .feedback {
       /* order: 1;
       padding: 5% 5%; */
-      padding-top: 5%;
+      /* padding-top: 5%; */
       text-align: center;
     }
   }
 
 
- 
+  .textbold {
+    color: white;
+    font-size: 14px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300;
+    word-wrap: break-word;
+    line-height: 1;
+    margin: 0;
+  }
+
+  .textbig {
+    color: white;
+    font-size: 24px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+  }
   
 </style>

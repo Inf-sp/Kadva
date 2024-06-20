@@ -13,8 +13,7 @@
   <h1 class="textbigblack"></h1>
 
   <p class="textabout">
-    <b>ООО «КАДВА СПЕЦТЕХ» </b> - это гарантия надёжности и долгой службы вашей специальной
-    автотехники. Наша компания предоставляет клиентам возможность легко и удобно
+    <b>ООО «КАДВА СПЕЦТЕХ» </b> - это гарантия надёжности и долгой службы вашей спецтехники. Наша компания предоставляет заказчикам возможность легко и удобно
     приобрести необходимые запчасти. Мы предлагаем конкурентоспособные цены
     и оперативную доставку по всей России. Наша команда экспертов всегда готова
     помочь вам с выбором подходящих деталей.
@@ -55,15 +54,26 @@
       <div class="contact-icons">
         <img src={whatsapp} alt="whatsapp" class="whatsapp" />
         <img src={telegram} alt="telegram" class="telegram" />
+        <img src={viber} alt="viber" class="viber" />
+      </div>
+    </div>
+
+    <div class="workerblock">
+      <img src={worker} alt="worker" class="worker" />
+      <p class="textFon1">ИВАНОВ ИВАН</p>
+      <p class="textFon2">Руководитель отдела продаж</p>
+      <div class="contact-icons">
+        <img src={whatsapp} alt="whatsapp" class="whatsapp" />
+        <img src={telegram} alt="telegram" class="telegram" />
       </div>
     </div>
     <br />
   </div>
-  <p class="textabout">
+  <p class="textcenter">
     Время работы: Пн-Пт — с 9:00 до 18:00, Сб и Вс — выходной
   </p>
   <br />
-  <p class="textabout">
+  <p class="textcenter">
     443056, Самарская область, г Самара, Подшипниковая ул,  влд. 8 стр. 2,офис
     215
   </p>
@@ -87,6 +97,17 @@
     word-wrap: break-word;
     line-height: 1.5;
     text-align: justify;
+    margin-top: 0%;
+  }
+
+  .textcenter {
+    color: black;
+    font-size: 18px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300;
+    word-wrap: break-word;
+    line-height: 1.5;
+    text-align: center;
     margin-top: 0%;
   }
 

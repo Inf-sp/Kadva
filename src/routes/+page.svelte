@@ -2,7 +2,8 @@
   import fon from "../video/fon.mp4";
   import poster from "../video/poster.jpg";
   import logo from "../images/logo.svg";
-  import searchlogo from "../images/search.svg";
+  import envelope from "../images/envelope.svg";
+  import phone from "../images/phone.svg";
   import ico1 from "../images/ico1.svg";
   import ico2 from "../images/ico2.svg";
   import ico3 from "../images/ico3.svg";
@@ -89,11 +90,20 @@
   function scrollToBottom() {
     window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
   }
+
+  let isPaused = false;
+
+  const handleMouseEnter = () => {
+    isPaused = true;
+  };
+
+  const handleMouseLeave = () => {
+    isPaused = false;
+  };
 </script>
 
 <div class="main-desktop">
   <div class="header" bind:this={header}>
-
     <a href="/">
       <img src={logo} alt="logo" class="logo" />
     </a>
@@ -102,27 +112,31 @@
       <ul class="menuin">
         <li><a href="/shop">КАТАЛОГ</a></li>
         <li><a href="/service">СЕРВИС</a></li>
-        <li><a href="/contact">О НАС</a></li>
+        <li><a href="/contact">КОНТАКТЫ</a></li>
       </ul>
     </nav>
 
     <div class="phone">
-      <a href="tel:+78007700059" class="textphone">8 800 770-00-59 </a>
-        <img
-          src={searchlogo}
-          alt="search"
-          class="search"
-          on:click={scrollToBottom}
-        />
+      <a href="tel:+78007700059">
+        <img src={phone} alt="phone" class="phone" />
+      </a>
+      
+      <img
+        src={envelope}
+        alt="envelope"
+        class="envelope"
+        on:click={scrollToBottom}
+      />
 
-        <button on:click={toggleBurgerMenu} class="burger-menu-button">
-          {#if isBurgerMenuOpen}
-          <img  src={close} alt="close" class="close"/>
-          {:else}
-          <img  src={buter} alt="buter" class="buter"/>
-          {/if}
-        </button>
-      </div>
+      <button on:click={toggleBurgerMenu} class="burger-menu-button">
+        {#if isBurgerMenuOpen}
+          <img src={close} alt="close" class="close" />
+        {:else}
+          <img src={buter} alt="buter" class="buter" />
+        {/if}
+      </button>
+
+    </div>
   </div>
 
   <!-- Burger menu  -->
@@ -137,6 +151,7 @@
   <video autoplay muted loop playsinline {poster} id="background-video">
     <source src={fon} type="video/mp4" />
   </video>
+  <h1 class="textsmall">Сила в движении, сила в партнерстве</h1>
 
   <h1 class="textbig">Наши запчасти - это гарантия надежности</h1>
 
@@ -151,7 +166,7 @@
   <h1 class="textred"><strong>УВАЖАЕМЫЕ ГОСПОДА!</strong></h1>
   <p class="textabout">
     ООО «КАДВА СПЕЦТЕХ» - это гарантия надёжности и долгой службы вашей
-    специальной автотехники. Наша компания предоставляет клиентам возможность
+    спецтехники. Наша компания предоставляет заказчикам возможность
     легко и удобно приобрести необходимые запчасти. Мы предлагаем
     конкурентоспособные цены и оперативную доставку по всей России. Наша команда
     экспертов всегда готова помочь вам с выбором подходящих деталей.
@@ -160,7 +175,7 @@
   <div class="parent-container">
     <div class="RepairBlock4">
       <img src={ico4} alt="ico4" class="ico" />
-      <p class="whitetext1">ИЗОБИЛИЕ ВАРИАНТОВ</p>
+      <p class="whitetext1">СКЛАД</p>
       <p class="whitetext2">
         Широкий выбор оригинальных и неоригинальных деталей для вашей техники
       </p>
@@ -170,7 +185,7 @@
 
     <div class="RepairBlock5">
       <img src={ico7} alt="ico7" class="ico" />
-      <p class="whitetext1">РАЗНЫЕ СПОСОБЫ ДОСТАВКИ</p>
+      <p class="whitetext1">ДОСТАВКА</p>
       <p class="whitetext2">
         Доставляем сами, транспортными компаниями или самовывоз
       </p>
@@ -180,7 +195,7 @@
 
     <div class="RepairBlock6">
       <img src={ico8} alt="ico8" class="ico" />
-      <p class="whitetext1">ЗАМЕНА И МОНТАЖ</p>
+      <p class="whitetext1">СЕРВИС</p>
       <p class="whitetext2">
         Наши механики могут установить или заменить любые детали, купленные у
         нас
@@ -196,8 +211,7 @@
       <img src={ico9} alt="ico9" class="ico" />
       <p class="whitetext1">ЭКСПЕРТНЫЕ СОВЕТЫ</p>
       <p class="whitetext2">
-        Профессиональные консультации при подборе идеальных деталей
-      </p>
+        Профессиональные консультации по обслуживанию, ремонту и подбору запасных частей      </p>
       <br />
       <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
     </div>
@@ -216,9 +230,7 @@
       <img src={ico6} alt="ico6" class="ico" />
       <p class="whitetext1">СКИДКИ</p>
       <p class="whitetext2">
-        Вы получаете скидку на стоимость работы механиков при покупке запчастей
-        у нас
-      </p>
+        Вы получаете скидку на обслуживание и ремонт, при покупке запчастей у нас. <b>Скидка постоянным заказчикам.</b></p>
       <br />
 
       <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
@@ -227,47 +239,59 @@
 
   <br />
   <p class="textabout">
-    Мы понимаем, что надёжность и производительность вашей специальной техники
+    Мы понимаем, что надёжность и производительность вашей спецтехники
     играют важную роль в вашем бизнесе. Поэтому мы стремимся предоставить нашим
-    клиентам только лучшие запчасти и высокий уровень обслуживания. Наша
-    компания — это не просто место покупки, это партнёрство, направленное
-    на ваш успех. С нами вы можете быть уверены, что ваша техника всегда будет
-    в отличной рабочей форме. Сделайте правильный выбор, выбирая нашу компанию
-    для поставки запчастей и сервиса. Надёжность, качество и удовлетворённость
-    клиентов — наши приоритеты.
+    заказчикам только лучшие запчасти и высокий уровень обслуживания. Наша компания — это не просто место покупки, это партнёрство, направленное на взаимовыгодный успех. С нами вы можете быть уверены, что ваша техника всегда будет
+    в отличной рабочей форме. Надёжность, качество и удовлетворённость
+    заказчиков наши приоритеты.
   </p>
 </div>
 
 <div class="brands">
   <h1 class="title">Мы поставщики запчастей, фильтров и масел</h1>
-  <div class="brands-container">
-    <img src={brand1} alt="Brand 1" />
-    <img src={brand2} alt="Brand 2" />
-    <img src={brand3} alt="Brand 3" />
-    <img src={brand4} alt="Brand 4" />
-    <img src={brand5} alt="Brand 5" />
-    <img src={brand6} alt="Brand 6" />
-    <img src={brand7} alt="Brand 7" />
-    <img src={brand8} alt="Brand 8" />
-    <img src={brand9} alt="Brand 9" />
-    <img src={brand10} alt="Brand 10" />
-    <img src={brand11} alt="Brand 11" />
-    
+  <div
+    class="brands-container"
+    on:mouseenter={handleMouseEnter}
+    on:mouseleave={handleMouseLeave}
+  >
+    <div class="marquee" class:paused={isPaused}>
+      <img src={brand1} alt="Brand 1" />
+      <img src={brand2} alt="Brand 2" />
+      <img src={brand3} alt="Brand 3" />
+      <img src={brand4} alt="Brand 4" />
+      <img src={brand5} alt="Brand 5" />
+      <img src={brand6} alt="Brand 6" />
+      <img src={brand7} alt="Brand 7" />
+      <img src={brand8} alt="Brand 8" />
+      <img src={brand9} alt="Brand 9" />
+      <img src={brand10} alt="Brand 10" />
+      <img src={brand11} alt="Brand 11" />
+      <!-- Duplicate images to create seamless loop -->
+      <img src={brand1} alt="Brand 1" />
+      <img src={brand2} alt="Brand 2" />
+      <img src={brand3} alt="Brand 3" />
+      <img src={brand4} alt="Brand 4" />
+      <img src={brand5} alt="Brand 5" />
+      <img src={brand6} alt="Brand 6" />
+      <img src={brand7} alt="Brand 7" />
+      <img src={brand8} alt="Brand 8" />
+      <img src={brand9} alt="Brand 9" />
+      <img src={brand10} alt="Brand 10" />
+      <img src={brand11} alt="Brand 11" />
+    </div>
   </div>
   <p class="textabout">
-    У нас имеется широкий выбор оригинальных и неоригинальных запчастей, а также
-    мы предоставляем консультации и помощь в подборе, гарантируя качество всех
-    продаваемых деталей.
+    Широкий выбор <b>оригинальных</b> и <b>аналоговых</b> запасных запчастей, консультация и помощь в подборе, гарантия качества на всю продаваемую продукцию
   </p>
 </div>
 
 <div class="aboutmain">
   <h1 class="title">Сервис</h1>
   <p class="textabout">
-    Добро пожаловать в наш сервисный центр по обслуживанию спецтехники.
+    Добро пожаловать в наш сервисный центр.
     Мы постоянно обновляем ассортимент и всегда имеем в наличии основные
-    расходные детали и фильтры. Наш собственный сервис предоставляет возможность
-    ремонта различных узлов вашей техники.
+    расходные детали и фильтры. Наша команда осуществляет ремонт и техническое обслуживание топливной аппаратуры, гидравлических систем, а так же крупных узлов и агрегатов.
+    Опыт наших специалистов и современное оснащение гарантируют высокое качество выполняемых работ по ремонту и обслуживанию Вашей спецтехники.
   </p>
 
   <div class="parent-container">
@@ -278,8 +302,7 @@
         Бесплатный осмотр спецтехники на предмет скрытых дефектов
       </p>
       <br />
-      <button class="repairbutton"           on:click={scrollToBottom}
-      > ЗАКАЗАТЬ </button>
+      <button class="repairbutton" on:click={scrollToBottom}> ЗАКАЗАТЬ </button>
     </div>
 
     <div class="RepairBlock2">
@@ -289,8 +312,7 @@
         Услуга поможет узнать состояние всех узлов и агрегатов
       </p>
       <br />
-      <button class="repairbutton"           on:click={scrollToBottom}
-      > ЗАКАЗАТЬ </button>
+      <button class="repairbutton" on:click={scrollToBottom}> ЗАКАЗАТЬ </button>
     </div>
 
     <div class="RepairBlock3">
@@ -301,15 +323,12 @@
       </p>
       <br />
 
-      <button class="repairbutton"           on:click={scrollToBottom}
-      > ЗАКАЗАТЬ </button>
+      <button class="repairbutton" on:click={scrollToBottom}> ЗАКАЗАТЬ </button>
     </div>
   </div>
   <p class="textabout">
     Опыт наших специалистов и современное оснащение гарантируют высокое качество
-    ремонта по доступным ценам. Широкий выбор оригинальных запчастей на складе
-    и большой штат профессионалов позволяют нам выполнять работы в кратчайшие
-    сроки.
+    ремонта по доступным ценам. Широкий выбор оригинальных запасных частей на складе, позволяют нам выполнять работы в кратчайшие сроки.
   </p>
 </div>
 
@@ -412,7 +431,7 @@
       #e41616 58%,
       #c12127 85%,
       #aa2022 100%
-    );    
+    );
     border: none;
     border-radius: 11px;
     color: white;
@@ -458,15 +477,20 @@
     }
   }
 
-
   .logo {
-    width: 60px;
+    width: 100px;
     height: auto;
   }
 
-  .search, .buter, .close {
+  .envelope,
+  .buter,
+  .close,
+  .phone {
     padding-left: 15px;
     height: 20px;
+    display: flex;
+
+
   }
 
   .burger-menu-button {
@@ -506,13 +530,6 @@
     color: red;
   }
 
-  .phone {
-    display: flex;
-    padding-top: 9px;
-    padding-left: 30px;
-
-  }
-
   .menuin {
     gap: 30px;
     list-style: none; /* Убираем маркеры списка */
@@ -538,19 +555,6 @@
     text-align: center;
   }
 
-  .textphone {
-    color: white;
-    font-size: 18px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 200;
-    word-wrap: break-word;
-    text-align: center;
-    padding: 0; /* Убираем отступы */
-    margin: 0; /* Убираем отступы */
-    text-decoration: none;
-
-
-  }
 
   .textbig {
     color: white;
@@ -617,16 +621,51 @@
     text-align: center;
   }
 
+  .textsmall {
+    color: white;
+    font-size: 12px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300;
+    word-wrap: break-word;
+    margin: 0;
+    padding: 5% 5%;
+    /* font-style: italic; */
+
+  }
+
   .brands-container {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 3%;
+    white-space: nowrap;
   }
 
   .brands-container img {
-    max-height: 45px;
-    margin: 20px;
+    max-height: 35px;
+    margin: 15px;
+  }
+
+  .marquee {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    width: 200%;
+    animation: scroll-left 15s linear infinite;
+    animation-play-state: var(--animation-state);
+  }
+
+  .marquee.paused {
+    animation-play-state: paused;
+  }
+
+  @keyframes scroll-left {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
   }
 
   .ico {
@@ -777,31 +816,29 @@
   }
 
   @media only screen and (max-width: 1024px) {
-   .menuin {
+    .menuin {
       display: none;
     }
 
-.logo {
-  padding: 5% 0% 5% 0%;
-
-}
+    .logo {
+      padding: 5% 0% 5% 0%;
+    }
 
     .burger-menu,
     .burger-menu-button {
       display: block;
     }
 
-    .textphone {
-      text-align: center;
-    }
-
-  
     .container {
       padding: 40% 49% 0 49%;
     }
 
     .title {
       font-size: 18px;
+    }
+
+    .textsmall {
+padding: 9% 5%;
     }
 
     .textabout {

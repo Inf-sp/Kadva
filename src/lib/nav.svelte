@@ -1,6 +1,7 @@
 <script>
   import logo from "../images/logo.svg";
-  import searchlogo from "../images/search.svg";
+  import envelope from "../images/envelope.svg";
+  import phone from "../images/phone.svg";
   import buter from "../images/buter.svg";
   import close from "../images/close.svg";
 
@@ -76,16 +77,18 @@
       <ul class="menuin">
         <li><a href="/shop">КАТАЛОГ</a></li>
         <li><a href="/service">СЕРВИС</a></li>
-        <li><a href="/contact">О НАС</a></li>
+        <li><a href="/contact">КОНТАКТЫ</a></li>
       </ul>
     </nav>
 
     <div class="phone">
-      <a href="tel:+78007700059" class="textphone">8 800 770-00-59 </a>
+      <a href="tel:+78007700059">
+        <img src={phone} alt="phone" class="phone" />
+      </a>
       <img
-        src={searchlogo}
-        alt="search"
-        class="search"
+        src={envelope}
+        alt="envelope"
+        class="envelope"
         on:click={scrollToBottom}
       />
 
@@ -104,7 +107,7 @@
     <ul style="display: {isBurgerMenuOpen ? 'block' : 'none'};">
       <li><a href="/shop">Каталог</a></li>
       <li><a href="/service">Сервис</a></li>
-      <li><a href="/contact">О компании</a></li>
+      <li><a href="/contact">Контакты</a></li>
     </ul>
   </nav>
 </div>
@@ -166,16 +169,6 @@
     color: red;
   }
 
-  .textphone {
-    color: white;
-    font-size: 18px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 200;
-    text-align: center;
-    margin: 0;
-    text-decoration: none;
-  }
-
   .burger-menu-button {
     background-color: transparent;
     border: 0;
@@ -185,22 +178,21 @@
     min-width: 45px;
   }
 
-  .phone {
-    display: flex;
-    padding-top: 9px;
-    padding-left: 30px;
-  }
+ 
 
   .logo {
-    width: 60px;
+    width: 100px;
     height: auto;
   }
 
-  .search,
+  .envelope,
   .buter,
-  .close {
+  .close,
+  .phone {
     padding-left: 15px;
     height: 20px;
+    display: flex;
+
   }
 
   .burger-menu-button {
@@ -246,9 +238,8 @@
     } */
 
     .logo {
-  padding: 5% 0% 5% 0%;
-
-}
+      padding: 5% 0% 5% 0%;
+    }
 
     .burger-menu-button {
       display: block;
@@ -257,7 +248,5 @@
     .menuin {
       display: none;
     }
-
- 
   }
 </style>
