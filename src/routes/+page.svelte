@@ -624,9 +624,9 @@
 
   .textsmall {
     color: white;
-    font-size: 18px;
+    font-size: 22px;
     font-family: "Montserrat", sans-serif;
-    font-weight: 200;
+    font-weight: 300;
     word-wrap: break-word;
     margin: 0;
     padding: 5% 0% 0% 5%;
@@ -654,7 +654,7 @@
     align-items: center;
     justify-content: space-around;
     width: 200%;
-    animation: scroll-left 15s linear infinite;
+    animation: scroll-left 10s linear infinite;
     animation-play-state: var(--animation-state);
 }
 

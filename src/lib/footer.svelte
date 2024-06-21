@@ -1,37 +1,31 @@
-<script>  import logo from "../images/logo.svg";
+<script>
+  import logo from "../images/logo.svg";
 </script>
 
 <footer class="info">
-
   <div class="feedback">
     <br />
     <!-- <img src={logo} alt="logo" class="logo" /> -->
 
     <h1 class="textbig">ОБРАТНАЯ СВЯЗЬ</h1>
-    <br>
-
     <div class="footerdesk">
       <h2 class="textbold">8 800 770-00-59</h2>
       <p class="textgray">Бесплатно для звонков по РФ</p>
       <br />
       <h2 class="textbold">info@oookst.com</h2>
-      <br />
     </div>
-      <div class="footerdesk">
-
-      <p class="textgray">Все материалы являются объектом авторского права<br><b>ООО «КСТ»</b> © 2024</p>
+    <div class="footerdesk">
+      <p class="textregels">
+        Все материалы являются объектом авторского права <b>ООО «КСТ»</b> ©        2024
+      </p>
     </div>
-
-</div>
-
-  
+  </div>
 
   <div class="right-footer">
     <p class="textwhite">
       Если вы хотите запросить коммерческое предложение, сервисное обслуживание
       или просто сказать привет, напишите нам!
     </p>
-    <br />
     <form>
       <div>
         <label for="name">Представьтесь <span class="star">*</span></label><br
@@ -73,13 +67,16 @@
         <label for="myCheckbox" class="textgray">
           Нажимая кнопку "Отправить", я соглашаюсь на обработку моих
           персональных данных в соответствии с Федеральным законом №152-ФЗ от
-          27.07.2006 и условиями, указанными в Согласии на обработку
-          ПД.</label
+          27.07.2006</label
         >
 
         <br /><br />
         <button type="submit" class="submit-button">Отправить</button>
         <br />
+        <p class="textregelsmobile">
+          Все материалы являются объектом авторского права<br /><b>ООО «КСТ»</b>
+          © 2024
+        </p>
       </div>
     </form>
     <div class="footermobile">
@@ -88,8 +85,13 @@
       <br />
       <h2 class="textbold">info@oookst.com</h2>
       <br />
-      <p class="textgray">Все материалы являются объектом авторского права<br><b>ООО «КСТ»</b> © 2024</p>
-  </div>
+      <p class="textgray">
+        Все материалы являются объектом авторского права<br /><b>ООО «КСТ»</b> ©
+        2024
+      </p>
+    </div>
+
+    <br />
   </div>
   <!--
   Hi, I'm Dmitry M. - Web and UI/UX Designer, and a Svelte enthusiast. Crafting intuitive web applications with a blend of aesthetic brilliance and seamless user experience. Explore more at my GitHub https://github.com/Inf-sp
@@ -105,11 +107,9 @@
     display: flex;
   }
 
-  .footermobile {
+  .footermobile, .textregelsmobile {
     display: none;
-
   }
-
 
   .right-footer {
     flex: 4;
@@ -117,14 +117,24 @@
   }
 
   .feedback {
-       padding: 9% 5%;
+    padding: 9% 5%;
   }
 
   .footerdesk {
     flex: 1;
     padding: 35% 0%;
   }
-  
+
+  .textregels {
+    color: gray;
+    font-size: 12px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300;
+    word-wrap: break-word;
+    position: fixed;
+            bottom: 0;
+            width: 90%;
+            text-align: center;  }
 
   input::placeholder {
     color: gray;
@@ -142,7 +152,6 @@
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     letter-spacing: 2px;
-
   }
 
   .textwhite {
@@ -225,24 +234,26 @@
     margin-top: auto;
   }
 
- 
   @media only screen and (max-width: 800px) {
     .info {
       flex-direction: column;
       height: 100vh;
     }
 
-    
-  .footermobile {
+    /* .footermobile {
     display: block;
     padding-top: 8%;
 
-  }
+  } */
 
-  .footerdesk {
-    display: none;
+    .footerdesk,
+    .footermobile {
+      display: none;
+    }
 
-  }
+    .textregelsmobile {
+      display: block;
+    }
 
     .right-footer {
       order: 2;
@@ -251,29 +262,67 @@
     }
 
     .feedback {
-      padding-top: 0%;
+      padding: 0%;
+      text-align: center;
+    }
+
+    .textbold {
+      color: white;
+      font-size: 12px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 300;
+      word-wrap: break-word;
+      line-height: 1;
+      margin: 0;
+    }
+
+    .textbig {
+      color: white;
+      font-size: 24px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+
+    .textwhite {
+      color: white;
+      font-size: 14px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 300;
+      word-wrap: break-word;
+      line-height: 1;
+    }
+
+    #name,
+    #email,
+    #phone {
+      width: 100%;
+      height: 30px;
+      border-radius: 11px;
+      border: 0;
+      margin: 15px 0;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    #message {
+      width: 100%;
+      height: 60px;
+      border-radius: 11px;
+      border: 0;
+      margin: 15px 0;
+    }
+
+    .textregelsmobile {
+      color: gray;
+      font-size: 12px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 300;
+      word-wrap: break-word;
+      position: fixed;
+      bottom: 0;
+      width: 90%;
       text-align: center;
     }
   }
-
-
-  .textbold {
-    color: white;
-    font-size: 14px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
-    line-height: 1;
-    margin: 0;
-  }
-
-  .textbig {
-    color: white;
-    font-size: 24px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    letter-spacing: 2px;
-
-  }
-  
 </style>
