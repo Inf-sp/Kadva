@@ -125,7 +125,7 @@
     left: 0;
     width: 100%;
     display: flex;
-    padding: 1% 5%;
+    padding: 0% 5%;
     justify-content: space-between;
     z-index: 100000;
     align-items: center;
@@ -181,7 +181,7 @@
  
 
   .logo {
-    width: 60px;
+    width: 55px;
     height: auto;
   }
 

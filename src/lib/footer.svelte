@@ -117,7 +117,7 @@
   }
 
   .feedback {
-       padding: 5% 5%;
+       padding: 9% 5%;
   }
 
   .footerdesk {
@@ -225,10 +225,7 @@
     margin-top: auto;
   }
 
-  .logo {
-    height: 40px;
-  }
-
+ 
   @media only screen and (max-width: 800px) {
     .info {
       flex-direction: column;
@@ -238,7 +235,7 @@
     
   .footermobile {
     display: block;
-    padding-top: 5%;
+    padding-top: 8%;
 
   }
 
@@ -254,9 +251,7 @@
     }
 
     .feedback {
-      /* order: 1;
-      padding: 5% 5%; */
-      /* padding-top: 5%; */
+      padding-top: 0%;
       text-align: center;
     }
   }

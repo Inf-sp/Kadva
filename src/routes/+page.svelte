@@ -360,7 +360,7 @@
     transition:
       top 0.6s,
       background-color 0.3s;
-    background: transparent; /* Начальное состояние */
+    background: transparent; 
     box-sizing: border-box;
   }
 
@@ -372,6 +372,7 @@
     letter-spacing: 2px;
     font-weight: 500;
     transition: 0.6s;
+    
   }
 
   #background-video {
@@ -478,7 +479,7 @@
   }
 
   .logo {
-    width: 60px;
+    width: 55px;
     height: auto;
   }
 
@@ -555,7 +556,7 @@
     text-align: center;
   }
 
-
+/* 
   .textbig {
     color: white;
     font-size: 45px;
@@ -564,7 +565,7 @@
     word-wrap: break-word;
     text-align: center;
     padding: 10%;
-  }
+  } */
 
   .textabout {
     color: black;
@@ -623,37 +624,39 @@
 
   .textsmall {
     color: white;
-    font-size: 14px;
+    font-size: 18px;
     font-family: "Montserrat", sans-serif;
     font-weight: 200;
     word-wrap: break-word;
     margin: 0;
-    padding: 5% 5%;
-    font-style: italic;
+    padding: 5% 0% 0% 5%;
 
   }
 
   .brands-container {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap; /* Изменено на nowrap, чтобы содержимое оставалось в одной строке */
     justify-content: center;
     gap: 3%;
     white-space: nowrap;
-  }
+    overflow: hidden; /* Добавлено для скрытия содержимого, выходящего за пределы контейнера */
+    width: 100%; /* Устанавливаем ширину контейнера на 100% */
+    box-sizing: border-box; /* Убедитесь, что padding и border не увеличивают ширину контейнера */
+}
 
-  .brands-container img {
+.brands-container img {
     max-height: 35px;
     margin: 15px;
-  }
+}
 
-  .marquee {
+.marquee {
     display: flex;
     align-items: center;
     justify-content: space-around;
     width: 200%;
     animation: scroll-left 15s linear infinite;
     animation-play-state: var(--animation-state);
-  }
+}
 
   .marquee.paused {
     animation-play-state: paused;
@@ -838,7 +841,7 @@
     }
 
     .textsmall {
-padding: 9% 5%;
+      padding: 15% 0% 0% 5%;
     }
 
     .textabout {
