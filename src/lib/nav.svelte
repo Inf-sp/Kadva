@@ -69,10 +69,18 @@
 
 <div class="main-desktop">
   <div class="header" bind:this={header}>
-    <a href="/">
-      <img src={logo} alt="logo" class="logo" />
-    </a>
-
+ <button on:click={toggleBurgerMenu} class="burger-menu-button">
+        {#if isBurgerMenuOpen}
+          <img src={close} alt="close" class="close" />
+        {:else}
+          <img src={buter} alt="buter" class="buter" />
+        {/if}
+      </button>
+      <div class="logo">
+      <a href="/">
+        <img src={logo} alt="logo" class="logo" />
+      </a>
+      </div>
     <nav class="menu">
       <ul class="menuin">
         <li><a href="/shop">КАТАЛОГ</a></li>
@@ -92,13 +100,13 @@
         on:click={scrollToBottom}
       />
 
-      <button on:click={toggleBurgerMenu} class="burger-menu-button">
+      <!-- <button on:click={toggleBurgerMenu} class="burger-menu-button">
         {#if isBurgerMenuOpen}
           <img src={close} alt="close" class="close" />
         {:else}
           <img src={buter} alt="buter" class="buter" />
         {/if}
-      </button>
+      </button> -->
     </div>
   </div>
 
@@ -117,6 +125,11 @@
 
   .burger-menu-button {
     display: none;
+    background-color: transparent;
+    border: 0;
+    padding: 0;
+    color: white;
+    font-weight: 600;
   }
 
   .header {
@@ -172,14 +185,6 @@
     color: red;
   }
 
-  .burger-menu-button {
-    background-color: transparent;
-    border: 0;
-    padding: 0;
-    color: white;
-    font-weight: 600;
-    min-width: 45px;
-  }
 
  
 
@@ -189,13 +194,15 @@
   }
 
   .envelope,
-  .buter,
-  .close,
   .phone {
     padding-left: 15px;
     height: 25px;
     display: flex;
 
+  }
+
+  .close, .buter {
+  height: 25px;
   }
 
   .burger-menu-button {
@@ -204,7 +211,6 @@
     padding: 0;
     color: white;
     font-weight: 600;
-    min-width: 45px;
   }
 
   .burger-menu ul {
@@ -240,16 +246,19 @@
       display: none;
     } */
 
+    .menuin {
+      display: none;
+    }
+
     .logo {
-      padding: 5% 0% 5% 0%;
+      padding: 1% 0% 1% 20%;
+justify-content: center;
     }
 
     .burger-menu-button {
       display: block;
     }
 
-    .menuin {
-      display: none;
-    }
+
   }
 </style>

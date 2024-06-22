@@ -104,10 +104,18 @@
 
 <div class="main-desktop">
   <div class="header" bind:this={header}>
+    <button on:click={toggleBurgerMenu} class="burger-menu-button">
+      {#if isBurgerMenuOpen}
+        <img src={close} alt="close" class="close" />
+      {:else}
+        <img src={buter} alt="buter" class="buter" />
+      {/if}
+    </button>
+  <div class="logo">
     <a href="/">
       <img src={logo} alt="logo" class="logo" />
     </a>
-
+  </div>
     <nav class="menu">
       <ul class="menuin">
         <li><a href="/shop">КАТАЛОГ</a></li>
@@ -128,13 +136,13 @@
         on:click={scrollToBottom}
       />
 
-      <button on:click={toggleBurgerMenu} class="burger-menu-button">
+      <!-- <button on:click={toggleBurgerMenu} class="burger-menu-button">
         {#if isBurgerMenuOpen}
           <img src={close} alt="close" class="close" />
         {:else}
           <img src={buter} alt="buter" class="buter" />
         {/if}
-      </button>
+      </button> -->
 
     </div>
   </div>
@@ -345,6 +353,11 @@
   .burger-menu,
   .burger-menu-button {
     display: none;
+    background-color: transparent;
+    border: 0;
+    padding: 0;
+    color: white;
+    font-weight: 600;
   }
 
   .header {
@@ -495,25 +508,16 @@
     height: auto;
   }
 
-  .envelope,
-  .buter,
-  .close,
-  .phone {
+  .envelope,  .phone {
     padding-left: 15px;
     height: 25px;
     display: flex;
-
-
   }
 
-  .burger-menu-button {
-    background-color: transparent;
-    border: 0;
-    padding: 0;
-    color: white;
-    font-weight: 600;
-    min-width: 45px;
+  .close, .buter {
+  height: 25px;
   }
+
 
   .burger-menu ul {
     list-style-type: none;
@@ -824,20 +828,15 @@
       display: none;
     }
 
-    .logo {
-      padding: 5% 0% 5% 0%;
-    }
-
     .burger-menu,
     .burger-menu-button {
       display: block;
     }
 
-
-
-    .title {
-      font-size: 18px;
+    .logo {
+      padding: 1% 0% 1% 20%;
     }
+ 
 
     /* .textsmall {
       padding: 15% 0% 0% 5%;
@@ -850,12 +849,16 @@
     font-weight: 800;
     word-wrap: break-word;
     text-align: center;
-    padding: 50% 5%;
+    padding: 45% 5%;
     letter-spacing: 3px;
   }
 
   .container {
       padding: 10% 0% 0% 50%;
+    }
+
+    .title {
+      font-size: 18px;
     }
 
     .textabout {
