@@ -125,7 +125,7 @@
     left: 0;
     width: 100%;
     display: flex;
-    padding: 0% 5%;
+    padding: 1% 5%;
     justify-content: space-between;
     z-index: 100000;
     align-items: center;
@@ -135,7 +135,10 @@
     background: black;
     box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
     box-sizing: border-box;
+    
   }
+
+
 
   .header ul li a {
     position: relative;
@@ -181,7 +184,7 @@
  
 
   .logo {
-    width: 55px;
+    width: 50px;
     height: auto;
   }
 

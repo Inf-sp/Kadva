@@ -9,17 +9,16 @@
 
     <h1 class="textbig">ОБРАТНАЯ СВЯЗЬ</h1>
     <div class="footerdesk">
-      <h2 class="textbold">8 800 770-00-59</h2>
+      <h2 class="textwhite">8 800 770-00-59</h2>
       <p class="textgray">Бесплатно для звонков по РФ</p>
       <br />
-      <h2 class="textbold">info@oookst.com</h2>
-    </div>
-    <div class="footerdesk">
-      <p class="textregels">
-        Все материалы являются объектом авторского права <b>ООО «КСТ»</b> ©        2024
-      </p>
+      <h2 class="textwhite">info@oookst.com</h2>
     </div>
   </div>
+
+  <p class="textregels">
+    Все материалы являются объектом авторского права <b>ООО «КСТ»</b> ©    2024
+  </p>
 
   <div class="right-footer">
     <p class="textwhite">
@@ -27,7 +26,7 @@
       или просто сказать привет, напишите нам!
     </p>
     <form>
-      <div>
+      <div class="form">
         <label for="name">Представьтесь <span class="star">*</span></label><br
         />
         <input
@@ -73,10 +72,10 @@
         <br /><br />
         <button type="submit" class="submit-button">Отправить</button>
         <br />
-        <p class="textregelsmobile">
+        <!-- <p class="textregelsmobile">
           Все материалы являются объектом авторского права<br /><b>ООО «КСТ»</b>
           © 2024
-        </p>
+        </p> -->
       </div>
     </form>
     <div class="footermobile">
@@ -85,10 +84,6 @@
       <br />
       <h2 class="textbold">info@oookst.com</h2>
       <br />
-      <p class="textgray">
-        Все материалы являются объектом авторского права<br /><b>ООО «КСТ»</b> ©
-        2024
-      </p>
     </div>
 
     <br />
@@ -105,36 +100,31 @@
     background: black;
     height: 100vh;
     display: flex;
+    position: relative;
+    margin: 0;
   }
 
-  .footermobile, .textregelsmobile {
+  .form {
+    padding-top: 5%;
+  }
+
+  .footermobile {
     display: none;
   }
 
   .right-footer {
-    flex: 4;
+    flex: 2;
     padding: 10% 5%;
   }
 
   .feedback {
-    padding: 9% 5%;
+    padding: 7% 5%;
   }
 
   .footerdesk {
     flex: 1;
     padding: 35% 0%;
   }
-
-  .textregels {
-    color: gray;
-    font-size: 12px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
-    position: fixed;
-            bottom: 0;
-            width: 90%;
-            text-align: center;  }
 
   input::placeholder {
     color: gray;
@@ -160,7 +150,8 @@
     font-family: "Montserrat", sans-serif;
     font-weight: 300;
     word-wrap: break-word;
-    line-height: 1;
+    margin: 0%;
+
   }
 
   label {
@@ -199,10 +190,10 @@
   #email,
   #phone {
     width: 100%;
-    height: 36px;
-    border-radius: 11px;
+    height: 25px;
+    border-radius: 8px;
     border: 0;
-    margin: 15px 0;
+    margin: 10px 0;
   }
 
   #message {
@@ -234,25 +225,29 @@
     margin-top: auto;
   }
 
+  .textregels {
+    color: gray;
+    font-size: 12px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300;
+    word-wrap: break-word;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+    padding: 1% 10%; 
+  }
+
   @media only screen and (max-width: 800px) {
     .info {
       flex-direction: column;
       height: 100vh;
+    margin: 0;
     }
 
-    /* .footermobile {
-    display: block;
-    padding-top: 8%;
-
-  } */
-
-    .footerdesk,
-    .footermobile {
-      display: none;
-    }
-
-    .textregelsmobile {
-      display: block;
+    .footerdesk {
+      padding: 0;
     }
 
     .right-footer {
@@ -262,66 +257,6 @@
     }
 
     .feedback {
-      padding: 0%;
-      text-align: center;
-    }
-
-    .textbold {
-      color: white;
-      font-size: 12px;
-      font-family: "Montserrat", sans-serif;
-      font-weight: 300;
-      word-wrap: break-word;
-      line-height: 1;
-      margin: 0;
-    }
-
-    .textbig {
-      color: white;
-      font-size: 24px;
-      font-family: "Montserrat", sans-serif;
-      font-weight: 600;
-      letter-spacing: 2px;
-    }
-
-    .textwhite {
-      color: white;
-      font-size: 14px;
-      font-family: "Montserrat", sans-serif;
-      font-weight: 300;
-      word-wrap: break-word;
-      line-height: 1;
-    }
-
-    #name,
-    #email,
-    #phone {
-      width: 100%;
-      height: 30px;
-      border-radius: 11px;
-      border: 0;
-      margin: 15px 0;
-      font-size: 12px;
-      text-align: center;
-    }
-
-    #message {
-      width: 100%;
-      height: 60px;
-      border-radius: 11px;
-      border: 0;
-      margin: 15px 0;
-    }
-
-    .textregelsmobile {
-      color: gray;
-      font-size: 12px;
-      font-family: "Montserrat", sans-serif;
-      font-weight: 300;
-      word-wrap: break-word;
-      position: fixed;
-      bottom: 0;
-      width: 90%;
       text-align: center;
     }
   }

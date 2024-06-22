@@ -151,9 +151,9 @@
   <video autoplay muted loop playsinline {poster} id="background-video">
     <source src={fon} type="video/mp4" />
   </video>
-  <h1 class="textsmall">Сила в партнерстве</h1>
+  <!-- <h1 class="textsmall">Сила в партнерстве</h1> -->
 
-  <!-- <h1 class="textbig">Наши запчасти - это гарантия надежности</h1> -->
+  <h1 class="textbig">СИЛА В ПАРТНЕРСТВЕ</h1>
 
   <div class="container" role="button" tabindex="0" on:click={scrollToAbout}>
     <div class="chevron"></div>
@@ -385,11 +385,23 @@
     z-index: -1;
   }
 
+  .textbig {
+    color: white;
+    font-size: 40px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 900;
+    word-wrap: break-word;
+    text-align: center;
+    padding: 25% 5%;
+    letter-spacing: 4px;
+  }
+
+
   .container {
     width: 24px;
     height: 24px;
     text-align: center;
-    padding: 51% 49% 0 49%;
+    padding: 5% 0% 0% 50%;
   }
 
   .container:hover {
@@ -479,7 +491,7 @@
   }
 
   .logo {
-    width: 55px;
+    width: 50px;
     height: auto;
   }
 
@@ -556,17 +568,6 @@
     text-align: center;
   }
 
-/* 
-  .textbig {
-    color: white;
-    font-size: 45px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    word-wrap: break-word;
-    text-align: center;
-    padding: 10%;
-  } */
-
   .textabout {
     color: black;
     font-size: 18px;
@@ -622,7 +623,7 @@
     text-align: center;
   }
 
-  .textsmall {
+  /* .textsmall {
     color: white;
     font-size: 22px;
     font-family: "Montserrat", sans-serif;
@@ -631,7 +632,7 @@
     margin: 0;
     padding: 5% 0% 0% 5%;
 
-  }
+  } */
 
   .brands-container {
     display: flex;
@@ -832,16 +833,29 @@
       display: block;
     }
 
-    .container {
-      padding: 90% 49% 0 49%;
-    }
+
 
     .title {
       font-size: 18px;
     }
 
-    .textsmall {
+    /* .textsmall {
       padding: 15% 0% 0% 5%;
+    } */
+
+    .textbig {
+    color: white;
+    font-size: 35px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 800;
+    word-wrap: break-word;
+    text-align: center;
+    padding: 50% 5%;
+    letter-spacing: 3px;
+  }
+
+  .container {
+      padding: 10% 0% 0% 50%;
     }
 
     .textabout {
