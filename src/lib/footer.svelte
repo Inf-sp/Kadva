@@ -64,8 +64,8 @@
       <div>
         <input type="checkbox" id="myCheckbox" name="myCheckbox" required />
         <label for="myCheckbox" class="textgray">
-          Нажимая кнопку "Отправить", я соглашаюсь на обработку моих
-          персональных данных в соответствии с Федеральным законом №152-ФЗ от
+          Нажимая "Отправить", я соглашаюсь на обработку моих
+          ПД в соответствии с ФЗ №152 от
           27.07.2006</label
         >
 
@@ -118,7 +118,7 @@
   }
 
   .feedback {
-    padding: 7% 5%;
+    padding: 0% 5%;
   }
 
   .footerdesk {
@@ -247,8 +247,7 @@
     }
 
     .footerdesk {
-      padding: 0;
-    }
+display: none;    }
 
     .right-footer {
       order: 2;

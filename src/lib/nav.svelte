@@ -132,6 +132,20 @@
     font-weight: 600;
   }
 
+  .burger-menu {
+    background-color: transparent;
+    border: 0;
+    padding: 0;
+    color: white;
+    font-weight: 600;
+    position: fixed;
+    z-index: 1000;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.3s ease;
+    
+  }
+
   .header {
     position: fixed;
     top: 0;
@@ -140,13 +154,12 @@
     display: flex;
     padding: 1% 5%;
     justify-content: space-between;
-    z-index: 100000;
+    z-index: 10000;
     align-items: center;
     transition:
       top 0.6s,
       background-color 0.3s;
-    background: black;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+    background: transparent; 
     box-sizing: border-box;
     
   }
@@ -186,9 +199,7 @@
   }
 
 
- 
-
-  .logo {
+   .logo {
     width: 50px;
     height: auto;
   }

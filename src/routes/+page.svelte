@@ -142,7 +142,9 @@
         {:else}
           <img src={buter} alt="buter" class="buter" />
         {/if}
-      </button> -->
+      </button>         
+      это меню справа
+--> 
 
     </div>
   </div>
@@ -152,16 +154,16 @@
     <ul style="display: {isBurgerMenuOpen ? 'block' : 'none'};">
       <li><a href="/shop">Каталог</a></li>
       <li><a href="/service">Сервис</a></li>
-      <li><a href="/contact">О нас</a></li>
+      <li><a href="/contact">Контакты</a></li>
     </ul>
   </nav>
 
   <video autoplay muted loop playsinline {poster} id="background-video">
     <source src={fon} type="video/mp4" />
   </video>
-  <!-- <h1 class="textsmall">Сила в партнерстве</h1> -->
+  <h1 class="textsmall">Сила в партнерстве</h1>
 
-  <h1 class="textbig">СИЛА В ПАРТНЕРСТВЕ</h1>
+  <!-- <h1 class="textbig">СИЛА В ПАРТНЕРСТВЕ</h1> -->
 
   <div class="container" role="button" tabindex="0" on:click={scrollToAbout}>
     <div class="chevron"></div>
@@ -348,9 +350,9 @@
   .main-desktop {
     /* position: relative; */
     min-height: 100vh;
+    
   }
 
-  .burger-menu,
   .burger-menu-button {
     display: none;
     background-color: transparent;
@@ -358,6 +360,21 @@
     padding: 0;
     color: white;
     font-weight: 600;
+  }
+
+  .burger-menu {
+    display: none;
+    background-color: transparent;
+    border: 0;
+    padding: 0;
+    color: white;
+    font-weight: 600;
+    position: fixed;
+    z-index: 1000;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.3s ease;
+    
   }
 
   .header {
@@ -368,13 +385,14 @@
     display: flex;
     padding: 1% 5%;
     justify-content: space-between;
-    z-index: 100000;
+    z-index: 10000;
     align-items: center;
     transition:
       top 0.6s,
       background-color 0.3s;
     background: transparent; 
     box-sizing: border-box;
+    
   }
 
   .header ul li a {
@@ -398,23 +416,23 @@
     z-index: -1;
   }
 
-  .textbig {
+  /* .textbig {
     color: white;
     font-size: 40px;
     font-family: "Montserrat", sans-serif;
     font-weight: 900;
     word-wrap: break-word;
     text-align: center;
-    padding: 25% 5%;
+    padding: 19% 5%;
     letter-spacing: 4px;
-  }
+  } */
 
 
   .container {
     width: 24px;
     height: 24px;
     text-align: center;
-    padding: 5% 0% 0% 50%;
+    padding: 40% 0% 0% 50%;
   }
 
   .container:hover {
@@ -627,16 +645,16 @@
     text-align: center;
   }
 
-  /* .textsmall {
+  .textsmall {
     color: white;
-    font-size: 22px;
+    font-size: 18px;
     font-family: "Montserrat", sans-serif;
     font-weight: 300;
     word-wrap: break-word;
     margin: 0;
     padding: 5% 0% 0% 5%;
 
-  } */
+  }
 
   .brands-container {
     display: flex;
@@ -834,14 +852,14 @@
     }
 
     .logo {
-      padding: 1% 0% 1% 20%;
+      padding: 1% 0% 1% 23%;
     }
  
 
-    /* .textsmall {
-      padding: 15% 0% 0% 5%;
-    } */
-
+    .textsmall {
+      padding: 20% 0% 0% 25%;
+    }
+/* 
     .textbig {
     color: white;
     font-size: 35px;
@@ -851,10 +869,10 @@
     text-align: center;
     padding: 45% 5%;
     letter-spacing: 3px;
-  }
+  } */
 
   .container {
-      padding: 10% 0% 0% 50%;
+      padding: 40% 0% 0% 50%;
     }
 
     .title {
