@@ -31,15 +31,18 @@
   import { onMount } from "svelte";
 
   let isBurgerMenuOpen = false;
+  let header;
 
   function toggleBurgerMenu() {
     isBurgerMenuOpen = !isBurgerMenuOpen;
-    const header = document.querySelector(".header");
-    if (header) {
+    updateHeaderBackground();
+
+    const phoneSection = document.querySelector(".phone");
+    if (phoneSection) {
       if (isBurgerMenuOpen) {
-        header.style.background = "black";
+        phoneSection.style.display = "none"; // Hide .phone section
       } else {
-        header.style.background = "";
+        phoneSection.style.display = "flex"; // Show .phone section
       }
     }
   }
@@ -51,35 +54,48 @@
     }
   }
 
-  let header;
+  function updateHeaderBackground() {
+    if (header) {
+      const scrollPosition = window.pageYOffset;
+      if (scrollPosition > 80 || isBurgerMenuOpen) {
+        header.style.background = "black";
+        header.style.boxShadow = "0px 0px 10px rgba(0, 0, 0, 0.5)";
+      } else {
+        header.style.background = "transparent";
+        header.style.boxShadow = "none";
+      }
+    }
+  }
 
   onMount(() => {
     header = document.querySelector(".header");
-
     let prevScrollpos = window.pageYOffset;
 
     window.onscroll = function () {
       const currentScrollPos = window.pageYOffset;
+      if (!isBurgerMenuOpen) {
+        updateHeaderBackground();
 
-      if (currentScrollPos > 80) {
-        header.classList.add("nottop"); // Добавить класс 'nottop' если скроллили вниз
-        header.style.background = "black";
-        header.style.boxShadow = "0px 0px 10px rgba(0, 0, 0, 0.5)";
-      } else {
-        header.classList.remove("nottop"); // Удалить класс 'nottop' если находимся в начале страницы
-        header.style.background = "transparent";
-        header.style.boxShadow = "none";
-      }
+        if (currentScrollPos > 80) {
+          header.classList.add("nottop"); // Добавить класс 'nottop' если скроллили вниз
+        } else {
+          header.classList.remove("nottop"); // Удалить класс 'nottop' если находимся в начале страницы
+          header.style.background = "transparent";
+          header.style.boxShadow = "none";
+        }
 
-      if (prevScrollpos > currentScrollPos) {
-        header.style.top = "0";
-        header.classList.add("up"); // Добавить класс 'up' при прокрутке вверх
-      } else {
-        header.style.top = "-80px";
-        header.classList.remove("up"); // Удалить класс 'up' при прокрутке вниз
+        if (prevScrollpos > currentScrollPos) {
+          header.style.top = "0";
+          header.classList.add("up"); // Добавить класс 'up' при прокрутке вверх
+        } else {
+          header.style.top = "-80px";
+          header.classList.remove("up"); // Удалить класс 'up' при прокрутке вниз
+        }
       }
       prevScrollpos = currentScrollPos;
     };
+
+    updateHeaderBackground();
 
     return () => {
       window.onscroll = null;
@@ -111,11 +127,13 @@
         <img src={buter} alt="buter" class="buter" />
       {/if}
     </button>
-  <div class="logo">
-    <a href="/">
-      <img src={logo} alt="logo" class="logo" />
-    </a>
-  </div>
+
+    <div class="logo">
+      <a href="/">
+        <img src={logo} alt="logo" class="logo" />
+      </a>
+    </div>
+
     <nav class="menu">
       <ul class="menuin">
         <li><a href="/shop">КАТАЛОГ</a></li>
@@ -128,30 +146,19 @@
       <a href="tel:+78007700059">
         <img src={phone} alt="phone" class="phone" />
       </a>
-      
+
       <img
         src={envelope}
         alt="envelope"
         class="envelope"
         on:click={scrollToBottom}
       />
-
-      <!-- <button on:click={toggleBurgerMenu} class="burger-menu-button">
-        {#if isBurgerMenuOpen}
-          <img src={close} alt="close" class="close" />
-        {:else}
-          <img src={buter} alt="buter" class="buter" />
-        {/if}
-      </button>         
-      это меню справа
---> 
-
     </div>
   </div>
 
   <!-- Burger menu  -->
-  <nav class="burger-menu">
-    <ul style="display: {isBurgerMenuOpen ? 'block' : 'none'};">
+  <nav class="burger-menu" class:open={isBurgerMenuOpen}>
+    <ul>
       <li><a href="/shop">Каталог</a></li>
       <li><a href="/service">Сервис</a></li>
       <li><a href="/contact">Контакты</a></li>
@@ -176,10 +183,10 @@
   <h1 class="textred"><strong>УВАЖАЕМЫЕ ГОСПОДА!</strong></h1>
   <p class="textabout">
     ООО «КАДВА СПЕЦТЕХ» - это гарантия надёжности и долгой службы вашей
-    спецтехники. Наша компания предоставляет заказчикам возможность
-    легко и удобно приобрести необходимые запчасти. Мы предлагаем
-    конкурентоспособные цены и оперативную доставку по всей России. Наша команда
-    экспертов всегда готова помочь вам с выбором подходящих деталей.
+    спецтехники. Наша компания предоставляет заказчикам возможность легко
+    и удобно приобрести необходимые запчасти. Мы предлагаем конкурентоспособные
+    цены и оперативную доставку по всей России. Наша команда экспертов всегда
+    готова помочь вам с выбором подходящих деталей.
   </p>
 
   <div class="parent-container">
@@ -221,7 +228,9 @@
       <img src={ico9} alt="ico9" class="ico" />
       <p class="whitetext1">ЭКСПЕРТНЫЕ СОВЕТЫ</p>
       <p class="whitetext2">
-        Профессиональные консультации по обслуживанию, ремонту и подбору запасных частей      </p>
+        Профессиональные консультации по обслуживанию, ремонту и подбору
+        запасных частей
+      </p>
       <br />
       <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
     </div>
@@ -240,7 +249,9 @@
       <img src={ico6} alt="ico6" class="ico" />
       <p class="whitetext1">СКИДКИ</p>
       <p class="whitetext2">
-        Вы получаете скидку на обслуживание и ремонт, при покупке запчастей у нас. <b>Скидка постоянным заказчикам.</b></p>
+        Вы получаете скидку на обслуживание и ремонт, при покупке запчастей у
+        нас. <b>Скидка постоянным заказчикам.</b>
+      </p>
       <br />
 
       <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
@@ -249,10 +260,12 @@
 
   <br />
   <p class="textabout">
-    Мы понимаем, что надёжность и производительность вашей спецтехники
-    играют важную роль в вашем бизнесе. Поэтому мы стремимся предоставить нашим
-    заказчикам только лучшие запчасти и высокий уровень обслуживания. Наша компания — это не просто место покупки, это партнёрство, направленное на взаимовыгодный успех. С нами вы можете быть уверены, что ваша техника всегда будет
-    в отличной рабочей форме. Надёжность, качество и удовлетворённость
+    Мы понимаем, что надёжность и производительность вашей спецтехники играют
+    важную роль в вашем бизнесе. Поэтому мы стремимся предоставить нашим
+    заказчикам только лучшие запчасти и высокий уровень обслуживания. Наша
+    компания — это не просто место покупки, это партнёрство, направленное на
+    взаимовыгодный успех. С нами вы можете быть уверены, что ваша техника всегда
+    будет в отличной рабочей форме. Надёжность, качество и удовлетворённость
     заказчиков наши приоритеты.
   </p>
 </div>
@@ -291,17 +304,20 @@
     </div>
   </div>
   <p class="textabout">
-    Широкий выбор <b>оригинальных</b> и <b>аналоговых</b> запасных запчастей, консультация и помощь в подборе, гарантия качества на всю продаваемую продукцию
+    Широкий выбор <b>оригинальных</b> и <b>аналоговых</b> запасных запчастей, консультация
+    и помощь в подборе, гарантия качества на всю продаваемую продукцию
   </p>
 </div>
 
 <div class="aboutmain">
   <h1 class="title">Сервис</h1>
   <p class="textabout">
-    Добро пожаловать в наш сервисный центр.
-    Мы постоянно обновляем ассортимент и всегда имеем в наличии основные
-    расходные детали и фильтры. Наша команда осуществляет ремонт и техническое обслуживание топливной аппаратуры, гидравлических систем, а так же крупных узлов и агрегатов.
-    Опыт наших специалистов и современное оснащение гарантируют высокое качество выполняемых работ по ремонту и обслуживанию Вашей спецтехники.
+    Добро пожаловать в наш сервисный центр. Мы постоянно обновляем ассортимент
+    и всегда имеем в наличии основные расходные детали и фильтры. Наша команда
+    осуществляет ремонт и техническое обслуживание топливной аппаратуры,
+    гидравлических систем, а так же крупных узлов и агрегатов. Опыт наших
+    специалистов и современное оснащение гарантируют высокое качество
+    выполняемых работ по ремонту и обслуживанию Вашей спецтехники.
   </p>
 
   <div class="parent-container">
@@ -338,7 +354,8 @@
   </div>
   <p class="textabout">
     Опыт наших специалистов и современное оснащение гарантируют высокое качество
-    ремонта по доступным ценам. Широкий выбор оригинальных запасных частей на складе, позволяют нам выполнять работы в кратчайшие сроки.
+    ремонта по доступным ценам. Широкий выбор оригинальных запасных частей на
+    складе, позволяют нам выполнять работы в кратчайшие сроки.
   </p>
 </div>
 
@@ -347,10 +364,37 @@
 <style>
   @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
 
+
   .main-desktop {
     /* position: relative; */
     min-height: 100vh;
-    
+  }
+
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    padding: 1% 5%;
+    justify-content: space-between;
+    z-index: 10000;
+    /* align-items: flex-start; */
+    transition:
+      top 0.6s,
+      background-color 0.3s;
+    background: transparent;
+    box-sizing: border-box;
+  }
+
+  .header ul li a {
+    position: relative;
+    margin: 0 15px;
+    text-decoration: none;
+    color: #fff;
+    letter-spacing: 2px;
+    font-weight: 500;
+    transition: 0.6s;
   }
 
   .burger-menu-button {
@@ -364,46 +408,43 @@
 
   .burger-menu {
     display: none;
-    background-color: transparent;
-    border: 0;
-    padding: 0;
-    color: white;
-    font-weight: 600;
     position: fixed;
-    z-index: 1000;
-    width: 100%;
-    height: 100%;
-    transition: transform 0.3s ease;
-    
-  }
-
-  .header {
-    position: fixed;
-    top: 0;
     left: 0;
     width: 100%;
-    display: flex;
-    padding: 1% 5%;
-    justify-content: space-between;
-    z-index: 10000;
-    align-items: center;
-    transition:
-      top 0.6s,
-      background-color 0.3s;
-    background: transparent; 
-    box-sizing: border-box;
-    
+    background-color: black;
+    z-index: 9999;
+    transition: transform 0.3s ease;
+    transform: translateX(-100%);
   }
 
-  .header ul li a {
-    position: relative;
-    margin: 0 15px;
+  .burger-menu.open {
+    transform: translateX(0);
+  }
+
+  .burger-menu ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .burger-menu li {
+    padding: 15% 0% 0% 5%;
+  }
+
+  .burger-menu li:last-child {
+    padding-bottom: 80vh;
+  }
+
+  .burger-menu a {
     text-decoration: none;
-    color: #fff;
-    letter-spacing: 2px;
-    font-weight: 500;
-    transition: 0.6s;
-    
+    color: white;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 28px;
+  }
+
+  .burger-menu a:hover {
+    color: red;
   }
 
   #background-video {
@@ -427,12 +468,14 @@
     letter-spacing: 4px;
   } */
 
-
   .container {
-    width: 24px;
+    /* width: 24px; */
     height: 24px;
     text-align: center;
-    padding: 40% 0% 0% 50%;
+    padding: 35% 0% 0% 0%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
   .container:hover {
@@ -526,16 +569,19 @@
     height: auto;
   }
 
-  .envelope,  .phone {
+  .envelope,
+  .phone {
     padding-left: 15px;
     height: 25px;
     display: flex;
+    padding-top: 6px;
+
   }
 
-  .close, .buter {
-  height: 25px;
+  .close,
+  .buter {
+    height: 25px;
   }
-
 
   .burger-menu ul {
     list-style-type: none;
@@ -653,7 +699,6 @@
     word-wrap: break-word;
     margin: 0;
     padding: 5% 0% 0% 5%;
-
   }
 
   .brands-container {
@@ -665,21 +710,21 @@
     overflow: hidden; /* Добавлено для скрытия содержимого, выходящего за пределы контейнера */
     width: 100%; /* Устанавливаем ширину контейнера на 100% */
     box-sizing: border-box; /* Убедитесь, что padding и border не увеличивают ширину контейнера */
-}
+  }
 
-.brands-container img {
+  .brands-container img {
     max-height: 35px;
     margin: 15px;
-}
+  }
 
-.marquee {
+  .marquee {
     display: flex;
     align-items: center;
     justify-content: space-around;
     width: 200%;
     animation: scroll-left 10s linear infinite;
     animation-play-state: var(--animation-state);
-}
+  }
 
   .marquee.paused {
     animation-play-state: paused;
@@ -846,20 +891,34 @@
       display: none;
     }
 
+    .main-desktop {
+      top: 0;
+  left: 0;
+  width: 100%;
+  }
+
+    .header {
+      min-height: 64px;
+    }
+
     .burger-menu,
     .burger-menu-button {
       display: block;
     }
 
     .logo {
-      padding: 1% 0% 1% 23%;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
     }
- 
 
     .textsmall {
-      padding: 20% 0% 0% 25%;
+      padding: 20% 0% 0% 0%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
-/* 
+    /* 
     .textbig {
     color: white;
     font-size: 35px;
@@ -871,8 +930,11 @@
     letter-spacing: 3px;
   } */
 
-  .container {
-      padding: 40% 0% 0% 50%;
+    .container {
+      padding: 55% 0% 0% 0%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
     .title {

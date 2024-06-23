@@ -137,7 +137,6 @@
   .workerbox {
     display: flex;
     justify-content: center;
-    gap: 5%;
   }
 
   .workerblock {

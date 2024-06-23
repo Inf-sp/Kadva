@@ -1,8 +1,35 @@
+<script context="module">
+  export async function load({ fetch }) {
+    try {
+      const response = await fetch('../api/sheets.js');
+      if (!response.ok) {
+        console.error('Failed to load data:', response.statusText);
+        return { props: { data: null, error: response.statusText } };
+      }
+      const data = await response.json();
+      console.log('Data received in load function:', data);  // Log the received data
+      return { props: { data, error: null } };
+    } catch (err) {
+      console.error('Network error:', err);
+      return { props: { data: null, error: 'Network error' } };
+    }
+  }
+</script>
+
 <script>
   import Nav from "../../lib/nav.svelte";
   import Footer from "../../lib/footer.svelte";
-  import table from "../../images/table.svg";
-  import shopmobile from "../../images/shopmobile.svg";
+  // import table from "../../images/table.svg";
+  // import shopmobile from "../../images/shopmobile.svg";
+  export let data;
+  export let error;
+
+  let searchQuery = '';
+
+  // Initialize filteredData to an empty array if data is null or undefined
+  $: filteredData = data?.values ? data.values.filter(row => 
+    row.some(cell => cell.toLowerCase().includes(searchQuery.toLowerCase()))
+  ) : [];
 </script>
 
 <Nav />
@@ -23,8 +50,37 @@
   </p>
 
   <div class="Repair">
-    <img src={table} alt="table" class="table" />
-    <img src={shopmobile} alt="shopmobile" class="shopmobile" />
+    <div>
+      {#if error}
+        <p>Error loading data: {error}</p>
+      {:else if data}
+        <input type="text" placeholder="Search..." bind:value={searchQuery} />
+    
+        <table>
+          <thead>
+            <tr>
+              <th>Артикул</th>
+              <th>Производитель</th>
+              <th>Код</th>
+              <th>Единица</th>
+              <th>Цена</th>
+              <th>Наличие</th>
+            </tr>
+          </thead>
+          <tbody>
+            {#each filteredData as row}
+              <tr>
+                {#each row as cell}
+                  <td>{cell}</td>
+                {/each}
+              </tr>
+            {/each}
+          </tbody>
+        </table>
+        {:else}
+        <p>Loading data...</p>
+      {/if}
+      </div>
   </div>
 </div>
 
@@ -32,23 +88,6 @@
 
 <style>
   @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
-
-  .shopmobile {
-    display: none;
-    max-width: 100%;
-  }
-
-  img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-    margin: 0 auto;
-  }
-
-  .table {
-    max-width: 100%;
-    height: auto;
-  }
 
   .textabout {
     color: black;
@@ -66,6 +105,9 @@
     display: center;
     padding: 0 6% 6% 6%;
     text-align: center;
+    font-family: "Montserrat", sans-serif;
+    font-size: 18px;
+
   }
 
   .textbigblack {
@@ -75,6 +117,24 @@
     font-weight: 600;
     text-align: center;
     padding-top: 70px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th, td {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: left;
+  }
+  th {
+    background-color: #f2f2f2;
+  }
+  input {
+    margin-bottom: 20px;
+    padding: 8px;
+    width: 100%;
   }
 
   @media only screen and (max-width: 800px) {
