@@ -160,6 +160,7 @@
     letter-spacing: 2px;
     font-weight: 500;
     transition: 0.6s;
+  
   }
 
   .menufull {
@@ -222,7 +223,7 @@
     left: 0;
     width: 100%;
     background-color: black;
-    z-index: 9999;
+     z-index: 9999;
     transition: transform 0.3s ease;
     transform: translateX(-100%);
   }

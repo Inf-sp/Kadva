@@ -679,9 +679,10 @@
     justify-content: center;
     gap: 3%;
     white-space: nowrap;
-    /* overflow: hidden; Добавлено для скрытия содержимого, выходящего за пределы контейнера */
-    width: 100%; /* Устанавливаем ширину контейнера на 100% */
+    overflow: hidden; 
+    width: 108%; /* Устанавливаем ширину контейнера на 100% */
     box-sizing: border-box; /* Убедитесь, что padding и border не увеличивают ширину контейнера */
+    margin: 0% -4%;
   }
 
   .brands-container img {
@@ -694,7 +695,7 @@
     align-items: center;
     justify-content: space-around;
     width: 200%;
-    animation: scroll-left 7s linear infinite;
+    animation: scroll-left 5s linear infinite;
     animation-play-state: var(--animation-state);
   }
 
