@@ -9,14 +9,14 @@
 
 <Nav />
 
-<div class="main-container">
-  <h1 class="textbigblack"></h1>
-
-  <p class="textabout">
-    <b>ООО «КАДВА СПЕЦТЕХ» </b> - это гарантия надёжности и долгой службы вашей спецтехники. Наша компания предоставляет заказчикам возможность легко и удобно
-    приобрести необходимые запчасти. Мы предлагаем конкурентоспособные цены
-    и оперативную доставку по всей России. Наша команда экспертов всегда готова
-    помочь вам с выбором подходящих деталей.
+<div class="main">
+  <p class="textbig">КОНТАКТЫ</p>
+  <p class="text">
+    <b>ООО «КАДВА СПЕЦТЕХ» </b> - это гарантия надёжности и долгой службы вашей
+    спецтехники. Наша компания предоставляет <b>заказчикам</b> возможность легко
+    и удобно приобрести необходимые запчасти. Мы предлагаем конкурентоспособные цены
+    и оперативную доставку по всей России. Наша команда экспертов всегда готова помочь
+    вам с выбором подходящих деталей.
   </p>
 </div>
 
@@ -74,8 +74,7 @@
   </p>
   <br />
   <p class="textcenter">
-    443056, Самарская область, г Самара, Подшипниковая ул,  влд. 8 стр. 2,офис
-    215
+    443056, Самарская область, г Самара, Подшипниковая ул, влд. 8 стр. 2, офис 215
   </p>
   <br />
 </div>
@@ -85,24 +84,25 @@
 <style>
   @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
 
-  .main-container {
-    padding: 0 6% 0% 6%;
+  .main {
+    padding: 1% 4%;
+    text-align: center;
+    padding-top: 95px;
   }
 
-  .textabout {
+  .text {
     color: black;
-    font-size: 18px;
+    font-size: 16px;
     font-family: "Montserrat", sans-serif;
     font-weight: 300;
     word-wrap: break-word;
     line-height: 1.5;
     text-align: justify;
-    margin-top: 0%;
   }
 
   .textcenter {
     color: black;
-    font-size: 18px;
+    font-size: 14px;
     font-family: "Montserrat", sans-serif;
     font-weight: 300;
     word-wrap: break-word;
@@ -111,21 +111,8 @@
     margin-top: 0%;
   }
 
-  .textbigblack {
-    color: black;
-    font-size: 22px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    text-align: center;
-    padding-top: 70px;
-  }
-
   .textbig {
-    color: black;
-    font-size: 22px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    text-align: center;
+    display: none;
   }
 
   .worker {
@@ -191,13 +178,25 @@
     margin: 0%;
   }
 
-  @media only screen and (max-width: 800px) {
+  @media only screen and (max-width: 1024px) {
     .workerbox {
       flex-wrap: wrap;
     }
 
-    .textabout {
-      font-size: 16px;
+    .text {
+      margin-top: 0%;
+      font-size: 14px;
     }
+
+    .textbig {
+      margin-top: 0%;
+      font-size: 18px;
+      color: black;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 600;
+      text-align: center;
+      display: block;
+    }
+
   }
 </style>

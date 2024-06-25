@@ -5,17 +5,23 @@
 
 <Nav />
 
-<div class="main-container">
-  <h1 class="textbigblack"></h1>
-</div>
-
-<div class="aboutmain">
+<div class="main">
+  <p class="textbig">СЕРВИС</p>
+  <p class="text">
+    Добро пожаловать в наш сервисный центр. Мы постоянно обновляем ассортимент
+    и всегда имеем в наличии основные расходные детали и фильтры. Наша команда
+    осуществляет ремонт и техническое обслуживание топливной аппаратуры,
+    гидравлических систем, а так же крупных узлов и агрегатов. Опыт наших
+    специалистов и современное оснащение гарантируют высокое качество
+    выполняемых работ по ремонту и обслуживанию Вашей спецтехники.
+  </p>
+  <br />
   <div class="parent-container">
-    <div class="RepairBlock1">
+    <div class="repair1">
       <p class="titlewhite">Ремонт ТНВД и форсунок дизельных двигателей</p>
     </div>
     <div class="block">
-      <p class="textabout">
+      <p class="text">
         Топливная аппаратура является «сердцем двигателя». От её работы зависят
         мощность, скорость и экономичность автомобиля, трактора или комбайна.
         Поэтому ООО «КАДВА СПЕЦТЕХ» специализируется на ремонте ТНВД и дизельных
@@ -29,7 +35,7 @@
 
   <div class="parent-container-inv">
     <div class="block">
-      <p class="textabout">
+      <p class="text">
         Мы предлагаем профессиональное техническое обслуживание и ремонт вашего
         оборудования. Наши квалифицированные специалисты с богатым опытом готовы
         решить любые проблемы с вашей техникой. Они ежегодно проходят аттестацию
@@ -43,19 +49,19 @@
         что обеспечивает оперативность и высокое качество обслуживания.
       </p>
     </div>
-    <div class="RepairBlock2">
+    <div class="repair2">
       <p class="titlewhite">Комплексное техническое обслуживание и ремонт</p>
     </div>
   </div>
   <br />
   <div class="parent-container">
-    <div class="RepairBlock3">
+    <div class="repair3">
       <p class="titlewhite">
         Запасные части: от болтов и гаек до крупных узлов и агрегатов
       </p>
     </div>
     <div class="block">
-      <p class="textabout">
+      <p class="text">
         ООО «КАДВА СПЕЦТЕХ» является современным и динамично развивающимся
         производителем сменных деталей для всех типов дорожно-строительной,
         грузоподъёмной и землеройной техники. Мы предлагаем более 90 тысяч
@@ -66,7 +72,9 @@
         производителю и стоимости доставки. На сегодняшний день мы предлагаем
         около 10 000 видов деталей для решения любых задач. Ваш заказ будет
         обработан в кратчайшие сроки, и по готовности вы получите уведомление.
-        Мы осуществляем прямые поставки с завода, что гарантирует минимальные цены и качество продукции, подтверждённое гарантией от 6 месяцев до 1 года.
+        Мы осуществляем прямые поставки с завода, что гарантирует минимальные
+        цены и качество продукции, подтверждённое гарантией от 6 месяцев до 1
+        года.
       </p>
     </div>
   </div>
@@ -75,16 +83,25 @@
 
   <div class="parent-container-inv">
     <div class="block">
-      <p class="textabout">
-        Навесное оборудование предназначено для удовлетворения специфических требований <b>заказчика</b>. Оно значительно повышает производительность машины, обеспечивая все необходимое для выполнения широкого спектра задач и условий работы. Мы предлагаем полные системные решения для любых видов работ, что позволяет эффективно использовать технику в различных областях применения.
+      <p class="text">
+        Навесное оборудование предназначено для удовлетворения специфических
+        требований <b>заказчика</b>. Оно значительно повышает производительность
+        машины, обеспечивая все необходимое для выполнения широкого спектра
+        задач и условий работы. Мы предлагаем полные системные решения для любых
+        видов работ, что позволяет эффективно использовать технику в различных
+        областях применения.
       </p>
     </div>
-    <div class="RepairBlock4">
+    <div class="repair4">
       <p class="titlewhite">Навесное оборудование</p>
     </div>
   </div>
-
-
+  <br />
+  <p class="text">
+    Опыт наших специалистов и современное оснащение гарантируют высокое качество
+    ремонта по доступным ценам. Широкий выбор оригинальных запасных частей на
+    складе, позволяют нам выполнять работы в кратчайшие сроки.
+  </p>
 </div>
 
 <Footer />
@@ -92,117 +109,92 @@
 <style>
   @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
 
-  .main-container {
-    padding: 0 3% 1% 3%;
-  }
-
-  .aboutmain {
+  .main {
     padding: 1% 4%;
     text-align: center;
+    padding-top: 95px;
   }
 
-  .RepairBlock1 {
+  .repair1 {
     background-image: url("../../images/photo/serv1.jpeg");
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
     border-radius: 20px;
     padding: 10px 20px 20px 20px;
-    margin: 1.5% 0;
     box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
     width: 70%;
   }
 
-  .RepairBlock2 {
+  .repair2 {
     background-image: url("../../images/photo/serv2.jpeg");
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
     border-radius: 20px;
     padding: 10px 20px 20px 20px;
-    margin: 1.5% 0;
     box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
-    width: 90%;
+    width: 80%;
   }
 
-  .RepairBlock3 {
+  .repair3 {
     background-image: url("../../images/photo/serv3.jpeg");
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
     border-radius: 20px;
     padding: 10px 20px 20px 20px;
-    margin: 1.5% 0;
     box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
     width: 70%;
   }
 
-  .RepairBlock4 {
+  .repair4 {
     background-image: url("../../images/photo/serv4.jpeg");
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
     border-radius: 20px;
     padding: 10px 20px 20px 20px;
-    margin: 1.5% 0;
     box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
-    width: 70%;
-  }
-
-  .RepairBlock5 {
-    background-image: url("../../images/photo/serv5.jpeg");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    border-radius: 20px;
-    padding: 10px 20px 20px 20px;
-    margin: 1.5% 0;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 70%;
+    width: 80%;
   }
 
   .parent-container {
     display: flex;
     justify-content: center;
     gap: 3%;
-    padding: 0% 1%;
   }
 
   .parent-container-inv {
     display: flex;
     justify-content: center;
     gap: 3%;
-    padding: 0% 1%;
   }
 
-  .textabout {
+  .text {
     color: black;
-    font-size: 18px;
+    font-size: 16px;
     font-family: "Montserrat", sans-serif;
     font-weight: 300;
     word-wrap: break-word;
     line-height: 1.5;
     text-align: justify;
+  }
+
+  .textbig {
+    display: none;
   }
 
   .titlewhite {
@@ -211,28 +203,18 @@
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     text-align: center;
-    margin-top: 0%;
-  }
-
-  .textbigblack {
-    color: black;
-    font-size: 28px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    text-align: center;
-    padding-top: 30px;
   }
 
   .block {
     display: flex;
-    padding: 0 20px;
     width: 80%;
     justify-content: center;
   }
 
-  @media only screen and (max-width: 800px) {
-    .textabout {
-      padding: 0% 0%;
+  @media only screen and (max-width: 1024px) {
+    .text {
+      margin-top: 0%;
+
       font-size: 14px;
     }
 
@@ -242,13 +224,13 @@
 
     .block {
       width: 100%;
+      padding-top: 5%;
     }
 
-    .RepairBlock1,
-    .RepairBlock2,
-    .RepairBlock3,
-    .RepairBlock4,
-    .RepairBlock5 {
+    .repair1,
+    .repair2,
+    .repair3,
+    .repair4 {
       width: 90%;
     }
 
@@ -257,12 +239,19 @@
       flex-wrap: wrap;
     }
 
-    .parent-container-inv {
-      flex-wrap: wrap-reverse;
+    .textbig {
+      margin-top: 0%;
+      font-size: 18px;
+      color: black;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 600;
+      text-align: center;
+      display: block;
     }
 
-    .aboutmain {
-      padding: 2% 3%;
+
+    .parent-container-inv {
+      flex-wrap: wrap-reverse;
     }
   }
 </style>

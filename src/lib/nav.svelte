@@ -8,6 +8,8 @@
 
   let isBurgerMenuOpen = false;
   let header;
+  let currentPath = "";
+
 
   function toggleBurgerMenu() {
     isBurgerMenuOpen = !isBurgerMenuOpen;
@@ -19,6 +21,14 @@
         phoneSection.style.display = "none"; // Hide .phone section
       } else {
         phoneSection.style.display = "flex"; // Show .phone section
+      }
+    }
+    const logoSection = document.querySelector(".logo");
+    if (phoneSection) {
+      if (isBurgerMenuOpen) {
+       logoSection.style.display = "none"; // Hide .logo section
+      } else {
+        logoSection.style.display = "flex"; // Show .logo section
       }
     }
   }
@@ -67,6 +77,9 @@
 
     updateHeaderBackground();
 
+    currentPath = window.location.pathname;
+
+
     return () => {
       window.onscroll = null;
     };
@@ -84,21 +97,21 @@
     </button>
     <div class="logo">
       <a href="/">
-        <img src={logo} alt="logo" class="logo-img" />
+        <img src={logo} alt="logo" class="logo" />
       </a>
     </div>
 
     <nav>
       <ul class="menufull">
-        <li><a href="/shop">КАТАЛОГ</a></li>
-        <li><a href="/service">СЕРВИС</a></li>
-        <li><a href="/contact">КОНТАКТЫ</a></li>
+        <li><a href="/shop" class="{currentPath === '/shop' ? 'active' : ''}">КАТАЛОГ</a></li>
+        <li><a href="/service" class="{currentPath === '/service' ? 'active' : ''}">СЕРВИС</a></li>
+        <li><a href="/contact" class="{currentPath === '/contact' ? 'active' : ''}">КОНТАКТЫ</a></li>
       </ul>
     </nav>
 
     <div class="phone">
       <a href="tel:+78007700059">
-        <img src={phone} alt="phone" class="phone-icon" />
+        <img src={phone} alt="phone" class="phone" />
       </a>
       <img
         src={envelope}
@@ -112,9 +125,9 @@
 
   <nav class="burger-menu" class:open={isBurgerMenuOpen}>
     <ul>
-      <li><a href="/shop">Каталог</a></li>
-      <li><a href="/service">Сервис</a></li>
-      <li><a href="/contact">Контакты</a></li>
+      <li><a href="/shop">КАТАЛОГ</a></li>
+      <li><a href="/service">СЕРВИС</a></li>
+      <li><a href="/contact">КОНТАКТЫ</a></li>
     </ul>
   </nav>
 </div>
@@ -128,7 +141,7 @@
     left: 0;
     width: 100%;
     display: flex;
-    padding: 1% 5%;
+    padding: 0% 4%;
     justify-content: space-between;
     z-index: 10000;
     /* align-items: center; */
@@ -152,36 +165,42 @@
   .menufull {
     gap: 30px;
     list-style: none;
-    padding-top: 9px;
+    padding-top: 15px;
     margin: 0;
     display: flex;
     justify-content: center;
-  }
-
-  .menufull a {
-    text-decoration: none;
-    color: white;
-    font-size: 18px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    transition: color 0.6s;
   }
 
   .menufull a:hover {
     color: red;
   }
 
-  .logo-img {
-    width: 50px;
+  .menufull a {
+    text-decoration: none;
+    color: inherit;
+    color: white;
+    font-size: 18px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    word-wrap: break-word;
+    text-align: center;
+  }
+
+  .menufull a.active {
+    color: red;
+  }
+
+  .logo {
+    width: 45px;
     height: auto;
+    padding: 2px 0px;
   }
 
   .envelope,
-  .phone-icon {
+  .phone {
     padding-left: 15px;
-    height: 25px;
-    padding-top: 12px;
-
+    height: 20px;
+    padding-top: 9px;
   }
 
   .menu-icon {
@@ -219,7 +238,7 @@
   }
 
   .burger-menu li {
-    padding: 15% 0% 0% 5%;
+    padding: 20% 0% 0% 5%;
   }
 
   .burger-menu li:last-child {
@@ -231,11 +250,7 @@
     color: white;
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
-    font-size: 28px;
-  }
-
-  .burger-menu a:hover {
-    color: red;
+    font-size: 20px;
   }
 
   @media only screen and (max-width: 1024px) {
@@ -248,8 +263,6 @@
     }
 
     .logo {
-      /* padding: 1% 0% 1% 20%; 
-       justify-content: center; */
       position: absolute;
       left: 50%;
       transform: translateX(-50%);

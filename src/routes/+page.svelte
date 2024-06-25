@@ -4,9 +4,6 @@
   import logo from "../images/logo.svg";
   import envelope from "../images/envelope.svg";
   import phone from "../images/phone.svg";
-  import ico1 from "../images/ico1.svg";
-  import ico2 from "../images/ico2.svg";
-  import ico3 from "../images/ico3.svg";
   import ico4 from "../images/ico4.svg";
   import ico5 from "../images/ico5.svg";
   import ico6 from "../images/ico6.svg";
@@ -45,12 +42,20 @@
         phoneSection.style.display = "flex"; // Show .phone section
       }
     }
+    const logoSection = document.querySelector(".logo");
+    if (phoneSection) {
+      if (isBurgerMenuOpen) {
+        logoSection.style.display = "none"; // Hide .logo section
+      } else {
+        logoSection.style.display = "flex"; // Show .logo section
+      }
+    }
   }
 
   function scrollToAbout() {
-    const aboutMain = document.querySelector(".aboutmain");
-    if (aboutMain) {
-      aboutMain.scrollIntoView({ behavior: "smooth" });
+    const Main = document.querySelector(".main");
+    if (Main) {
+      Main.scrollIntoView({ behavior: "smooth" });
     }
   }
 
@@ -116,6 +121,17 @@
   const handleMouseLeave = () => {
     isPaused = false;
   };
+
+  // function flipButton() {
+  //   const repairBlock = document.querySelector('.RepairBlock');
+  //   repairBlock.classList.toggle('flipped');
+  // }
+
+  // let isFlipped = false;
+
+  // function toggleFlip() {
+  //   isFlipped = !isFlipped;
+  // }
 </script>
 
 <div class="main-desktop">
@@ -133,9 +149,8 @@
         <img src={logo} alt="logo" class="logo" />
       </a>
     </div>
-
     <nav class="menu">
-      <ul class="menuin">
+      <ul class="menufull">
         <li><a href="/shop">КАТАЛОГ</a></li>
         <li><a href="/service">СЕРВИС</a></li>
         <li><a href="/contact">КОНТАКТЫ</a></li>
@@ -146,22 +161,18 @@
       <a href="tel:+78007700059">
         <img src={phone} alt="phone" class="phone" />
       </a>
-
-      <img
-        src={envelope}
-        alt="envelope"
-        class="envelope"
-        on:click={scrollToBottom}
-      />
+      <a on:click={scrollToBottom}>
+        <img src={envelope} alt="envelope" class="envelope" /></a
+      >
     </div>
   </div>
 
   <!-- Burger menu  -->
   <nav class="burger-menu" class:open={isBurgerMenuOpen}>
     <ul>
-      <li><a href="/shop">Каталог</a></li>
-      <li><a href="/service">Сервис</a></li>
-      <li><a href="/contact">Контакты</a></li>
+      <li><a href="/shop">КАТАЛОГ</a></li>
+      <li><a href="/service">СЕРВИС</a></li>
+      <li><a href="/contact">КОНТАКТЫ</a></li>
     </ul>
   </nav>
 
@@ -179,38 +190,36 @@
   </div>
 </div>
 
-<div class="aboutmain">
+<div class="main">
   <h1 class="textred"><strong>УВАЖАЕМЫЕ ГОСПОДА!</strong></h1>
-  <p class="textabout">
+  <p class="text">
     ООО «КАДВА СПЕЦТЕХ» - это гарантия надёжности и долгой службы вашей
-    спецтехники. Наша компания предоставляет заказчикам возможность легко
-    и удобно приобрести необходимые запчасти. Мы предлагаем конкурентоспособные
-    цены и оперативную доставку по всей России. Наша команда экспертов всегда
-    готова помочь вам с выбором подходящих деталей.
+    спецтехники. Наша компания предоставляет <b>заказчикам</b> возможность легко
+    и удобно приобрести необходимые запчасти. Мы предлагаем конкурентоспособные цены
+    и оперативную доставку по всей России. Наша команда экспертов всегда готова помочь
+    вам с выбором подходящих деталей.
   </p>
 
   <div class="parent-container">
-    <div class="RepairBlock4">
+    <div class="RepairBlock1">
       <img src={ico4} alt="ico4" class="ico" />
       <p class="whitetext1">СКЛАД</p>
       <p class="whitetext2">
-        Широкий выбор оригинальных и неоригинальных деталей для вашей техники
+        Широкий выбор оригинальных и аналоговых деталей для вашей техники
       </p>
       <br />
-      <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
     </div>
 
-    <div class="RepairBlock5">
+    <div class="RepairBlock2">
       <img src={ico7} alt="ico7" class="ico" />
       <p class="whitetext1">ДОСТАВКА</p>
       <p class="whitetext2">
         Доставляем сами, транспортными компаниями или самовывоз
       </p>
       <br />
-      <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
     </div>
 
-    <div class="RepairBlock6">
+    <div class="RepairBlock3">
       <img src={ico8} alt="ico8" class="ico" />
       <p class="whitetext1">СЕРВИС</p>
       <p class="whitetext2">
@@ -218,13 +227,11 @@
         нас
       </p>
       <br />
-
-      <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
     </div>
   </div>
 
   <div class="parent-container">
-    <div class="RepairBlock7">
+    <div class="RepairBlock4">
       <img src={ico9} alt="ico9" class="ico" />
       <p class="whitetext1">ЭКСПЕРТНЫЕ СОВЕТЫ</p>
       <p class="whitetext2">
@@ -232,86 +239,81 @@
         запасных частей
       </p>
       <br />
-      <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
     </div>
 
-    <div class="RepairBlock9">
+    <div class="RepairBlock5">
       <img src={ico5} alt="ico5" class="ico" />
       <p class="whitetext1">ГАРАНТИЯ НА ВСЕ ЗАПЧАСТИ</p>
       <p class="whitetext2">
         На все запасные части действует гарантия завода-производителя
       </p>
       <br />
-      <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
     </div>
 
-    <div class="RepairBlock8">
+    <div class="RepairBlock6">
       <img src={ico6} alt="ico6" class="ico" />
       <p class="whitetext1">СКИДКИ</p>
       <p class="whitetext2">
         Вы получаете скидку на обслуживание и ремонт, при покупке запчастей у
-        нас. <b>Скидка постоянным заказчикам.</b>
+        нас. Скидка постоянным <b>заказчикам.</b>
       </p>
       <br />
-
-      <!-- <button class="repairbutton"> ЗАКАЗАТЬ </button> -->
     </div>
   </div>
 
   <br />
-  <p class="textabout">
+  <p class="text">
     Мы понимаем, что надёжность и производительность вашей спецтехники играют
     важную роль в вашем бизнесе. Поэтому мы стремимся предоставить нашим
-    заказчикам только лучшие запчасти и высокий уровень обслуживания. Наша
-    компания — это не просто место покупки, это партнёрство, направленное на
-    взаимовыгодный успех. С нами вы можете быть уверены, что ваша техника всегда
-    будет в отличной рабочей форме. Надёжность, качество и удовлетворённость
-    заказчиков наши приоритеты.
+    <b>заказчикам</b> только лучшие запчасти и высокий уровень обслуживания.
+    Наша компания — это не просто место покупки, это партнёрство, направленное
+    на взаимовыгодный успех. С нами вы можете быть уверены, что ваша техника
+    всегда будет в отличной рабочей форме. Надёжность, качество
+    и удовлетворённость
+    <b>заказчиков</b> наши приоритеты.
   </p>
-</div>
 
-<div class="brands">
-  <h1 class="title">Мы поставщики запчастей, фильтров и масел</h1>
-  <div
-    class="brands-container"
-    on:mouseenter={handleMouseEnter}
-    on:mouseleave={handleMouseLeave}
-  >
-    <div class="marquee" class:paused={isPaused}>
-      <img src={brand1} alt="Brand 1" />
-      <img src={brand2} alt="Brand 2" />
-      <img src={brand3} alt="Brand 3" />
-      <img src={brand4} alt="Brand 4" />
-      <img src={brand5} alt="Brand 5" />
-      <img src={brand6} alt="Brand 6" />
-      <img src={brand7} alt="Brand 7" />
-      <img src={brand8} alt="Brand 8" />
-      <img src={brand9} alt="Brand 9" />
-      <img src={brand10} alt="Brand 10" />
-      <img src={brand11} alt="Brand 11" />
-      <!-- Duplicate images to create seamless loop -->
-      <img src={brand1} alt="Brand 1" />
-      <img src={brand2} alt="Brand 2" />
-      <img src={brand3} alt="Brand 3" />
-      <img src={brand4} alt="Brand 4" />
-      <img src={brand5} alt="Brand 5" />
-      <img src={brand6} alt="Brand 6" />
-      <img src={brand7} alt="Brand 7" />
-      <img src={brand8} alt="Brand 8" />
-      <img src={brand9} alt="Brand 9" />
-      <img src={brand10} alt="Brand 10" />
-      <img src={brand11} alt="Brand 11" />
+  <div class="brands">
+    <h1 class="title">Мы поставщики запчастей, фильтров и масел</h1>
+    <div
+      class="brands-container"
+      on:mouseenter={handleMouseEnter}
+      on:mouseleave={handleMouseLeave}
+    >
+      <div class="marquee" class:paused={isPaused}>
+        <img src={brand1} alt="Brand 1" />
+        <img src={brand2} alt="Brand 2" />
+        <img src={brand3} alt="Brand 3" />
+        <img src={brand4} alt="Brand 4" />
+        <img src={brand5} alt="Brand 5" />
+        <img src={brand6} alt="Brand 6" />
+        <img src={brand7} alt="Brand 7" />
+        <img src={brand8} alt="Brand 8" />
+        <img src={brand9} alt="Brand 9" />
+        <img src={brand10} alt="Brand 10" />
+        <img src={brand11} alt="Brand 11" />
+        <!-- Duplicate images to create seamless loop -->
+        <img src={brand1} alt="Brand 1" />
+        <img src={brand2} alt="Brand 2" />
+        <img src={brand3} alt="Brand 3" />
+        <img src={brand4} alt="Brand 4" />
+        <img src={brand5} alt="Brand 5" />
+        <img src={brand6} alt="Brand 6" />
+        <img src={brand7} alt="Brand 7" />
+        <img src={brand8} alt="Brand 8" />
+        <img src={brand9} alt="Brand 9" />
+        <img src={brand10} alt="Brand 10" />
+        <img src={brand11} alt="Brand 11" />
+      </div>
     </div>
+    <p class="text">
+      Широкий выбор <b>оригинальных</b> и <b>аналоговых</b> запасных запчастей, консультация
+      и помощь в подборе, гарантия качества на всю продаваемую продукцию
+    </p>
   </div>
-  <p class="textabout">
-    Широкий выбор <b>оригинальных</b> и <b>аналоговых</b> запасных запчастей, консультация
-    и помощь в подборе, гарантия качества на всю продаваемую продукцию
-  </p>
-</div>
 
-<div class="aboutmain">
   <h1 class="title">Сервис</h1>
-  <p class="textabout">
+  <p class="text">
     Добро пожаловать в наш сервисный центр. Мы постоянно обновляем ассортимент
     и всегда имеем в наличии основные расходные детали и фильтры. Наша команда
     осуществляет ремонт и техническое обслуживание топливной аппаратуры,
@@ -321,38 +323,46 @@
   </p>
 
   <div class="parent-container">
-    <div class="RepairBlock1">
-      <img src={ico1} alt="ico1" class="ico" />
-      <p class="whitetext1">ОСМОТР</p>
-      <p class="whitetext2">
-        Бесплатный осмотр спецтехники на предмет скрытых дефектов
-      </p>
-      <br />
-      <button class="repairbutton" on:click={scrollToBottom}> ЗАКАЗАТЬ </button>
+    <div class="repairbutton-container">
+      <div class="repairbutton">
+        <div class="front">
+          <p class="whitetext1">ОСМОТР</p>
+        </div>
+        <div class="back">
+          <p class="whitetext2">
+            Бесплатный осмотр спецтехники на предмет скрытых дефектов
+          </p>
+        </div>
+      </div>
     </div>
 
-    <div class="RepairBlock2">
-      <img src={ico2} alt="ico2" class="ico" />
-      <p class="whitetext1">ДИАГНОСТИКА</p>
-      <p class="whitetext2">
-        Услуга поможет узнать состояние всех узлов и агрегатов
-      </p>
-      <br />
-      <button class="repairbutton" on:click={scrollToBottom}> ЗАКАЗАТЬ </button>
+    <div class="repairbutton-container">
+      <div class="repairbutton">
+        <div class="front">
+          <p class="whitetext1">ДИАГНОСТИКА</p>
+        </div>
+        <div class="back">
+          <p class="whitetext2">
+            Услуга поможет узнать состояние всех узлов и агрегатов
+          </p>
+        </div>
+      </div>
     </div>
 
-    <div class="RepairBlock3">
-      <img src={ico3} alt="ico3" class="ico" />
-      <p class="whitetext1">ОБНОВЛЕНИЕ</p>
-      <p class="whitetext2">
-        Данная услуга поможет модернизировать Вашу технику
-      </p>
-      <br />
-
-      <button class="repairbutton" on:click={scrollToBottom}> ЗАКАЗАТЬ </button>
+    <div class="repairbutton-container">
+      <div class="repairbutton">
+        <div class="front">
+          <p class="whitetext1">РЕМОНТ</p>
+        </div>
+        <div class="back">
+          <p class="whitetext2">
+            Данная услуга поможет модернизировать Вашу технику
+          </p>
+        </div>
+      </div>
     </div>
   </div>
-  <p class="textabout">
+  <p class="text">
     Опыт наших специалистов и современное оснащение гарантируют высокое качество
     ремонта по доступным ценам. Широкий выбор оригинальных запасных частей на
     складе, позволяют нам выполнять работы в кратчайшие сроки.
@@ -364,10 +374,15 @@
 <style>
   @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
 
-
   .main-desktop {
     /* position: relative; */
     min-height: 100vh;
+  }
+
+  .main {
+    padding: 1% 4%;
+    text-align: center;
+    /* padding-top: 100px; */
   }
 
   .header {
@@ -376,10 +391,9 @@
     left: 0;
     width: 100%;
     display: flex;
-    padding: 1% 5%;
+    padding: 0% 4%;
     justify-content: space-between;
     z-index: 10000;
-    /* align-items: flex-start; */
     transition:
       top 0.6s,
       background-color 0.3s;
@@ -440,11 +454,7 @@
     color: white;
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
-    font-size: 28px;
-  }
-
-  .burger-menu a:hover {
-    color: red;
+    font-size: 20px;
   }
 
   #background-video {
@@ -457,19 +467,7 @@
     z-index: -1;
   }
 
-  /* .textbig {
-    color: white;
-    font-size: 40px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 900;
-    word-wrap: break-word;
-    text-align: center;
-    padding: 19% 5%;
-    letter-spacing: 4px;
-  } */
-
   .container {
-    /* width: 24px; */
     height: 24px;
     text-align: center;
     padding: 35% 0% 0% 0%;
@@ -509,26 +507,6 @@
     background: #fff;
   }
 
-  .repairbutton {
-    width: 100%;
-    height: 35px;
-    background: linear-gradient(
-      90deg,
-      #e62a33 0%,
-      #e41616 58%,
-      #c12127 85%,
-      #aa2022 100%
-    );
-    border: none;
-    border-radius: 11px;
-    color: white;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    font-size: 14px;
-    text-transform: uppercase;
-    cursor: pointer;
-  }
-
   .chevron:before {
     left: 0;
     transform: skew(0deg, 30deg);
@@ -565,17 +543,16 @@
   }
 
   .logo {
-    width: 50px;
+    width: 45px;
     height: auto;
+    padding: 2px 0px;
   }
 
   .envelope,
   .phone {
     padding-left: 15px;
-    height: 25px;
-    display: flex;
-    padding-top: 6px;
-
+    height: 20px;
+    padding-top: 9px;
   }
 
   .close,
@@ -611,21 +588,20 @@
     color: red;
   }
 
-  .menuin {
+  .menufull {
     gap: 30px;
-    list-style: none; /* Убираем маркеры списка */
-    padding-top: 9px;
+    list-style: none;
+    padding-top: 15px;
     margin: 0;
-    display: flex; /* Делаем меню горизонтальным */
-    justify-content: center; /* Выравниваем меню по центру (опционально) */
+    display: flex;
+    justify-content: center;
   }
 
-  .menuin a:hover {
+  .menufull a:hover {
     color: red;
-    /* Цвет фона при наведении */
   }
 
-  .menuin a {
+  .menufull a {
     text-decoration: none;
     color: inherit;
     color: white;
@@ -636,24 +612,23 @@
     text-align: center;
   }
 
-  .textabout {
+  .text {
     color: black;
-    font-size: 18px;
+    font-size: 16px;
     font-family: "Montserrat", sans-serif;
     font-weight: 300;
     word-wrap: break-word;
     line-height: 1.5;
     text-align: justify;
-    padding: 0% 3%;
   }
 
   .whitetext1 {
     color: white;
-    font-size: 18px;
+    font-size: 16px;
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     word-wrap: break-word;
-    margin-bottom: 1%;
+    /* margin-bottom: 1%; */
   }
 
   .whitetext2 {
@@ -663,17 +638,12 @@
     font-weight: 300;
     word-wrap: break-word;
     margin: 0%;
-  }
-
-  .aboutmain,
-  .brands {
-    padding: 1% 4%;
-    text-align: center;
+    padding: 3%;
   }
 
   .title {
     color: black;
-    font-size: 22px;
+    font-size: 20px;
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     text-align: center;
@@ -681,7 +651,7 @@
 
   .textred {
     color: rgb(255, 0, 0);
-    font-size: 22px;
+    font-size: 20px;
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     word-wrap: break-word;
@@ -695,11 +665,13 @@
     color: white;
     font-size: 18px;
     font-family: "Montserrat", sans-serif;
-    font-weight: 300;
+    font-weight: 600;
     word-wrap: break-word;
     margin: 0;
-    padding: 5% 0% 0% 5%;
+    padding: 5% 0% 0% 4%;
   }
+
+
 
   .brands-container {
     display: flex;
@@ -707,7 +679,7 @@
     justify-content: center;
     gap: 3%;
     white-space: nowrap;
-    overflow: hidden; /* Добавлено для скрытия содержимого, выходящего за пределы контейнера */
+    /* overflow: hidden; Добавлено для скрытия содержимого, выходящего за пределы контейнера */
     width: 100%; /* Устанавливаем ширину контейнера на 100% */
     box-sizing: border-box; /* Убедитесь, что padding и border не увеличивают ширину контейнера */
   }
@@ -722,7 +694,7 @@
     align-items: center;
     justify-content: space-around;
     width: 200%;
-    animation: scroll-left 10s linear infinite;
+    animation: scroll-left 7s linear infinite;
     animation-play-state: var(--animation-state);
   }
 
@@ -747,56 +719,58 @@
   .parent-container {
     display: flex;
     justify-content: center;
-    gap: 6%;
-    padding: 0% 1%;
+    gap: 3%;
+  }
+
+  .repairbutton-container {
+    perspective: 1000px;
+    width: 100%;
+    height: 55px;
+    padding: 1% 0%;
+  }
+
+  .repairbutton {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+  }
+
+  .repairbutton:hover {
+    transform: rotateY(180deg);
+  }
+
+  .repairbutton div {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    /* text-transform: uppercase; */
+    cursor: pointer;
+    background: linear-gradient(
+      90deg,
+      #e62a33 0%,
+      #e41616 58%,
+      #c12127 85%,
+      #aa2022 100%
+    );
+    color: white;
+  }
+
+  .repairbutton .back {
+    transform: rotateY(180deg);
+    background: black;
   }
 
   .RepairBlock1 {
-    background-image: url("../images/fonblock1.jpg");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    border-radius: 20px;
-    padding: 10px 20px 20px 20px;
-    margin: 1.5% 0;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 90%;
-  }
-
-  .RepairBlock2 {
-    background-image: url("../images/fonblock2.jpg");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    border-radius: 20px;
-    padding: 10px 20px 20px 20px;
-    margin: 1.5% 0;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 90%;
-  }
-
-  .RepairBlock3 {
-    background-image: url("../images/fonblock3.jpg");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    border-radius: 20px;
-    padding: 10px 20px 20px 20px;
-    margin: 1.5% 0;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 90%;
-  }
-
-  .RepairBlock4 {
     background-image: url("../images/fonblock4.jpg");
     background-repeat: no-repeat;
     background-position: center;
@@ -811,7 +785,7 @@
     width: 90%;
   }
 
-  .RepairBlock5 {
+  .RepairBlock2 {
     background-image: url("../images/fonblock5.jpg");
     background-repeat: no-repeat;
     background-position: center;
@@ -826,7 +800,7 @@
     width: 90%;
   }
 
-  .RepairBlock6 {
+  .RepairBlock3 {
     background-image: url("../images/fonblock6.jpg");
     background-repeat: no-repeat;
     background-position: center;
@@ -841,7 +815,7 @@
     width: 90%;
   }
 
-  .RepairBlock7 {
+  .RepairBlock4 {
     background-image: url("../images/fonblock7.jpg");
     background-repeat: no-repeat;
     background-position: center;
@@ -856,7 +830,7 @@
     width: 90%;
   }
 
-  .RepairBlock8 {
+  .RepairBlock6 {
     background-image: url("../images/fonblock8.jpg");
     background-repeat: no-repeat;
     background-position: center;
@@ -871,7 +845,7 @@
     width: 90%;
   }
 
-  .RepairBlock9 {
+  .RepairBlock5 {
     background-image: url("../images/fonblock9.jpg");
     background-repeat: no-repeat;
     background-position: center;
@@ -887,15 +861,19 @@
   }
 
   @media only screen and (max-width: 1024px) {
-    .menuin {
+    .text {
+      font-size: 14px;
+    }
+
+    .menufull {
       display: none;
     }
 
     .main-desktop {
       top: 0;
-  left: 0;
-  width: 100%;
-  }
+      left: 0;
+      width: 100%;
+    }
 
     .header {
       min-height: 64px;
@@ -941,13 +919,9 @@
       font-size: 18px;
     }
 
-    .textabout {
-      padding: 0% 0%;
+    .text {
+      margin-top: 0%;
       font-size: 14px;
-    }
-
-    .aboutmain {
-      padding: 2% 3%;
     }
 
     .parent-container {
@@ -955,10 +929,14 @@
       flex-direction: column;
     }
 
-    .RepairBlock3,
+    .RepairBlock1,
     .RepairBlock2,
-    .RepairBlock1 {
-      max-width: none;
+    .RepairBlock3,
+    .RepairBlock4,
+    .RepairBlock5,
+    .RepairBlock6 {
+      width: 100%;
+      padding: 0%;
     }
   }
 </style>

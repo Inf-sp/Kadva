@@ -1,96 +1,92 @@
 <script>
-  import logo from "../images/logo.svg";
+  if (typeof window !== "undefined") {
+    window.onscroll = function () {
+      const button = document.querySelector(".scrollToTopBtn");
+      if (
+        window.pageYOffset >
+        document.body.offsetHeight - window.outerHeight - 100
+      ) {
+        button.style.display = "block";
+      } else {
+        button.style.display = "none";
+      }
+    };
+  }
+
+  function scrollToTop() {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }
+
 </script>
 
 <footer class="info">
   <div class="feedback">
-    <br />
-    <!-- <img src={logo} alt="logo" class="logo" /> -->
-
     <h1 class="textbig">ОБРАТНАЯ СВЯЗЬ</h1>
     <div class="footerdesk">
-      <h2 class="textwhite">8 800 770-00-59</h2>
+      <h2 class="textbold">8 800 770-00-59</h2>
       <p class="textgray">Бесплатно для звонков по РФ</p>
-      <br />
-      <h2 class="textwhite">info@oookst.com</h2>
+      <h2 class="textbold">info@oookst.com</h2>
     </div>
   </div>
 
-  <p class="textregels">
-    Все материалы являются объектом авторского права <b>ООО «КСТ»</b> ©    2024
-  </p>
-
   <div class="right-footer">
-    <p class="textwhite">
+    <p class="text">
       Если вы хотите запросить коммерческое предложение, сервисное обслуживание
       или просто сказать привет, напишите нам!
     </p>
     <form>
       <div class="form">
-        <label for="name">Представьтесь <span class="star">*</span></label><br
-        />
+        <label for="name">Представьтесь <span class="star">*</span></label>
         <input
           type="text"
           id="name"
           name="name"
           placeholder="Как вас зовут?"
           required
-        /><br />
+        />
       </div>
       <div>
-        <label for="email">Электронная почта <span class="star">*</span></label
-        ><br />
+        <label for="email">Электронная почта <span class="star">*</span></label>
         <input
           type="email"
           id="email"
           name="email"
           placeholder="info@mail.ru"
           required
-        /><br />
+        />
       </div>
       <div>
-        <label for="phone">Телефон</label><br />
+        <label for="phone">Телефон</label>
         <input
           type="tel"
           id="phone"
           name="phone"
           placeholder="+7 800 770 00 59"
-        /><br />
+        />
       </div>
       <div>
-        <label for="message">Сообщение <span class="star">*</span></label><br />
-        <input type="text" id="message" name="message" required /><br />
+        <label for="message">Сообщение <span class="star">*</span></label>
+        <input type="text" id="message" name="message" required />
       </div>
       <div>
         <input type="checkbox" id="myCheckbox" name="myCheckbox" required />
         <label for="myCheckbox" class="textgray">
-          Нажимая "Отправить", я соглашаюсь на обработку моих
-          ПД в соответствии с ФЗ №152 от
-          27.07.2006</label
-        >
-
-        <br /><br />
+          Нажимая "Отправить", я соглашаюсь на обработку моих ПД в соответствии
+          с ФЗ №152 от 27.07.2006
+        </label>
         <button type="submit" class="submit-button">Отправить</button>
-        <br />
-        <!-- <p class="textregelsmobile">
-          Все материалы являются объектом авторского права<br /><b>ООО «КСТ»</b>
-          © 2024
-        </p> -->
       </div>
     </form>
-    <div class="footermobile">
-      <h2 class="textbold">8 800 770-00-59</h2>
-      <p class="textgray">Бесплатно для звонков по РФ</p>
-      <br />
-      <h2 class="textbold">info@oookst.com</h2>
-      <br />
-    </div>
-
-    <br />
   </div>
-  <!--
-  Hi, I'm Dmitry M. - Web and UI/UX Designer, and a Svelte enthusiast. Crafting intuitive web applications with a blend of aesthetic brilliance and seamless user experience. Explore more at my GitHub https://github.com/Inf-sp
--->
+
+  <p class="textregels">
+    Все материалы являются объектом авторского права <b>ООО «КСТ»</b> © 2024
+  </p>
+
+  <button class="scrollToTopBtn" on:click={scrollToTop}>⬆</button>
 </footer>
 
 <style>
@@ -107,20 +103,13 @@
   .form {
     padding-top: 5%;
   }
-
-  .footermobile {
-    display: none;
-  }
-
   .right-footer {
     flex: 2;
-    padding: 10% 5%;
+    padding: 8% 4%;
   }
-
   .feedback {
-    padding: 0% 5%;
+    padding: 8% 4%;
   }
-
   .footerdesk {
     flex: 1;
     padding: 35% 0%;
@@ -138,20 +127,20 @@
 
   .textbig {
     color: white;
-    font-size: 28px;
+    font-size: 20px;
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     letter-spacing: 2px;
+    margin-top: 0%;
   }
 
-  .textwhite {
+  .text {
     color: white;
-    font-size: 14px;
+    font-size: 16px;
     font-family: "Montserrat", sans-serif;
     font-weight: 300;
     word-wrap: break-word;
     margin: 0%;
-
   }
 
   label {
@@ -173,12 +162,13 @@
     font-family: "Montserrat", sans-serif;
     font-weight: 300;
     word-wrap: break-word;
-    margin: 0;
+    margin-top: 0%;
+
   }
 
   .textbold {
     color: white;
-    font-size: 18px;
+    font-size: 16px;
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     word-wrap: break-word;
@@ -222,7 +212,7 @@
     font-size: 14px;
     text-transform: uppercase;
     cursor: pointer;
-    margin-top: auto;
+    margin-top: 10px;
   }
 
   .textregels {
@@ -236,18 +226,42 @@
     width: 100%;
     text-align: center;
     box-sizing: border-box;
-    padding: 1% 10%; 
+    padding: 1% 10%;
+  }
+
+  .scrollToTopBtn {
+    position: fixed;
+    display: none;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 50px;
+    background-color: red;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s;
+    z-index: 1000;
+  }
+
+  .scrollToTopBtn:hover {
+    background-color: darkred;
   }
 
   @media only screen and (max-width: 800px) {
     .info {
       flex-direction: column;
       height: 100vh;
-    margin: 0;
+      margin: 0;
     }
 
     .footerdesk {
-display: none;    }
+      display: none;
+    }
 
     .right-footer {
       order: 2;
@@ -257,6 +271,27 @@ display: none;    }
 
     .feedback {
       text-align: center;
+      margin: 0%;
+      padding: 0%;
     }
+
+    .textbig {
+    color: white;
+    font-size: 18px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-top: 10%;
+  }
+
+  .text {
+    color: white;
+    font-size: 14px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300;
+    word-wrap: break-word;
+    margin: 0%;
+  }
+
   }
 </style>

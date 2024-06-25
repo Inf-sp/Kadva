@@ -1,17 +1,17 @@
 <script context="module">
   export async function load({ fetch }) {
     try {
-      const response = await fetch('../api/sheets.js');
+      const response = await fetch("../api/sheets.js");
       if (!response.ok) {
-        console.error('Failed to load data:', response.statusText);
+        console.error("Failed to load data:", response.statusText);
         return { props: { data: null, error: response.statusText } };
       }
       const data = await response.json();
-      console.log('Data received in load function:', data);  // Log the received data
+      console.log("Data received in load function:", data); // Log the received data
       return { props: { data, error: null } };
     } catch (err) {
-      console.error('Network error:', err);
-      return { props: { data: null, error: 'Network error' } };
+      console.error("Network error:", err);
+      return { props: { data: null, error: "Network error" } };
     }
   }
 </script>
@@ -24,38 +24,42 @@
   export let data;
   export let error;
 
-  let searchQuery = '';
+  let searchQuery = "";
 
   // Initialize filteredData to an empty array if data is null or undefined
-  $: filteredData = data?.values ? data.values.filter(row => 
-    row.some(cell => cell.toLowerCase().includes(searchQuery.toLowerCase()))
-  ) : [];
+  $: filteredData = data?.values
+    ? data.values.filter((row) =>
+        row.some((cell) =>
+          cell.toLowerCase().includes(searchQuery.toLowerCase())
+        )
+      )
+    : [];
 </script>
 
 <Nav />
 
-<div class="main-container">
-  <h1 class="textbigblack"></h1>
-
-  <p class="textabout">Всегда в наличии большой выбор коронок, зубьев и ножей на экскаваторы
-      и погрузчики. Те, кто работают со спецтехникой, знают, что коронки, зубья
-      и ножи изнашиваются первыми. Чтобы техника работала надёжно и безопасно,
-      важно своевременно заменять эти детали. Выбирайте расходные материалы
-      для экскаваторов и погрузчиков ответственно, даже если это аналоги
-      высокого качества. Важно заменять их вовремя, чтобы избежать простоев.
-      У нас есть как оригинальные детали с гарантией производителя, так и более
-      дешёвые аналоги. Все комплектующие качественные и износостойкие,
-      хотя лицензионные запчасти могут быть немного менее долговечными,
-      чем брендовые.
+<div class="main">
+  <p class="textbig">КАТАЛОГ</p>
+  <p class="text">
+    Всегда в наличии большой выбор коронок, зубьев и ножей для экскаваторов
+    и погрузчиков. Эти детали изнашиваются первыми, поэтому их своевременная
+    замена важна для надёжной и безопасной работы техники.
+    У нас есть оригинальные детали с гарантией и качественные аналоги. Выбирайте
+    расходные материалы ответственно, чтобы избежать простоев.
   </p>
 
-  <div class="Repair">
+  <div class="repair">
     <div>
       {#if error}
         <p>Error loading data: {error}</p>
       {:else if data}
-        <input type="text" placeholder="Search..." bind:value={searchQuery} />
-    
+        <input
+          class="text"
+          type="text"
+          placeholder="Search..."
+          bind:value={searchQuery}
+        />
+
         <table>
           <thead>
             <tr>
@@ -77,10 +81,10 @@
             {/each}
           </tbody>
         </table>
-        {:else}
+      {:else}
         <p>Loading data...</p>
       {/if}
-      </div>
+    </div>
   </div>
 </div>
 
@@ -89,43 +93,42 @@
 <style>
   @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
 
-  .textabout {
+  .main {
+    padding: 1% 4%;
+    text-align: center;
+    padding-top: 95px;
+  }
+
+  .text {
     color: black;
-    font-size: 18px;
+    font-size: 16px;
     font-family: "Montserrat", sans-serif;
     font-weight: 300;
     word-wrap: break-word;
     line-height: 1.5;
     text-align: justify;
-    margin-top: 0%;
-    padding: 0% 5%;
   }
 
-  .Repair {
+  .textbig {
+    display: none;
+  }
+
+  .repair {
     display: center;
-    padding: 0 6% 6% 6%;
+    /* padding: 0 5% 5% 5%; */
     text-align: center;
     font-family: "Montserrat", sans-serif;
-    font-size: 18px;
-
-  }
-
-  .textbigblack {
-    color: black;
-    font-size: 28px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    text-align: center;
-    padding-top: 70px;
+    font-size: 16px;
   }
 
   table {
     width: 100%;
     border-collapse: collapse;
   }
-  th, td {
+  th,
+  td {
     border: 1px solid black;
-    padding: 8px;
+    padding: 5px;
     text-align: left;
   }
   th {
@@ -133,16 +136,86 @@
   }
   input {
     margin-bottom: 20px;
-    padding: 8px;
+    padding: 1% 0% 1% 1%;
     width: 100%;
   }
 
-  @media only screen and (max-width: 800px) {
-    .table {
-      display: none;
+  @media only screen and (max-width: 1024px) {
+    .text {
+      margin-top: 0%;
+      font-size: 14px;
     }
-    .shopmobile {
+
+    .textbig {
+      margin-top: 0%;
+      font-size: 18px;
+      color: black;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 600;
+      text-align: center;
       display: block;
     }
+
+    table,
+    thead,
+    tbody,
+    th,
+    td,
+    tr {
+      display: block;
+    }
+
+    thead tr {
+      /* position: absolute; */
+      top: -9999px;
+      left: -9999px;
+    }
+
+    tr {
+      margin-bottom: 15px;
+    }
+
+    td {
+      border: none;
+      position: relative;
+      padding-left: 50%;
+    }
+
+    td:before {
+      content: attr(data-label);
+      position: absolute;
+      left: 6px;
+      width: 45%;
+      padding-right: 10px;
+      white-space: nowrap;
+      font-weight: bold;
+    }
+  }
+
+  .table-container {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: left;
+  }
+
+  th {
+    background-color: #f2f2f2;
+  }
+
+  input {
+    margin-bottom: 20px;
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
   }
 </style>
