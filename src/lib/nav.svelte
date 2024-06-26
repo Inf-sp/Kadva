@@ -109,17 +109,17 @@
       </ul>
     </nav>
 
-    <div class="phone">
-      <a href="tel:+78007700059">
-        <img src={phone} alt="phone" class="phone" />
+    <div class="contact">
+      <a class="phone" href="tel:+78007700059">
+        <h2 class="textbold">8 800 770-00-59</h2>
+        <p class="textgray">Бесплатно для звонков по РФ</p>
       </a>
-      <img
-        src={envelope}
-        alt="envelope"
-        class="envelope"
-        on:click={scrollToBottom}
-      />
+      <a class="phoneico" href="tel:+78007700059" > 
+        <img src={phone} alt="phoneico" href="tel:+78007700059" class="phoneico" />   </a>
+      <a on:click={scrollToBottom}>
+        <img src={envelope} alt="envelope" class="envelope" /></a      >
     </div>
+  
     
   </div>
 
@@ -197,11 +197,46 @@
     padding: 2px 0px;
   }
 
-  .envelope,
-  .phone {
+  .envelope, .phoneico {
     padding-left: 15px;
-    height: 20px;
-    padding-top: 9px;
+    height: 25px;
+  }
+
+
+  .contact {
+    display: flex;
+    padding-top: 15px;
+    text-align: right;
+  }
+
+  .phoneico {
+    display: none;
+  }
+
+  .contact a {
+      text-decoration: none;
+  }
+
+  .textgray {
+    color: gray;
+    font-size: 10px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300;
+    word-wrap: break-word;
+    margin-top: 0%;
+    text-decoration: none;
+  }
+
+  .textbold {
+    color: white;
+    font-size: 14px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    word-wrap: break-word;
+    line-height: 1;
+    margin: 0;
+    text-decoration: none;
+
   }
 
   .menu-icon {
@@ -259,7 +294,14 @@
       min-height: 64px;
     }
 
-    .menufull {
+    
+
+    .phoneico {
+      display: block;
+    }
+
+    .menufull,
+    .phone {
       display: none;
     }
 

@@ -11,19 +11,19 @@
 
 <div class="main">
   <p class="textbig">КОНТАКТЫ</p>
-  <p class="text">
+  <!-- <p class="text">
     <b>ООО «КАДВА СПЕЦТЕХ» </b> - это гарантия надёжности и долгой службы вашей
     спецтехники. Наша компания предоставляет <b>заказчикам</b> возможность легко
     и удобно приобрести необходимые запчасти. Мы предлагаем конкурентоспособные цены
     и оперативную доставку по всей России. Наша команда экспертов всегда готова помочь
     вам с выбором подходящих деталей.
-  </p>
+  </p> -->
 </div>
+<h1 class="text">
+  По интересующим вопросам вы можете обратиться к нашим сотрудникам
+</h1>
 
 <div class="worker">
-  <h1 class="textbig">
-    По интересующим вопросам вы можете обратиться к нашим сотрудникам
-  </h1>
 
   <div class="workerbox">
     <div class="workerblock">
@@ -69,11 +69,11 @@
     </div>
     <br />
   </div>
-  <p class="textcenter">
+  <p class="text">
     Время работы: Пн-Пт — с 9:00 до 18:00, Сб и Вс — выходной
   </p>
   <br />
-  <p class="textcenter">
+  <p class="text">
     443056, Самарская область, г Самара, Подшипниковая ул, влд. 8 стр. 2, офис 215
   </p>
   <br />
@@ -97,18 +97,7 @@
     font-weight: 300;
     word-wrap: break-word;
     line-height: 1.5;
-    text-align: justify;
-  }
-
-  .textcenter {
-    color: black;
-    font-size: 14px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
-    line-height: 1.5;
     text-align: center;
-    margin-top: 0%;
   }
 
   .textbig {
