@@ -15,24 +15,24 @@
     isBurgerMenuOpen = !isBurgerMenuOpen;
     updateHeaderBackground();
 
-    const phoneSection = document.querySelector(".phone");
-    if (phoneSection) {
+    const contactSection = document.querySelector(".contact");
+    if (contactSection) {
       if (isBurgerMenuOpen) {
-        phoneSection.style.display = "none"; // Hide .phone section
+        contactSection.style.display = "none"; // Hide .contact section
       } else {
-        phoneSection.style.display = "flex"; // Show .phone section
+        contactSection.style.display = "flex"; // Show .contact section
       }
     }
     const logoSection = document.querySelector(".logo");
-    if (phoneSection) {
+    if (logoSection) {
       if (isBurgerMenuOpen) {
-       logoSection.style.display = "none"; // Hide .logo section
+        logoSection.style.display = "none"; // Hide .logo section
       } else {
         logoSection.style.display = "flex"; // Show .logo section
       }
     }
   }
-
+  
   function scrollToBottom() {
     window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
   }
@@ -54,26 +54,27 @@
     let prevScrollpos = window.pageYOffset;
 
     window.onscroll = function () {
-      const currentScrollPos = window.pageYOffset;
-      if (!isBurgerMenuOpen) {
-        updateHeaderBackground();
-
-        if (currentScrollPos > 80) {
-          header.classList.add("nottop"); // Добавить класс 'nottop' если скроллили вниз
-        } else {
-          header.classList.remove("nottop"); // Удалить класс 'nottop' если находимся в начале страницы
-        }
-
+    const currentScrollPos = window.pageYOffset;
+    if (!isBurgerMenuOpen) {
+      updateHeaderBackground();
+      
+      if (currentScrollPos > 80) {
+        header.classList.add("nottop");
+        
         if (prevScrollpos > currentScrollPos) {
           header.style.top = "0";
-          header.classList.add("up"); // Добавить класс 'up' при прокрутке вверх
+          header.classList.add("up");
         } else {
           header.style.top = "-80px";
-          header.classList.remove("up"); // Удалить класс 'up' при прокрутке вниз
+          header.classList.remove("up");
         }
+      } else {
+        header.classList.remove("nottop");
+        header.style.top = "0"; // Всегда показывать header, когда мы в верхней части страницы
       }
-      prevScrollpos = currentScrollPos;
-    };
+    }
+    prevScrollpos = currentScrollPos;
+  };
 
     updateHeaderBackground();
 

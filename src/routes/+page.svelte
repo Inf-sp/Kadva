@@ -1,28 +1,17 @@
 <script>
+  import { onMount } from "svelte";
   import fon from "../video/fon.mp4";
   import poster from "../video/poster.jpg";
   import logo from "../images/logo.svg";
   import envelope from "../images/envelope.svg";
   import phone from "../images/phone.svg";
-  import ico1 from "../images/ico1.svg";
-  import ico2 from "../images/ico2.svg";
-  import ico3 from "../images/ico3.svg";
-  import ico4 from "../images/ico4.svg";
-  import ico5 from "../images/ico5.svg";
-  import ico6 from "../images/ico6.svg";
   import buter from "../images/buter.svg";
   import close from "../images/close.svg";
   import Footer from "../lib/footer.svelte";
-  import { onMount } from "svelte";
   import Marquee from "../lib/marquee.svelte";
+  import FlippingCard from "../lib/flippingcard.svelte";
+  import ScrollToTop from "../lib/scrolltotop.svelte";
 
-
-  
-  const logos = [
-    { src: '/logos/logo1.png', alt: 'Company 1' },
-    { src: '/logos/logo2.png', alt: 'Company 2' },
-    // Добавьте больше логотипов
-  ];
 
   let isBurgerMenuOpen = false;
   let header;
@@ -31,16 +20,16 @@
     isBurgerMenuOpen = !isBurgerMenuOpen;
     updateHeaderBackground();
 
-    const phoneSection = document.querySelector(".phone");
-    if (phoneSection) {
+    const contactSection = document.querySelector(".contact");
+    if (contactSection) {
       if (isBurgerMenuOpen) {
-        phoneSection.style.display = "none"; // Hide .phone section
+        contactSection.style.display = "none"; // Hide .contact section
       } else {
-        phoneSection.style.display = "flex"; // Show .phone section
+        contactSection.style.display = "flex"; // Show .contact section
       }
     }
     const logoSection = document.querySelector(".logo");
-    if (phoneSection) {
+    if (logoSection) {
       if (isBurgerMenuOpen) {
         logoSection.style.display = "none"; // Hide .logo section
       } else {
@@ -74,28 +63,29 @@
     let prevScrollpos = window.pageYOffset;
 
     window.onscroll = function () {
-      const currentScrollPos = window.pageYOffset;
-      if (!isBurgerMenuOpen) {
-        updateHeaderBackground();
-
-        if (currentScrollPos > 80) {
-          header.classList.add("nottop"); // Добавить класс 'nottop' если скроллили вниз
-        } else {
-          header.classList.remove("nottop"); // Удалить класс 'nottop' если находимся в начале страницы
-          header.style.background = "transparent";
-          header.style.boxShadow = "none";
-        }
-
+    const currentScrollPos = window.pageYOffset;
+    if (!isBurgerMenuOpen) {
+      updateHeaderBackground();
+      
+      if (currentScrollPos > 80) {
+        header.classList.add("nottop");
+        
         if (prevScrollpos > currentScrollPos) {
           header.style.top = "0";
-          header.classList.add("up"); // Добавить класс 'up' при прокрутке вверх
+          header.classList.add("up");
         } else {
           header.style.top = "-80px";
-          header.classList.remove("up"); // Удалить класс 'up' при прокрутке вниз
+          header.classList.remove("up");
         }
+      } else {
+        header.classList.remove("nottop");
+        header.style.top = "0"; // Всегда показывать header, когда мы в верхней части страницы
+        header.style.background = "transparent";
+        header.style.boxShadow = "none";
       }
-      prevScrollpos = currentScrollPos;
-    };
+    }
+    prevScrollpos = currentScrollPos;
+  };
 
     updateHeaderBackground();
 
@@ -109,35 +99,6 @@
     window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
   }
 
-  // let isPaused = false;
-
-  // function handleMouseEnter() {
-  //   document.querySelector(".marquee-content").style.animationPlayState =
-  //     "paused";
-  // }
-
-  // function handleMouseLeave() {
-  //   document.querySelector(".marquee-content").style.animationPlayState =
-  //     "running";
-  // }
-
-  let flipped = false;
-
-  function toggleFlip() {
-    flipped = !flipped;
-  }
-
-  
-  // function flipButton() {
-  //   const repairBlock = document.querySelector('.RepairBlock');
-  //   repairBlock.classList.toggle('flipped');
-  // }
-
-  // let isFlipped = false;
-
-  // function toggleFlip() {
-  //   isFlipped = !isFlipped;
-  // }
 </script>
 
 <div class="main-desktop">
@@ -196,7 +157,6 @@
   </video>
   <h1 class="textsmall">Сила в партнерстве</h1>
 
-  <!-- <h1 class="textbig">СИЛА В ПАРТНЕРСТВЕ</h1> -->
 
   <div class="container" role="button" tabindex="0" on:click={scrollToAbout}>
     <div class="chevron"></div>
@@ -215,105 +175,7 @@
     вам с выбором подходящих деталей.
   </p>
 
-  <div class="parent-container">
-    <button
-      class:flipped
-      on:click={toggleFlip}
-      class="RepairBlock RepairBlock1"
-    >
-      <div class="front">
-        <img src={ico1} alt="ico1" class="ico" />
-        <p class="whitetext1">СКЛАД</p>
-      </div>
-      <div class="back">
-        <p class="whitetext2">
-          Широкий выбор оригинальных и аналоговых деталей для вашей техники
-        </p>
-      </div>
-    </button>
-  
-    <button
-      class:flipped
-      on:click={toggleFlip}
-      class="RepairBlock RepairBlock2"
-    >
-      <div class="front">
-        <img src={ico2} alt="ico2" class="ico" />
-        <p class="whitetext1">ДОСТАВКА</p>
-      </div>
-      <div class="back">
-        <p class="whitetext2">
-          Доставляем сами, транспортными компаниями или самовывоз
-        </p>
-      </div>
-    </button>
-  
-    <button
-      class:flipped
-      on:click={toggleFlip}
-      class="RepairBlock RepairBlock3"
-    >
-      <div class="front">
-        <img src={ico3} alt="ico3" class="ico" />
-        <p class="whitetext1">СЕРВИС</p>
-      </div>
-      <div class="back">
-        <p class="whitetext2">
-          Наши механики могут установить или заменить любые детали, купленные у нас
-        </p>
-      </div>
-    </button>
-  </div>
-  
-  <div class="parent-container">
-    <button
-      class:flipped
-      on:click={toggleFlip}
-      class="RepairBlock RepairBlock4"
-    >
-      <div class="front">
-        <img src={ico4} alt="ico4" class="ico" />
-        <p class="whitetext1">ЭКСПЕРТНЫЕ СОВЕТЫ</p>
-      </div>
-      <div class="back">
-        <p class="whitetext2">
-          Профессиональные консультации по обслуживанию, ремонту и подбору запасных частей
-        </p>
-      </div>
-    </button>
-  
-    <button
-      class:flipped
-      on:click={toggleFlip}
-      class="RepairBlock RepairBlock5"
-    >
-      <div class="front">
-        <img src={ico5} alt="ico5" class="ico" />
-        <p class="whitetext1">ГАРАНТИЯ НА ВСЕ ЗАПЧАСТИ</p>
-      </div>
-      <div class="back">
-        <p class="whitetext2">
-          На все запасные части действует гарантия завода-производителя
-        </p>
-      </div>
-    </button>
-  
-    <button
-      class:flipped
-      on:click={toggleFlip}
-      class="RepairBlock RepairBlock6"
-    >
-      <div class="front">
-        <img src={ico6} alt="ico6" class="ico" />
-        <p class="whitetext1">СКИДКИ</p>
-      </div>
-      <div class="back">
-        <p class="whitetext2">
-          Вы получаете скидку на обслуживание и ремонт, при покупке запчастей у нас. Скидка постоянным <b>Заказчикам.</b>
-        </p>
-      </div>
-    </button>
-  </div>
+  <FlippingCard />
 
   <br />
   <p class="text">
@@ -327,75 +189,19 @@
     <b>Заказчиков</b> наши приоритеты.
   </p>
 
-
-
   <div class="brands">
     <h1 class="title">Мы поставщики запчастей, фильтров и масел</h1>
-    <Marquee {logos}/>
+    <Marquee />
     <p class="text">
       Широкий выбор <b>оригинальных</b> и <b>аналоговых</b> запасных запчастей, консультация
       и помощь в подборе, гарантия качества на всю продаваемую продукцию.
     </p>
   </div>
-
-  <!-- <h1 class="title">Сервис</h1>
-  <p class="text">
-    Добро пожаловать в наш сервисный центр. Мы постоянно обновляем ассортимент
-    и всегда имеем в наличии основные расходные детали и фильтры. Наша команда
-    осуществляет ремонт и техническое обслуживание топливной аппаратуры,
-    гидравлических систем, а так же крупных узлов и агрегатов. Опыт наших
-    специалистов и современное оснащение гарантируют высокое качество
-    выполняемых работ по ремонту и обслуживанию Вашей спецтехники.
-  </p>
-
-  <div class="parent-container">
-    <div class="repairbutton-container">
-      <div class="repairbutton">
-        <div class="front">
-          <p class="whitetext1">ОСМОТР</p>
-        </div>
-        <div class="back">
-          <p class="whitetext2">
-            Бесплатный осмотр спецтехники на предмет скрытых дефектов
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <div class="repairbutton-container">
-      <div class="repairbutton">
-        <div class="front">
-          <p class="whitetext1">ДИАГНОСТИКА</p>
-        </div>
-        <div class="back">
-          <p class="whitetext2">
-            Услуга поможет узнать состояние всех узлов и агрегатов
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <div class="repairbutton-container">
-      <div class="repairbutton">
-        <div class="front">
-          <p class="whitetext1">РЕМОНТ</p>
-        </div>
-        <div class="back">
-          <p class="whitetext2">
-            Данная услуга поможет модернизировать Вашу технику
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-  <p class="text">
-    Опыт наших специалистов и современное оснащение гарантируют высокое качество
-    ремонта по доступным ценам. Широкий выбор оригинальных запасных частей на
-    складе, позволяют нам выполнять работы в кратчайшие сроки.
-  </p> -->
 </div>
 
 <Footer />
+<ScrollToTop />
+
 
 <style>
   @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
@@ -467,10 +273,6 @@
     margin: 0;
   }
 
-  .burger-menu li {
-    padding: 15% 0% 0% 5%;
-  }
-
   .burger-menu li:last-child {
     padding-bottom: 80vh;
   }
@@ -481,6 +283,26 @@
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     font-size: 20px;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .burger-menu li {
+    padding: 15% 0% 0% 5%;
+    background-color: black;
+    color: white;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 28px;
+  }
+
+  .burger-menu ul :last-child {
+    padding-bottom: 80vh;
+  }
+
+
+  .burger-menu a:hover {
+    color: red;
   }
 
   #background-video {
@@ -493,7 +315,7 @@
     z-index: -1;
   }
 
-  .container {
+   .container {
     height: 24px;
     text-align: center;
     padding: 35% 0% 0% 0%;
@@ -599,33 +421,7 @@
     height: 25px;
   }
 
-  .burger-menu ul {
-    list-style-type: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  .burger-menu li {
-    padding: 15% 0% 0% 5%;
-    background-color: black;
-    color: white;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    font-size: 28px;
-  }
-
-  .burger-menu ul :last-child {
-    padding-bottom: 80vh;
-  }
-
-  .burger-menu a {
-    text-decoration: none;
-    color: inherit;
-  }
-
-  .burger-menu a:hover {
-    color: red;
-  }
+  
 
   .menufull {
     gap: 30px;
@@ -659,25 +455,6 @@
     word-wrap: break-word;
     line-height: 1.5;
     text-align: justify;
-  }
-
-  .whitetext1 {
-    color: white;
-    font-size: 16px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    word-wrap: break-word;
-    /* margin-bottom: 1%; */
-  }
-
-  .whitetext2 {
-    color: white;
-    font-size: 14px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
-    margin: 0%;
-    padding: 3%;
   }
 
   .title {
@@ -731,127 +508,7 @@
     text-decoration: none;
   }
 
- 
-
-  .ico {
-    max-height: 45px;
-    padding: 3%;
-  }
-
-
-  .parent-container {
-    display: flex;
-    justify-content: center;
-    gap: 3%;
-  }
-
-  /* .repairbutton-container {
-    perspective: 1000px;
-    width: 100%;
-    height: 55px;
-    padding: 1% 0%;
-  }
-
-  .repairbutton {
-    width: 100%;
-    height: 100%;
-    position: relative;
-    transform-style: preserve-3d;
-    transition: transform 0.6s;
-  }
-
-  .repairbutton:hover {
-    transform: rotateY(180deg);
-  }
-
-  .repairbutton div {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    backface-visibility: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 11px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    font-size: 14px;
-    cursor: pointer;
-    background: linear-gradient(
-      90deg,
-      #e62a33 0%,
-      #e41616 58%,
-      #c12127 85%,
-      #aa2022 100%
-    );
-    color: white;
-  }
-
-  .repairbutton .back {
-    transform: rotateY(180deg);
-    background: black;
-  } */
-
-  .RepairBlock {
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    border-radius: 20px;
-    padding: 0px;
-    margin: 1.5% 0;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
-    display: flex;
-    /* flex-direction: column; */
-    align-items: center;
-    width: 90%;
-    transition: transform 0.5s;
-    transform-style: preserve-3d;
-    border: none;
-  }
-
-  .front {
-    width: 250%;
-    backface-visibility: hidden;
-  }
-
-  .back {
-    background-color: black;
-    border-radius: 20px;
-    margin: 1.5% 0;
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    backface-visibility: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transform: rotateY(180deg);
-  }
-
-  .flipped {
-    transform: rotateY(180deg);
-  }
-
-  .RepairBlock1 {
-    background-image: url("../images/fonblock4.jpg");
-  }
-  .RepairBlock2 {
-    background-image: url("../images/fonblock5.jpg");
-  }
-  .RepairBlock3 {
-    background-image: url("../images/fonblock6.jpg");
-  }
-  .RepairBlock4 {
-    background-image: url("../images/fonblock7.jpg");
-  }
-  .RepairBlock5 {
-    background-image: url("../images/fonblock9.jpg");
-  }
-  .RepairBlock6 {
-    background-image: url("../images/fonblock8.jpg");
-  }
-
-  @media only screen and (max-width: 1024px) {
+    @media only screen and (max-width: 1024px) {
     .text {
       font-size: 14px;
     }
@@ -860,7 +517,10 @@
       display: block;
     }
 
-    .menufull,
+    .menufull {
+      display: none;
+    }
+
     .phone {
       display: none;
     }
@@ -870,7 +530,6 @@
       left: 0;
       width: 100%;
     }
-
 
     .header {
       min-height: 64px;
@@ -905,25 +564,9 @@
       font-size: 18px;
     }
 
-
-
     .text {
       margin-top: 0%;
       font-size: 14px;
-    }
-
-    .parent-container {
-      flex-direction: column;
-    }
-
-    .RepairBlock1,
-    .RepairBlock2,
-    .RepairBlock3,
-    .RepairBlock4,
-    .RepairBlock5,
-    .RepairBlock6 {
-      width: 100%;
-      padding: 0%;
     }
   }
 </style>

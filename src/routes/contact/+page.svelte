@@ -5,6 +5,8 @@
   import telegram from "../../images/telegram.svg";
   import whatsapp from "../../images/whatsapp.svg";
   import viber from "../../images/viber.svg";
+  import ScrollToTop from "../../lib/scrolltotop.svelte";
+
 </script>
 
 <Nav />
@@ -18,68 +20,71 @@
     и оперативную доставку по всей России. Наша команда экспертов всегда готова помочь
     вам с выбором подходящих деталей.
   </p> -->
-</div>
-<h1 class="text">
-  По интересующим вопросам вы можете обратиться к нашим сотрудникам
-</h1>
 
-<div class="worker">
+  <h1 class="text">
+    По интересующим вопросам вы можете обратиться к нашим сотрудникам:
+  </h1>
 
-  <div class="workerbox">
-    <div class="workerblock">
-      <img src={worker} alt="worker" class="worker" />
-      <p class="textFon1">ИВАНОВ ИВАН</p>
-      <p class="textFon2">Руководитель отдела продаж</p>
-      <div class="contact-icons">
-        <img src={whatsapp} alt="whatsapp" class="whatsapp" />
-        <img src={telegram} alt="telegram" class="telegram" />
+  <div class="worker">
+    <div class="workerbox">
+      <div class="workerblock">
+        <img src={worker} alt="worker" class="worker" />
+        <p class="textFon1">ИВАНОВ ИВАН</p>
+        <p class="textFon2">Руководитель отдела продаж</p>
+        <div class="contact-icons">
+          <img src={whatsapp} alt="whatsapp" class="whatsapp" />
+          <img src={telegram} alt="telegram" class="telegram" />
+        </div>
       </div>
-    </div>
 
-    <div class="workerblock">
-      <img src={worker} alt="worker" class="worker" />
-      <p class="textFon1">ИВАНОВ ИВАН</p>
-      <p class="textFon2">Руководитель отдела продаж</p>
-      <div class="contact-icons">
-        <img src={whatsapp} alt="whatsapp" class="whatsapp" />
-        <img src={telegram} alt="telegram" class="telegram" />
-        <img src={viber} alt="viber" class="viber" />
+      <div class="workerblock">
+        <img src={worker} alt="worker" class="worker" />
+        <p class="textFon1">ИВАНОВ ИВАН</p>
+        <p class="textFon2">Руководитель отдела продаж</p>
+        <div class="contact-icons">
+          <img src={whatsapp} alt="whatsapp" class="whatsapp" />
+          <img src={telegram} alt="telegram" class="telegram" />
+          <img src={viber} alt="viber" class="viber" />
+        </div>
       </div>
-    </div>
 
-    <div class="workerblock">
-      <img src={worker} alt="worker" class="worker" />
-      <p class="textFon1">ИВАНОВ ИВАН</p>
-      <p class="textFon2">Руководитель отдела продаж</p>
-      <div class="contact-icons">
-        <img src={whatsapp} alt="whatsapp" class="whatsapp" />
-        <img src={telegram} alt="telegram" class="telegram" />
-        <img src={viber} alt="viber" class="viber" />
+      <div class="workerblock">
+        <img src={worker} alt="worker" class="worker" />
+        <p class="textFon1">ИВАНОВ ИВАН</p>
+        <p class="textFon2">Руководитель отдела продаж</p>
+        <div class="contact-icons">
+          <img src={whatsapp} alt="whatsapp" class="whatsapp" />
+          <img src={telegram} alt="telegram" class="telegram" />
+          <img src={viber} alt="viber" class="viber" />
+        </div>
       </div>
-    </div>
 
-    <div class="workerblock">
-      <img src={worker} alt="worker" class="worker" />
-      <p class="textFon1">ИВАНОВ ИВАН</p>
-      <p class="textFon2">Руководитель отдела продаж</p>
-      <div class="contact-icons">
-        <img src={whatsapp} alt="whatsapp" class="whatsapp" />
-        <img src={telegram} alt="telegram" class="telegram" />
+      <div class="workerblock">
+        <img src={worker} alt="worker" class="worker" />
+        <p class="textFon1">ИВАНОВ ИВАН</p>
+        <p class="textFon2">Руководитель отдела продаж</p>
+        <div class="contact-icons">
+          <img src={whatsapp} alt="whatsapp" class="whatsapp" />
+          <img src={telegram} alt="telegram" class="telegram" />
+        </div>
       </div>
+      <br />
     </div>
+    <p class="text">
+      Время работы: Пн-Пт — с 9:00 до 18:00, Сб и Вс — выходной
+    </p>
+    <br />
+    <p class="text">
+      443056, Самарская область, г Самара, Подшипниковая ул, влд. 8 стр. 2, офис
+      215
+    </p>
     <br />
   </div>
-  <p class="text">
-    Время работы: Пн-Пт — с 9:00 до 18:00, Сб и Вс — выходной
-  </p>
-  <br />
-  <p class="text">
-    443056, Самарская область, г Самара, Подшипниковая ул, влд. 8 стр. 2, офис 215
-  </p>
-  <br />
 </div>
 
 <Footer />
+<ScrollToTop />
+
 
 <style>
   @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
@@ -186,6 +191,5 @@
       text-align: center;
       display: block;
     }
-
   }
 </style>

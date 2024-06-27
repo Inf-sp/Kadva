@@ -1,5 +1,4 @@
 <script>
-  // Импортируем логотипы
   import brand1 from "../images/brands/1.svg";
   import brand2 from "../images/brands/2.svg";
   import brand3 from "../images/brands/3.svg";
@@ -12,7 +11,6 @@
   import brand10 from "../images/brands/10.svg";
   import brand11 from "../images/brands/11.svg";
 
-  // Создаем массив логотипов
   const logos = [
     { src: brand1, alt: 'Brand 1' },
     { src: brand2, alt: 'Brand 2' },
@@ -54,13 +52,14 @@
     background: white;
     position: relative;
     height: 40px;
+    
   }
 
   .logo-scroll-content {
     display: flex;
     position: absolute;
     animation: scroll 30s linear infinite;
-  }
+      }
 
   .logo-item {
     flex: 0 0 auto;

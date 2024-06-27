@@ -1,27 +1,3 @@
-<script>
-  if (typeof window !== "undefined") {
-    window.onscroll = function () {
-      const button = document.querySelector(".scrollToTopBtn");
-      if (
-        window.pageYOffset >
-        document.body.offsetHeight - window.outerHeight - 100
-      ) {
-        button.style.display = "block";
-      } else {
-        button.style.display = "none";
-      }
-    };
-  }
-
-  function scrollToTop() {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  }
-
-</script>
-
 <footer class="info">
   <div class="feedback">
     <h1 class="textbig">ОБРАТНАЯ СВЯЗЬ</h1>
@@ -34,8 +10,7 @@
 
   <div class="right-footer">
     <p class="text">
-      Если вы хотите запросить коммерческое предложение, сервисное обслуживание
-      или просто сказать привет, напишите нам!
+      Для запроса коммерческого предложения или сервисного обслуживания напишите нам!
     </p>
     <form>
       <div class="form">
@@ -86,7 +61,6 @@
     Все материалы являются объектом авторского права <b>ООО «КСТ»</b> © 2024
   </p>
 
-  <button class="scrollToTopBtn" on:click={scrollToTop}>⬆</button>
 </footer>
 
 <style>
@@ -229,29 +203,7 @@
     padding: 1% 10%;
   }
 
-  .scrollToTopBtn {
-    position: fixed;
-    display: none;
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 50px;
-    height: 50px;
-    background-color: red;
-    color: white;
-    border: none;
-    border-radius: 50%;
-    font-size: 24px;
-    cursor: pointer;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    transition: background-color 0.3s;
-    z-index: 1000;
-  }
-
-  .scrollToTopBtn:hover {
-    background-color: darkred;
-  }
-
+  
   @media only screen and (max-width: 800px) {
     .info {
       flex-direction: column;
@@ -281,7 +233,7 @@
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     letter-spacing: 2px;
-    margin-top: 10%;
+    margin-top: 15%;
   }
 
   .text {

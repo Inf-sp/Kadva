@@ -19,6 +19,9 @@
 <script>
   import Nav from "../../lib/nav.svelte";
   import Footer from "../../lib/footer.svelte";
+  import ScrollToTop from "../../lib/scrolltotop.svelte";
+
+
   // import table from "../../images/table.svg";
   // import shopmobile from "../../images/shopmobile.svg";
   export let data;
@@ -88,7 +91,10 @@
   </div>
 </div>
 
+
 <Footer />
+<ScrollToTop />
+
 
 <style>
   @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
@@ -192,9 +198,7 @@
     }
   }
 
-  .table-container {
-    overflow-x: auto;
-  }
+
 
   table {
     width: 100%;
