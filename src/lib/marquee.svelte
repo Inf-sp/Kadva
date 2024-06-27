@@ -28,6 +28,7 @@
   ];
 </script>
 
+<div class="logo-scroll-wrapper">
 <div class="logo-scroll-container">
   <div class="logo-scroll-content">
     {#each [...logos, ...logos] as logo}
@@ -36,15 +37,23 @@
       </div>
     {/each}
   </div>
-</div>
+</div></div>
 
 <style>
+
+.logo-scroll-wrapper {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    background: white;
+    overflow: hidden;
+  }
+
   .logo-scroll-container {
     width: 100%;
     overflow: hidden;
     background: white;
-    /* position: relative; */
-    height: 50px;
+    position: relative;
+    height: 40px;
   }
 
   .logo-scroll-content {
@@ -62,7 +71,7 @@
   }
 
   .logo-item img {
-    height: 50px;
+    height: 40px;
     width: auto;
   }
 
@@ -77,11 +86,11 @@
 
   @media (max-width: 768px) {
     .logo-scroll-container {
-      height: 60px;
+      height: 50px;
     }
 
     .logo-item img {
-      height: 40px;
+      height: 30px;
     }
   }
 </style>
