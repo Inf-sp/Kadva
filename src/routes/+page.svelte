@@ -13,19 +13,16 @@
   import buter from "../images/buter.svg";
   import close from "../images/close.svg";
   import Footer from "../lib/footer.svelte";
-  import brand1 from "../images/brands/1.svg";
-  import brand2 from "../images/brands/2.svg";
-  import brand3 from "../images/brands/3.svg";
-  import brand4 from "../images/brands/4.svg";
-  import brand5 from "../images/brands/5.svg";
-  import brand6 from "../images/brands/6.svg";
-  import brand7 from "../images/brands/7.svg";
-  import brand8 from "../images/brands/8.svg";
-  import brand9 from "../images/brands/9.svg";
-  import brand10 from "../images/brands/10.svg";
-  import brand11 from "../images/brands/11.svg";
-
   import { onMount } from "svelte";
+  import Marquee from "../lib/marquee.svelte";
+
+
+  
+  const logos = [
+    { src: '/logos/logo1.png', alt: 'Company 1' },
+    { src: '/logos/logo2.png', alt: 'Company 2' },
+    // Добавьте больше логотипов
+  ];
 
   let isBurgerMenuOpen = false;
   let header;
@@ -112,17 +109,17 @@
     window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
   }
 
-  let isPaused = false;
+  // let isPaused = false;
 
-  function handleMouseEnter() {
-    document.querySelector(".marquee-content").style.animationPlayState =
-      "paused";
-  }
+  // function handleMouseEnter() {
+  //   document.querySelector(".marquee-content").style.animationPlayState =
+  //     "paused";
+  // }
 
-  function handleMouseLeave() {
-    document.querySelector(".marquee-content").style.animationPlayState =
-      "running";
-  }
+  // function handleMouseLeave() {
+  //   document.querySelector(".marquee-content").style.animationPlayState =
+  //     "running";
+  // }
 
   let flipped = false;
 
@@ -330,38 +327,11 @@
     <b>Заказчиков</b> наши приоритеты.
   </p>
 
+
+
   <div class="brands">
     <h1 class="title">Мы поставщики запчастей, фильтров и масел</h1>
-    <div class="brands-container">
-      <div class="marquee">
-        <div class="marquee-content">
-          <img src={brand1} alt="Brand 1" />
-          <img src={brand2} alt="Brand 2" />
-          <img src={brand3} alt="Brand 3" />
-          <img src={brand4} alt="Brand 4" />
-          <img src={brand5} alt="Brand 5" />
-          <img src={brand6} alt="Brand 6" />
-          <img src={brand7} alt="Brand 7" />
-          <img src={brand8} alt="Brand 8" />
-          <img src={brand9} alt="Brand 9" />
-          <img src={brand10} alt="Brand 10" />
-          <img src={brand11} alt="Brand 11" />
-        </div>
-        <div class="marquee-content">
-          <img src={brand1} alt="Brand 1" />
-          <img src={brand2} alt="Brand 2" />
-          <img src={brand3} alt="Brand 3" />
-          <img src={brand4} alt="Brand 4" />
-          <img src={brand5} alt="Brand 5" />
-          <img src={brand6} alt="Brand 6" />
-          <img src={brand7} alt="Brand 7" />
-          <img src={brand8} alt="Brand 8" />
-          <img src={brand9} alt="Brand 9" />
-          <img src={brand10} alt="Brand 10" />
-          <img src={brand11} alt="Brand 11" />
-        </div>
-      </div>
-    </div>
+    <Marquee {logos}/>
     <p class="text">
       Широкий выбор <b>оригинальных</b> и <b>аналоговых</b> запасных запчастей, консультация
       и помощь в подборе, гарантия качества на всю продаваемую продукцию.
@@ -761,43 +731,7 @@
     text-decoration: none;
   }
 
-  .brands-container {
-    overflow: hidden;
-    width: 108%; /* Устанавливаем ширину контейнера на 100% */
-    box-sizing: border-box; /* Убедитесь, что padding и border не увеличивают ширину контейнера */
-    margin: 0% -4%;
-  }
-
-  .brands-container img {
-    max-height: 40px;
-    padding: 30px; 
-  }
-
-  .marquee {
-    display: flex;
-    width: 250%;
-  }
-
-  .marquee-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    min-width: 110%;
-    animation: scroll 15s linear infinite;
-  }
-
-  .brands-container:hover .marquee-content {
-    animation-play-state: paused;
-  }
-
-  @keyframes scroll {
-    0% {
-      transform: translateX(0);
-    }
-    100% {
-      transform: translateX(-100%);
-    }
-  }
+ 
 
   .ico {
     max-height: 45px;
@@ -872,6 +806,7 @@
     width: 90%;
     transition: transform 0.5s;
     transform-style: preserve-3d;
+    border: none;
   }
 
   .front {
@@ -936,9 +871,6 @@
       width: 100%;
     }
 
-    .marquee-content {
-      min-width: 200%;
-    }
 
     .header {
       min-height: 64px;
@@ -973,10 +905,7 @@
       font-size: 18px;
     }
 
-    .brands-container img {
-    max-height: 30px;
-    padding: 20px; 
-  }
+
 
     .text {
       margin-top: 0%;
