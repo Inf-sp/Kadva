@@ -1,100 +1,71 @@
-<script context="module">
-  export async function load({ fetch }) {
-    try {
-      const response = await fetch("../api/sheets.js");
-      if (!response.ok) {
-        console.error("Failed to load data:", response.statusText);
-        return { props: { data: null, error: response.statusText } };
-      }
-      const data = await response.json();
-      console.log("Data received in load function:", data); // Log the received data
-      return { props: { data, error: null } };
-    } catch (err) {
-      console.error("Network error:", err);
-      return { props: { data: null, error: "Network error" } };
-    }
-  }
-</script>
-
 <script>
   import Nav from "../../lib/nav.svelte";
   import Footer from "../../lib/footer.svelte";
   import ScrollToTop from "../../lib/scrolltotop.svelte";
+  import data from "../../lib/test_data.json";
 
+  let searchQuery = '';
+  let filteredData = data;
 
-  // import table from "../../images/table.svg";
-  // import shopmobile from "../../images/shopmobile.svg";
-  export let data;
-  export let error;
+  function filterData() {
+    if (searchQuery === '') {
+      filteredData = data;
+    } else {
+      const lowerCaseQuery = searchQuery.toLowerCase();
+      filteredData = data.filter(row =>
+        row.some(cell => cell.toLowerCase().includes(lowerCaseQuery))
+      );
+    }
+  }
 
-  let searchQuery = "";
+  $: filterData();
 
-  // Initialize filteredData to an empty array if data is null or undefined
-  $: filteredData = data?.values
-    ? data.values.filter((row) =>
-        row.some((cell) =>
-          cell.toLowerCase().includes(searchQuery.toLowerCase())
-        )
-      )
-    : [];
+  const headers = ["Артикул", "Производитель", "Код", "Единица", "Цена", "Наличие"];
 </script>
 
 <Nav />
-
 <div class="main">
   <p class="textbig">КАТАЛОГ</p>
   <p class="text">
-    Всегда в наличии большой выбор коронок, зубьев и ножей для экскаваторов
-    и погрузчиков. Эти детали изнашиваются первыми, поэтому их своевременная
-    замена важна для надёжной и безопасной работы техники.
-    У нас есть оригинальные детали с гарантией и качественные аналоги. Выбирайте
-    расходные материалы ответственно, чтобы избежать простоев.
+    Всегда в наличии большой выбор коронок, зубьев и ножей для экскаваторов
+    и погрузчиков. Эти детали изнашиваются первыми, поэтому их своевременная
+    замена важна для надёжной и безопасной работы техники.
+    У нас есть оригинальные детали с гарантией и качественные аналоги. Выбирайте
+    расходные материалы ответственно, чтобы избежать простоев.
   </p>
 
   <div class="repair">
     <div>
-      {#if error}
-        <p>Error loading data: {error}</p>
-      {:else if data}
-        <input
-          class="text"
-          type="text"
-          placeholder="Search..."
-          bind:value={searchQuery}
-        />
+      <input
+        class="text"
+        type="text"
+        placeholder="Поиск..."
+        bind:value={searchQuery}
+      />
 
-        <table>
-          <thead>
-            <tr>
-              <th>Артикул</th>
-              <th>Производитель</th>
-              <th>Код</th>
-              <th>Единица</th>
-              <th>Цена</th>
-              <th>Наличие</th>
-            </tr>
-          </thead>
-          <tbody>
-            {#each filteredData as row}
-              <tr>
-                {#each row as cell}
-                  <td>{cell}</td>
-                {/each}
-              </tr>
+      <table>
+        <thead class="desktop-header">
+          <tr>
+            {#each headers as header}
+              <th>{header}</th>
             {/each}
-          </tbody>
-        </table>
-      {:else}
-        <p>Loading data...</p>
-      {/if}
+          </tr>
+        </thead>
+        <tbody>
+          {#each filteredData as row}
+            <tr>
+              {#each row as cell, index}
+                <td data-label={headers[index]}>{cell}</td>
+              {/each}
+            </tr>
+          {/each}
+        </tbody>
+      </table>
     </div>
   </div>
 </div>
-
-
 <Footer />
 <ScrollToTop />
-
 
 <style>
   @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
@@ -121,7 +92,6 @@
 
   .repair {
     display: center;
-    /* padding: 0 5% 5% 5%; */
     text-align: center;
     font-family: "Montserrat", sans-serif;
     font-size: 16px;
@@ -131,19 +101,24 @@
     width: 100%;
     border-collapse: collapse;
   }
-  th,
-  td {
+
+  th, td {
     border: 1px solid black;
-    padding: 5px;
+    padding: 8px;
     text-align: left;
   }
+
   th {
-    background-color: #f2f2f2;
+    background-color: black;
+    color: white;
+    font-weight: 500;
   }
+
   input {
     margin-bottom: 20px;
-    padding: 1% 0% 1% 1%;
+    padding: 10px;
     width: 100%;
+    box-sizing: border-box;
   }
 
   @media only screen and (max-width: 1024px) {
@@ -162,64 +137,60 @@
       display: block;
     }
 
-    table,
-    thead,
-    tbody,
-    th,
-    td,
-    tr {
-      display: block;
+    .desktop-header {
+      display: none;
     }
 
-    thead tr {
-      /* position: absolute; */
-      top: -9999px;
-      left: -9999px;
+    table, tbody, tr {
+      display: block;
     }
 
     tr {
       margin-bottom: 15px;
+      border: 1px solid black;
     }
 
     td {
+      display: flex;
       border: none;
+      border-bottom: 1px solid black;
       position: relative;
       padding-left: 50%;
+      text-align: left;
+      
+    }
+
+    td:last-child {
+      border-bottom: none;
+    }
+
+  
+
+    .repair {
+      font-size: 14px;
+      font-family: "Montserrat", sans-serif;
+    font-weight: 300;
+    word-wrap: break-word;
+    text-align: justify;
     }
 
     td:before {
       content: attr(data-label);
       position: absolute;
-      left: 6px;
+      left: 0;
       width: 45%;
-      padding-right: 10px;
+      padding: 8px;
       white-space: nowrap;
       font-weight: bold;
+      text-align: left;
+      background-color: black;
+      color: white;
+      top: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      font-weight: 400;
+
     }
-  }
-
-
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-
-  th,
-  td {
-    border: 1px solid black;
-    padding: 8px;
-    text-align: left;
-  }
-
-  th {
-    background-color: #f2f2f2;
-  }
-
-  input {
-    margin-bottom: 20px;
-    padding: 10px;
-    width: 100%;
-    box-sizing: border-box;
   }
 </style>

@@ -1,7 +1,13 @@
+<script>
+  import arrow from "../images/arrow.svg"
+
+</script>
+
 <footer class="info">
   <div class="feedback">
     <h1 class="textbig">ОБРАТНАЯ СВЯЗЬ</h1>
     <div class="footerdesk">
+      <img src={arrow} alt="arrow" class="arrow" />
       <h2 class="textbold">8 800 770-00-59</h2>
       <p class="textgray">Бесплатно для звонков по РФ</p>
       <h2 class="textbold">info@oookst.com</h2>
@@ -82,11 +88,15 @@
     padding: 8% 4%;
   }
   .feedback {
-    padding: 8% 4%;
+    padding: 8% 0% 0% 4%;
   }
   .footerdesk {
     flex: 1;
-    padding: 35% 0%;
+  }
+
+  .arrow {
+    height: 250px;
+    padding-bottom: 24%;
   }
 
   input::placeholder {
