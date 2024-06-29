@@ -94,7 +94,7 @@
     display: center;
     text-align: center;
     font-family: "Montserrat", sans-serif;
-    font-size: 16px;
+    font-size: 14px;
   }
 
   table {
@@ -104,19 +104,21 @@
 
   th, td {
     border: 1px solid black;
-    padding: 8px;
+    padding: 4px;
     text-align: left;
+    font-size: 14px;
   }
 
   th {
-    background-color: black;
-    color: white;
-    font-weight: 500;
+    /* background-color: black; */
+    /* color: white; */
+    font-weight: 800;
+    font-size: 14px;
   }
 
   input {
     margin-bottom: 20px;
-    padding: 10px;
+    padding: 2px;
     width: 100%;
     box-sizing: border-box;
   }
@@ -155,7 +157,7 @@
       border: none;
       border-bottom: 1px solid black;
       position: relative;
-      padding-left: 50%;
+      padding-left: 40%;
       text-align: left;
       
     }
@@ -167,7 +169,7 @@
   
 
     .repair {
-      font-size: 14px;
+      font-size: 12px;
       font-family: "Montserrat", sans-serif;
     font-weight: 300;
     word-wrap: break-word;
@@ -179,17 +181,17 @@
       position: absolute;
       left: 0;
       width: 45%;
-      padding: 8px;
+      padding: 4px;
       white-space: nowrap;
       font-weight: bold;
       text-align: left;
-      background-color: black;
-      color: white;
+      /* background-color: black; */
+      /* color: white; */
       top: 0;
       bottom: 0;
       display: flex;
       align-items: center;
-      font-weight: 400;
+      font-weight: 600;
 
     }
   }
