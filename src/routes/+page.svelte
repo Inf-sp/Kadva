@@ -12,7 +12,6 @@
   import FlippingCard from "../lib/flippingcard.svelte";
   import ScrollToTop from "../lib/scrolltotop.svelte";
 
-
   let isBurgerMenuOpen = false;
   let header;
 
@@ -63,29 +62,29 @@
     let prevScrollpos = window.pageYOffset;
 
     window.onscroll = function () {
-    const currentScrollPos = window.pageYOffset;
-    if (!isBurgerMenuOpen) {
-      updateHeaderBackground();
-      
-      if (currentScrollPos > 80) {
-        header.classList.add("nottop");
-        
-        if (prevScrollpos > currentScrollPos) {
-          header.style.top = "0";
-          header.classList.add("up");
+      const currentScrollPos = window.pageYOffset;
+      if (!isBurgerMenuOpen) {
+        updateHeaderBackground();
+
+        if (currentScrollPos > 80) {
+          header.classList.add("nottop");
+
+          if (prevScrollpos > currentScrollPos) {
+            header.style.top = "0";
+            header.classList.add("up");
+          } else {
+            header.style.top = "-80px";
+            header.classList.remove("up");
+          }
         } else {
-          header.style.top = "-80px";
-          header.classList.remove("up");
+          header.classList.remove("nottop");
+          header.style.top = "0"; // Всегда показывать header, когда мы в верхней части страницы
+          header.style.background = "transparent";
+          header.style.boxShadow = "none";
         }
-      } else {
-        header.classList.remove("nottop");
-        header.style.top = "0"; // Всегда показывать header, когда мы в верхней части страницы
-        header.style.background = "transparent";
-        header.style.boxShadow = "none";
       }
-    }
-    prevScrollpos = currentScrollPos;
-  };
+      prevScrollpos = currentScrollPos;
+    };
 
     updateHeaderBackground();
 
@@ -98,7 +97,6 @@
   function scrollToBottom() {
     window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
   }
-
 </script>
 
 <div class="main-desktop">
@@ -157,7 +155,6 @@
   </video>
   <h1 class="textsmall">Сила в партнерстве</h1>
 
-
   <div class="container" role="button" tabindex="0" on:click={scrollToAbout}>
     <div class="chevron"></div>
     <div class="chevron"></div>
@@ -197,11 +194,23 @@
       и помощь в подборе, гарантия качества на всю продаваемую продукцию.
     </p>
   </div>
+
+  <div class="brands">
+    <h1 class="title">Качественные решения для безупречной работы вашей спецтехники
+    </h1>
+    <p class="text">
+      Наши решения подходят для различных сфер применения — от
+      дорожно-строительных работ (<b>экскаваторы, бульдозеры, фронтальные
+      погрузчики, асфальтоукладчики, катки, грейдеры</b>) до сельскохозяйственной
+      деятельности (<b>тракторы, комбайны, косилки</b>). Независимо от масштаба ваших
+      задач, мы готовы предоставить качественные запчасти, чтобы обеспечить
+      бесперебойную работу вашей спецтехники.
+    </p>
+  </div>
 </div>
 
 <Footer />
 <ScrollToTop />
-
 
 <style>
   @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
@@ -300,7 +309,6 @@
     padding-bottom: 80vh;
   }
 
-
   .burger-menu a:hover {
     color: red;
   }
@@ -315,7 +323,7 @@
     z-index: -1;
   }
 
-   .container {
+  .container {
     height: 24px;
     text-align: center;
     padding: 35% 0% 0% 0%;
@@ -421,8 +429,6 @@
     height: 25px;
   }
 
-  
-
   .menufull {
     gap: 30px;
     list-style: none;
@@ -508,7 +514,7 @@
     text-decoration: none;
   }
 
-    @media only screen and (max-width: 1024px) {
+  @media only screen and (max-width: 1024px) {
     .text {
       font-size: 14px;
     }

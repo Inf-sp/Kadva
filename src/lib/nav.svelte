@@ -126,6 +126,7 @@
 
   <nav class="burger-menu" class:open={isBurgerMenuOpen}>
     <ul>
+      <li><a href="/">ГЛАВНАЯ</a></li>
       <li><a href="/shop">КАТАЛОГ</a></li>
       <li><a href="/service">СЕРВИС</a></li>
       <li><a href="/contact">КОНТАКТЫ</a></li>
