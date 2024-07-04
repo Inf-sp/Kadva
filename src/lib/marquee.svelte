@@ -10,6 +10,8 @@
   import brand9 from "../images/brands/9.svg";
   import brand10 from "../images/brands/10.svg";
   import brand11 from "../images/brands/11.svg";
+  import brand12 from "../images/brands/12.svg";
+
 
   const logos = [
     { src: brand1, alt: 'Brand 1' },
@@ -23,6 +25,7 @@
     { src: brand9, alt: 'Brand 9' },
     { src: brand10, alt: 'Brand 10' },
     { src: brand11, alt: 'Brand 11' },
+    { src: brand12, alt: 'Brand 12' },
   ];
 </script>
 
