@@ -61,7 +61,7 @@
   .logo-scroll-content {
     display: flex;
     position: absolute;
-    animation: scroll 30s linear infinite;
+    animation: scroll 20s linear infinite;
       }
 
   .logo-item {

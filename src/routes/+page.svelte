@@ -185,19 +185,24 @@
     и удовлетворённость
     <b>Заказчиков</b> наши приоритеты.
   </p>
+  <br>
 
   <div class="brands">
     <h1 class="title">Мы поставщики запчастей, фильтров и масел</h1>
+    <br>
+
     <Marquee />
     <p class="text">
       Широкий выбор <b>оригинальных</b> и <b>аналоговых</b> запасных запчастей, консультация
       и помощь в подборе, гарантия качества на всю продаваемую продукцию.
     </p>
   </div>
-
+<br>
   <div class="brands">
     <h1 class="title">Качественные решения для безупречной работы вашей спецтехники
     </h1>
+    <br>
+
     <p class="text">
       Наши решения подходят для различных сфер применения — от
       дорожно-строительных работ (<b>экскаваторы, бульдозеры, фронтальные
@@ -465,7 +470,7 @@
 
   .title {
     color: black;
-    font-size: 20px;
+    font-size: 24px;
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     text-align: center;
@@ -473,7 +478,7 @@
 
   .textred {
     color: rgb(255, 0, 0);
-    font-size: 20px;
+    font-size: 24px;
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     word-wrap: break-word;
@@ -567,7 +572,7 @@
     }
 
     .title {
-      font-size: 18px;
+      font-size: 20px;
     }
 
     .text {

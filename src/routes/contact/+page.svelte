@@ -1,12 +1,14 @@
 <script>
   import Nav from "../../lib/nav.svelte";
   import Footer from "../../lib/footer.svelte";
-  import worker from "../../images/worker.png";
+  import worker1 from "../../images/worker1.png";
+  import worker2 from "../../images/worker2.png";
+  import worker3 from "../../images/worker3.png";
+  import worker4 from "../../images/worker4.png";
   import telegram from "../../images/telegram.svg";
   import whatsapp from "../../images/whatsapp.svg";
   import viber from "../../images/viber.svg";
   import ScrollToTop from "../../lib/scrolltotop.svelte";
-
 </script>
 
 <Nav />
@@ -28,8 +30,9 @@
   <div class="worker">
     <div class="workerbox">
       <div class="workerblock">
-        <img src={worker} alt="worker" class="worker" />
-        <p class="textFon1">ИВАНОВ ИВАН</p>
+        <img src={worker1} alt="worker" class="worker" />
+        <br />
+        <p class="textFon1">ФËДОР РЫЖКОВ</p>
         <p class="textFon2">Руководитель отдела продаж</p>
         <div class="contact-icons">
           <img src={whatsapp} alt="whatsapp" class="whatsapp" />
@@ -38,20 +41,11 @@
       </div>
 
       <div class="workerblock">
-        <img src={worker} alt="worker" class="worker" />
-        <p class="textFon1">ИВАНОВ ИВАН</p>
-        <p class="textFon2">Руководитель отдела продаж</p>
-        <div class="contact-icons">
-          <img src={whatsapp} alt="whatsapp" class="whatsapp" />
-          <img src={telegram} alt="telegram" class="telegram" />
-          <img src={viber} alt="viber" class="viber" />
-        </div>
-      </div>
+        <img src={worker2} alt="worker" class="worker" />
+        <br />
 
-      <div class="workerblock">
-        <img src={worker} alt="worker" class="worker" />
-        <p class="textFon1">ИВАНОВ ИВАН</p>
-        <p class="textFon2">Руководитель отдела продаж</p>
+        <p class="textFon1">АЛЕКСАНДР ИВАНОВ</p>
+        <p class="textFon2">Заместитель руководителя отдела продаж</p>
         <div class="contact-icons">
           <img src={whatsapp} alt="whatsapp" class="whatsapp" />
           <img src={telegram} alt="telegram" class="telegram" />
@@ -60,9 +54,23 @@
       </div>
 
       <div class="workerblock">
-        <img src={worker} alt="worker" class="worker" />
-        <p class="textFon1">ИВАНОВ ИВАН</p>
-        <p class="textFon2">Руководитель отдела продаж</p>
+        <img src={worker3} alt="worker" class="worker" />
+        <br />
+
+        <p class="textFon1">АЛЕКСЕЙ ХРОМОВ</p>
+        <p class="textFon2">Руководитель сервисного центра</p>
+        <div class="contact-icons">
+          <img src={whatsapp} alt="whatsapp" class="whatsapp" />
+          <img src={telegram} alt="telegram" class="telegram" />
+          <img src={viber} alt="viber" class="viber" />
+        </div>
+      </div>
+
+      <div class="workerblock">
+        <img src={worker4} alt="worker" class="worker" />
+        <br />
+        <p class="textFon1">ЛЮДМИЛА КУЛИКОВА</p>
+        <p class="textFon2">Руководитель отдела закупок</p>
         <div class="contact-icons">
           <img src={whatsapp} alt="whatsapp" class="whatsapp" />
           <img src={telegram} alt="telegram" class="telegram" />
@@ -71,12 +79,13 @@
       <br />
     </div>
     <p class="text">
-      Время работы: Пн-Пт — с 9:00 до 18:00, Сб и Вс — выходной
-    </p>
-    <br />
-    <p class="text">
-      443056, Самарская область, г Самара, Подшипниковая ул, влд. 8 стр. 2, офис
-      215
+      <b>Время работы:</b> Пн-Пт с 9:00 до 18:00, Сб и Вс  (выходной)
+<br>      <br>
+      <b>Телефон:</b> 8 800 770-00-59 (бесплатно для звонков по РФ)
+      <br>      <br>
+
+      <b>Адрес:</b> 443056, Самарская область, г Самара, Подшипниковая ул, влд. 8 стр. 2,
+      офис 215
     </p>
     <br />
   </div>
@@ -84,7 +93,6 @@
 
 <Footer />
 <ScrollToTop />
-
 
 <style>
   @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
@@ -115,13 +123,17 @@
     padding: 2% 6% 0 6%;
   }
 
+  .worker img {
+    max-width: 150px;
+  }
+
   .workerbox {
     display: flex;
     justify-content: center;
   }
 
   .workerblock {
-    padding: 10px 20px 20px 20px;
+    padding: 10px 40px 20px 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -153,7 +165,7 @@
 
   .textFon1 {
     color: black;
-    font-size: 14px;
+    font-size: 16px;
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     word-wrap: break-word;
