@@ -32,8 +32,10 @@
       <div class="workerblock">
         <img src={worker1} alt="worker" class="worker" />
         <br />
-        <p class="textFon1">ФËДОР РЫЖКОВ</p>
-        <p class="textFon2">Руководитель отдела продаж</p>
+        <p class="textFon1">ВЛАДИСЛАВ ШИМКО</p>
+        <p class="textFon2">Руководитель отдела <br />продаж запасных частей</p><br>
+        <p class="text">K2specteh@yandex.ru</p>
+        <p class="text">+7 996 341-79-25</p>
         <div class="contact-icons">
           <img src={whatsapp} alt="whatsapp" class="whatsapp" />
           <img src={telegram} alt="telegram" class="telegram" />
@@ -44,8 +46,10 @@
         <img src={worker2} alt="worker" class="worker" />
         <br />
 
-        <p class="textFon1">АЛЕКСАНДР ИВАНОВ</p>
-        <p class="textFon2">Заместитель руководителя отдела продаж</p>
+        <p class="textFon1">АНТОН ШУЛЬГИН</p>
+        <p class="textFon2">Руководитель отдела <br />продаж запасных частей</p><br>
+        <p class="text">info@oookst.com</p>
+        <p class="text">+7 917 811-02-11</p>
         <div class="contact-icons">
           <img src={whatsapp} alt="whatsapp" class="whatsapp" />
           <img src={telegram} alt="telegram" class="telegram" />
@@ -57,8 +61,10 @@
         <img src={worker3} alt="worker" class="worker" />
         <br />
 
-        <p class="textFon1">АЛЕКСЕЙ ХРОМОВ</p>
-        <p class="textFon2">Руководитель сервисного центра</p>
+        <p class="textFon1">СЕРГЕЙ ИНЧАКОВ</p>
+        <p class="textFon2">Руководитель отдела <br />продаж запасных частей</p><br>
+        <p class="text">service@oookst.com</p>
+        <p class="text">+7 917 811-00-59</p>
         <div class="contact-icons">
           <img src={whatsapp} alt="whatsapp" class="whatsapp" />
           <img src={telegram} alt="telegram" class="telegram" />
@@ -69,8 +75,10 @@
       <div class="workerblock">
         <img src={worker4} alt="worker" class="worker" />
         <br />
-        <p class="textFon1">ЛЮДМИЛА КУЛИКОВА</p>
-        <p class="textFon2">Руководитель отдела закупок</p>
+        <p class="textFon1">ДЕНИС МОЛОСТОВ</p>
+        <p class="textFon2">Специалист отдела <br />продаж запасных частей</p><br>
+        <p class="text">parts@oookst.com</p>
+        <p class="text">+7 917 811-00-90</p>
         <div class="contact-icons">
           <img src={whatsapp} alt="whatsapp" class="whatsapp" />
           <img src={telegram} alt="telegram" class="telegram" />
@@ -80,9 +88,9 @@
     </div>
     <p class="text">
       <b>Время работы:</b> Пн-Пт с 9:00 до 18:00, Сб и Вс  (выходной)
-<br>      <br>
-      <b>Телефон:</b> 8 800 770-00-59 (бесплатно для звонков по РФ)
-      <br>      <br>
+      <br /> <br />
+      <b>Общий телефон:</b> 8 800 770-00-59 (бесплатно для звонков по РФ)
+      <br /> <br />
 
       <b>Адрес:</b> 443056, Самарская область, г Самара, Подшипниковая ул, влд. 8 стр. 2,
       офис 215

@@ -20,9 +20,10 @@
   <br />
   <div class="parent-container">
     <div class="repair1">
-      <p class="titlewhite">Ремонт ТНВД и форсунок дизельных двигателей</p>
+      <!-- <p class="titlewhite">Ремонт ТНВД и форсунок дизельных двигателей</p> -->
     </div>
     <div class="block">
+      <p class="textblack">Ремонт ТНВД и форсунок дизельных двигателей</p>
       <p class="text">
         Топливная аппаратура является «сердцем двигателя». От её работы зависят
         мощность, скорость и экономичность автомобиля, трактора или комбайна.
@@ -37,6 +38,8 @@
 
   <div class="parent-container-inv">
     <div class="block">
+      <p class="textblack">Комплексное техническое обслуживание и ремонт</p>
+
       <p class="text">
         Мы предлагаем профессиональное техническое обслуживание и ремонт вашего
         оборудования. Наши квалифицированные специалисты с богатым опытом готовы
@@ -52,17 +55,20 @@
       </p>
     </div>
     <div class="repair2">
-      <p class="titlewhite">Комплексное техническое обслуживание и ремонт</p>
+      <!-- <p class="titlewhite">Комплексное техническое обслуживание и ремонт</p> -->
     </div>
   </div>
   <br />
   <div class="parent-container">
     <div class="repair3">
-      <p class="titlewhite">
+      <!-- <p class="titlewhite">
         Запасные части: от болтов и гаек до крупных узлов и агрегатов
-      </p>
+      </p> -->
     </div>
     <div class="block">
+      <p class="textblack">
+        Запасные части: от болтов и гаек до крупных узлов и агрегатов
+      </p>
       <p class="text">
         ООО «КАДВА СПЕЦТЕХ» является современным и динамично развивающимся
         производителем сменных деталей для всех типов дорожно-строительной,
@@ -85,6 +91,8 @@
 
   <div class="parent-container-inv">
     <div class="block">
+      <p class="textblack">Навесное оборудование</p>
+
       <p class="text">
         Навесное оборудование предназначено для удовлетворения специфических
         требований <b>Заказчика</b>. Оно значительно повышает производительность
@@ -95,7 +103,7 @@
       </p>
     </div>
     <div class="repair4">
-      <p class="titlewhite">Навесное оборудование</p>
+      <!-- <p class="titlewhite">Навесное оборудование</p> -->
     </div>
   </div>
 
@@ -153,7 +161,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    width: 70%;
+    width: 50%;
   }
 
   .repair4 {
@@ -167,7 +175,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    width: 80%;
+    width: 25%;
   }
 
   .parent-container {
@@ -204,8 +212,16 @@
     text-align: center;
   }
 
+  .textblack {
+    color: black;
+    font-size: 22px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    text-align: center;
+  }
+
   .block {
-    display: flex;
+    /* display: flex; */
     width: 80%;
     justify-content: center;
   }
@@ -230,7 +246,8 @@
     .repair2,
     .repair3,
     .repair4 {
-      width: 90%;
+      height: 150px;
+      width: 100%;
     }
 
     .parent-container {
