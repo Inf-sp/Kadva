@@ -175,7 +175,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    width: 25%;
+    width: 15%;
   }
 
   .parent-container {
@@ -246,7 +246,7 @@
     .repair2,
     .repair3,
     .repair4 {
-      height: 150px;
+      height: 200px;
       width: 100%;
     }
 
