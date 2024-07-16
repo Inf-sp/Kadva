@@ -98,6 +98,7 @@
     window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
   }
 </script>
+<title>ООО «КСТ»</title>
 
 <div class="main-desktop">
   <div class="header" bind:this={header}>
