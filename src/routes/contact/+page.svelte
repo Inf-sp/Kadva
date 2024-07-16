@@ -3,11 +3,6 @@
   import Footer from "../../lib/footer.svelte";
   import worker1 from "../../images/worker1.png";
   import worker2 from "../../images/worker2.png";
-  import worker3 from "../../images/worker3.png";
-  import worker4 from "../../images/worker4.png";
-  import telegram from "../../images/telegram.svg";
-  import whatsapp from "../../images/whatsapp.svg";
-  import viber from "../../images/viber.svg";
   import ScrollToTop from "../../lib/scrolltotop.svelte";
 </script>
 
@@ -15,87 +10,73 @@
 
 <div class="main">
   <p class="textbig">КОНТАКТЫ</p>
-  <!-- <p class="text">
-    <b>ООО «КАДВА СПЕЦТЕХ» </b> - это гарантия надёжности и долгой службы вашей
-    спецтехники. Наша компания предоставляет <b>заказчикам</b> возможность легко
-    и удобно приобрести необходимые запчасти. Мы предлагаем конкурентоспособные цены
-    и оперативную доставку по всей России. Наша команда экспертов всегда готова помочь
-    вам с выбором подходящих деталей.
-  </p> -->
 
-  <h1 class="text">
-    По интересующим вопросам вы можете обратиться к нашим сотрудникам:
-  </h1>
+  <p class="text">
+    <b>Центральный офис: <br /> </b> 443056, Самарская область, г Самара,
+    Подшипниковая ул, влд. 8 стр. 2, офис 215
+    <br />
+
+8 800 770-00-59 (бесплатно для звонков по РФ)
+    <br />
+info@oookst.com <br />
+
+Пн-Пт с 9:00 до 18:00, Сб и Вс  (выходной)
+  </p>
 
   <div class="worker">
     <div class="workerbox">
       <div class="workerblock">
         <img src={worker1} alt="worker" class="worker" />
-        <br />
-        <p class="textFon1">ВЛАДИСЛАВ ШИМКО</p>
-        <p class="textFon2">Руководитель отдела <br />продаж запасных частей</p><br>
-        <p class="text">K2specteh@yandex.ru</p>
-        <p class="text">+7 996 341-79-25</p>
-        <div class="contact-icons">
-          <img src={whatsapp} alt="whatsapp" class="whatsapp" />
-          <img src={telegram} alt="telegram" class="telegram" />
-        </div>
+        <p class="text">
+          <b>Отдел <br /> запасных частей</b>
+          <br /> <br />
+          parts@oookst.com
+          <br /> <br />
+
+          +7 996 341-79-25<br /> +7 917 811-00-90
+        </p>
       </div>
 
       <div class="workerblock">
         <img src={worker2} alt="worker" class="worker" />
-        <br />
+        <p class="text">
+          <b>Отдел <br /> сервисного обслуживания</b>
+          <br /> <br />
 
-        <p class="textFon1">АНТОН ШУЛЬГИН</p>
-        <p class="textFon2">Руководитель отдела <br />продаж запасных частей</p><br>
-        <p class="text">info@oookst.com</p>
-        <p class="text">+7 917 811-02-11</p>
-        <div class="contact-icons">
-          <img src={whatsapp} alt="whatsapp" class="whatsapp" />
-          <img src={telegram} alt="telegram" class="telegram" />
-          <img src={viber} alt="viber" class="viber" />
-        </div>
+          service@oookst.com
+          <br /> <br />
+
+          +7 937 307-47-85 <br /> +7 917 811-02-11
+        </p>
       </div>
-
-      <div class="workerblock">
-        <img src={worker3} alt="worker" class="worker" />
-        <br />
-
-        <p class="textFon1">СЕРГЕЙ ИНЧАКОВ</p>
-        <p class="textFon2">Руководитель отдела <br />продаж запасных частей</p><br>
-        <p class="text">service@oookst.com</p>
-        <p class="text">+7 917 811-00-59</p>
-        <div class="contact-icons">
-          <img src={whatsapp} alt="whatsapp" class="whatsapp" />
-          <img src={telegram} alt="telegram" class="telegram" />
-          <img src={viber} alt="viber" class="viber" />
-        </div>
-      </div>
-
-      <div class="workerblock">
-        <img src={worker4} alt="worker" class="worker" />
-        <br />
-        <p class="textFon1">ДЕНИС МОЛОСТОВ</p>
-        <p class="textFon2">Специалист отдела <br />продаж запасных частей</p><br>
-        <p class="text">parts@oookst.com</p>
-        <p class="text">+7 917 811-00-90</p>
-        <div class="contact-icons">
-          <img src={whatsapp} alt="whatsapp" class="whatsapp" />
-          <img src={telegram} alt="telegram" class="telegram" />
-        </div>
-      </div>
-      <br />
     </div>
-    <p class="text">
-      <b>Время работы:</b> Пн-Пт с 9:00 до 18:00, Сб и Вс  (выходной)
-      <br /> <br />
-      <b>Общий телефон:</b> 8 800 770-00-59 (бесплатно для звонков по РФ)
-      <br /> <br />
 
-      <b>Адрес:</b> 443056, Самарская область, г Самара, Подшипниковая ул, влд. 8 стр. 2,
-      офис 215
+    <p class="text">
+      
+      <b>Реквизиты: </b><br /> 
+ ООО «КСТ» <br />
+  
+      Юридический адрес: 443056, Самарская область г. Самара, ул. Подшипниковая,
+      д. 8, стр. 2, оф. 215 <br />
+  
+      Почтовый адрес: 443056, Самарская область г. Самара, ул. Подшипниковая, д.
+      8, стр. 2, оф. 215 <br />
+  
+      ИНН: 6316280059 <br />
+  
+      КПП: 631601001 <br />
+  
+      ОГРН: 1226300030285 <br />
+  
+      Банк: ФИЛИАЛ "НИЖЕГОРОДСКИЙ" АО "АЛЬФА-БАНК" <br />
+  
+      Расчетный счет: 40702810029180014704 <br />
+  
+      Корреспондентский счет: 30101810200000000824 <br />
+  
+      БИК: 042202824
     </p>
-    <br />
+   
   </div>
 </div>
 
@@ -118,7 +99,7 @@
     font-weight: 300;
     word-wrap: break-word;
     line-height: 1.5;
-    text-align: center;
+    text-align: left;
   }
 
   .textbig {
@@ -128,7 +109,7 @@
   .worker {
     display: flex;
     flex-direction: column;
-    padding: 2% 6% 0 6%;
+    /* padding: 2% 6% 0 6%; */
   }
 
   .worker img {
@@ -137,69 +118,31 @@
 
   .workerbox {
     display: flex;
-    justify-content: center;
+    justify-content: left;
   }
 
   .workerblock {
-    padding: 10px 40px 20px 20px;
+    padding: 10px 60px 20px 0px;
     display: flex;
     flex-direction: column;
     align-items: center;
   }
 
-  .contact-icons {
-    display: flex;
-    justify-content: center;
-    gap: 20%;
-    margin-top: 5%;
-  }
-
-  .contact-icons img {
-    max-height: 30px;
-  }
-  .telegram {
-    max-height: 30px;
-  }
-
-  .viber {
-    max-height: 30px;
-    max-height: 30px;
-  }
-
-  .whatsapp {
-    max-width: 30px;
-    max-height: 30px;
-  }
-
-  .textFon1 {
-    color: black;
-    font-size: 16px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    word-wrap: break-word;
-    text-align: center;
-    margin-top: 3%;
-    margin-bottom: 1%;
-  }
-
-  .textFon2 {
-    color: gray;
-    font-size: 14px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
-    text-align: center;
-    margin: 0%;
-  }
-
   @media only screen and (max-width: 1024px) {
     .workerbox {
       flex-wrap: wrap;
+      justify-content: center;
+      
     }
+
+    .workerblock {
+    padding: 10px 0px 20px 0px;
+  }
 
     .text {
       margin-top: 0%;
       font-size: 14px;
+      text-align: center;
     }
 
     .textbig {
