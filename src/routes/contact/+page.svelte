@@ -15,8 +15,7 @@
 <div class="main">
   <p class="textbig">КОНТАКТЫ</p>
 
-  <p class="text">
-    <b>Центральный офис ООО «КАДВА СПЕЦТЕХ»: <br /> </b> 443056, Самарская область, г Самара,
+  <p class="text">    <b>Адрес офиса ООО «КАДВА СПЕЦТЕХ»: <br /> </b> 443056, Самарская область, г Самара,
     Подшипниковая ул, влд. 8 стр. 2, офис 215
     <br />
 
@@ -27,24 +26,24 @@ info@oookst.com <br />
 Пн-Пт с 9:00 до 18:00, Сб и Вс  (выходной)
   </p>
 
-  <div class="worker">
     <div class="workerbox">
       <div class="workerblock">
         <img src={worker1} alt="worker" class="worker" />
         <p class="text">
-          <b>Отдел <br /> запасных частей</b>
+          <b>Отдел <br /> запасных <br />частей</b>
           <br /> <br />
           parts@oookst.com
           <br /> <br />
 
           +7 996 341-79-25<br /> +7 917 811-00-90
         </p>
+        
       </div>
 
       <div class="workerblock">
         <img src={worker2} alt="worker" class="worker" />
         <p class="text">
-          <b>Отдел <br /> сервисного обслуживания</b>
+          <b>Отдел <br /> сервисного <br />обслуживания</b>
           <br /> <br />
 
           service@oookst.com
@@ -80,8 +79,8 @@ info@oookst.com <br />
   
       БИК: 042202824
     </p>
-   
-  </div>
+    <br />
+ 
 </div>
 
 <Footer />
@@ -111,13 +110,8 @@ info@oookst.com <br />
   }
 
   .worker {
-    display: flex;
-    flex-direction: column;
-    /* padding: 2% 6% 0 6%; */
-  }
-
-  .worker img {
-    max-width: 150px;
+    max-width: 100px;
+    align-items: left;
   }
 
   .workerbox {
@@ -129,18 +123,17 @@ info@oookst.com <br />
     padding: 10px 60px 20px 0px;
     display: flex;
     flex-direction: column;
-    align-items: center;
   }
 
   @media only screen and (max-width: 1024px) {
     .workerbox {
-      flex-wrap: wrap;
-      justify-content: center;
-      
+      display: block;
     }
 
     .workerblock {
     padding: 10px 0px 20px 0px;
+    display: block;
+
   }
 
     .text {
@@ -149,7 +142,7 @@ info@oookst.com <br />
       text-align: center;
     }
 
-    .textbig {
+     .textbig {
       margin-top: 0%;
       font-size: 18px;
       color: black;
