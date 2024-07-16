@@ -7,7 +7,7 @@
 
 <svelte:head>
 <title>Сервис - ООО «КАДВА СПЕЦТЕХ»</title>
-<link rel="icon" href="/favicon.ico" />
+<link rel="icon" href="/favicon.png" />
 </svelte:head>
 
 <Nav />
