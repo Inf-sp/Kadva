@@ -4,8 +4,11 @@
   import ScrollToTop from "../../lib/scrolltotop.svelte";
 
 </script>
-<title>Сервис - ООО «КАДВА СПЕЦТЕХ»</title>
 
+<svelte:head>
+<title>Сервис - ООО «КАДВА СПЕЦТЕХ»</title>
+<link rel="icon" href="/favicon.ico" />
+</svelte:head>
 <Nav />
 
 <div class="main">

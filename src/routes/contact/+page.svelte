@@ -5,7 +5,11 @@
   import worker2 from "../../images/worker2.png";
   import ScrollToTop from "../../lib/scrolltotop.svelte";
 </script>
+
+<svelte:head>
 <title>Контакты - ООО «КАДВА СПЕЦТЕХ»</title>
+<link rel="icon" href="/favicon.png" />
+</svelte:head>
 
 <Nav />
 
