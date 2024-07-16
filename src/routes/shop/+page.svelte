@@ -25,7 +25,6 @@
 
 <svelte:head>
 <title>Каталог - ООО «КАДВА СПЕЦТЕХ»</title>
-<link rel="icon" href="/favicon.png" />
 </svelte:head>
 
 <Nav />
