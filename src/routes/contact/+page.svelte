@@ -5,7 +5,7 @@
   import worker2 from "../../images/worker2.png";
   import ScrollToTop from "../../lib/scrolltotop.svelte";
 </script>
-<title>Контакты - ООО «КСТ»</title>
+<title>Контакты - ООО «КАДВА СПЕЦТЕХ»</title>
 
 <Nav />
 

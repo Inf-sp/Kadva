@@ -4,7 +4,7 @@
   import ScrollToTop from "../../lib/scrolltotop.svelte";
 
 </script>
-<title>Сервис - ООО «КСТ»</title>
+<title>Сервис - ООО «КАДВА СПЕЦТЕХ»</title>
 
 <Nav />
 
