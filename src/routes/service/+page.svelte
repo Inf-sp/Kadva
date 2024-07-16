@@ -233,7 +233,6 @@
   @media only screen and (max-width: 1024px) {
     .text {
       margin-top: 0%;
-
       font-size: 14px;
     }
 
@@ -265,7 +264,7 @@
       color: black;
       font-family: "Montserrat", sans-serif;
       font-weight: 600;
-      text-align: center;
+      text-align: left;
       display: block;
     }
 

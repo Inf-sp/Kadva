@@ -181,13 +181,7 @@
   .submit-button {
     width: 100%;
     height: 36px;
-    background: linear-gradient(
-      90deg,
-      #e62a33 0%,
-      #e41616 58%,
-      #c12127 85%,
-      #aa2022 100%
-    );
+    background: red;
     border: none;
     border-radius: 11px;
     color: white;

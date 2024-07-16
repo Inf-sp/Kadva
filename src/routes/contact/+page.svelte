@@ -19,23 +19,22 @@
     Подшипниковая ул, влд. 8 стр. 2, офис 215
     <br />
 
-8 800 770-00-59 (бесплатно для звонков по РФ)
+Телефон: <a href="tel:+78007700059" class="text">8 800 770-00-59</a> (бесплатно для звонков по РФ)
     <br />
-info@oookst.com <br />
+Электронная почта: <a href="mailto:info@oookst.com" class="text">info@oookst.com</a> <br />
 
-Пн-Пт с 9:00 до 18:00, Сб и Вс  (выходной)
+Режим работы: Пн-Пт с 9:00 до 18:00, Сб и Вс  (выходной)
   </p>
 
     <div class="workerbox">
       <div class="workerblock">
         <img src={worker1} alt="worker" class="worker" />
         <p class="text">
-          <b>Отдел <br /> запасных <br />частей</b>
-          <br /> <br />
-          parts@oookst.com
-          <br /> <br />
-
-          +7 996 341-79-25<br /> +7 917 811-00-90
+          <b>Отдел запасных частей</b>
+          <br /> 
+          Электронная почта: <a href="mailto:parts@oookst.com" class="text">parts@oookst.com</a>
+          <br /> 
+          Телефон: <a href="tel:+79963417925" class="text">+7 996 341-79-25</a>, <a href="tel:+79178110090" class="text">+7 917 811-00-90</a>
         </p>
         
       </div>
@@ -43,13 +42,11 @@ info@oookst.com <br />
       <div class="workerblock">
         <img src={worker2} alt="worker" class="worker" />
         <p class="text">
-          <b>Отдел <br /> сервисного <br />обслуживания</b>
-          <br /> <br />
-
-          service@oookst.com
-          <br /> <br />
-
-          +7 937 307-47-85 <br /> +7 917 811-02-11
+          <b>Отдел сервисного обслуживания</b>
+          <br /> 
+          Электронная почта: <a href="mailto:service@oookst.com" class="text">service@oookst.com</a>
+                    <br /> 
+                    Телефон: <a href="tel:+79373074785" class="text">+7 937 307-47-85</a>, <a href="tel:+79178110211" class="text">+7 917 811-02-11</a>
         </p>
       </div>
     </div>
@@ -91,7 +88,7 @@ info@oookst.com <br />
 
   .main {
     padding: 1% 4%;
-    text-align: center;
+    text-align: left;
     padding-top: 95px;
   }
 
@@ -139,7 +136,7 @@ info@oookst.com <br />
     .text {
       margin-top: 0%;
       font-size: 14px;
-      text-align: center;
+      text-align: justify;
     }
 
      .textbig {
@@ -148,7 +145,7 @@ info@oookst.com <br />
       color: black;
       font-family: "Montserrat", sans-serif;
       font-weight: 600;
-      text-align: center;
+      text-align: left;
       display: block;
     }
   }
