@@ -100,7 +100,7 @@
 </script>
 
 <svelte:head>
-<title>ООО «КСТ»</title>
+<title>ООО «КАДВА СПЕЦТЕХ»</title>
 <link rel="icon" href="/favicon.ico" />
 </svelte:head>
 
