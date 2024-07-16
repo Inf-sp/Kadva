@@ -99,7 +99,10 @@
   }
 </script>
 
+<svelte:head>
 <title>ООО «КСТ»</title>
+<link rel="icon" href="/favicon.ico" />
+</svelte:head>
 
 <div class="main-desktop">
   <div class="header" bind:this={header}>
