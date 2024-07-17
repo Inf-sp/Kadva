@@ -9,12 +9,13 @@
   let filteredData = [];
   let visibleData = [];
   let isMobile = false;
+  let totalItemsFound = 0;  // New variable to store the total count
   const desktopInitialLoadCount = 16;
   const mobileInitialLoadCount = 8;
   const desktopLoadMoreCount = 16;
   const mobileLoadMoreCount = 8;
 
-  const headers = ["Артикул", "Производитель", "Код", "Единица", "Цена", "Наличие"];
+  const headers = ["Артикул", "Производитель", "Код", "Единица", "Цена (₽)", "Наличие"];
 
   $: {
     filterData(searchQuery);
@@ -32,6 +33,7 @@
         )
       );
     }
+    totalItemsFound = filteredData.length;  // Update the total count
     updateVisibleData();
   }
 
@@ -85,6 +87,8 @@
         placeholder="Поиск..."
         bind:value={searchQuery}
       />
+      
+      <p class="total-count">Всего позиций найдено: {totalItemsFound}</p>
 
       <table>
         <thead class="desktop-header">
@@ -167,6 +171,8 @@
 
   .zero-availability {
     color: red;
+    text-decoration: line-through;
+
   }
 
   input {
@@ -177,13 +183,27 @@
   }
 
   .search-input {
-    margin-bottom: 20px;
+    margin-bottom: 10px;
     padding: 10px;
     width: 100%;
     box-sizing: border-box;
     border: 1px solid #ddd;
     border-radius: 4px;
     font-size: 16px;
+    outline: none; /* Убираем стандартную обводку */
+    transition: border-color 0.3s, box-shadow 0.3s; /* Добавляем плавный переход */
+  }
+
+  .search-input:focus {
+    border-color: red; /* Изменяем цвет границы на красный при фокусе */
+    /* box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.2); Добавляем красную тень для эффекта свечения */
+  }
+
+  .total-count {
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
   }
 
   .load-more-button {
@@ -217,7 +237,7 @@
 
     .textbig {
       margin-top: 0%;
-      font-size: 20px;
+      font-size: 26px;
       color: black;
       font-family: "Montserrat", sans-serif;
       font-weight: 600;

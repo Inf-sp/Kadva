@@ -141,7 +141,7 @@
 
      .textbig {
       margin-top: 0%;
-      font-size: 18px;
+      font-size: 26px;
       color: black;
       font-family: "Montserrat", sans-serif;
       font-weight: 600;

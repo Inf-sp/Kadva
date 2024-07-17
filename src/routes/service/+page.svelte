@@ -21,10 +21,12 @@
     специалистов и современное оснащение гарантируют высокое качество
     выполняемых работ по ремонту и обслуживанию Вашей спецтехники.
   </p>
+
   <br />
+  <br />
+
   <div class="parent-container">
     <div class="repair1">
-      <!-- <p class="titlewhite">Ремонт ТНВД и форсунок дизельных двигателей</p> -->
     </div>
     <div class="block">
       <p class="textblack">Ремонт ТНВД и форсунок дизельных двигателей</p>
@@ -39,10 +41,11 @@
   </div>
 
   <br />
+  <br />
 
   <div class="parent-container-inv">
     <div class="block">
-      <p class="textblack">Комплексное техническое обслуживание и ремонт</p>
+      <p class="textblack-right">Комплексное техническое обслуживание и ремонт</p>
 
       <p class="text">
         Мы предлагаем профессиональное техническое обслуживание и ремонт вашего
@@ -58,17 +61,17 @@
         что обеспечивает оперативность и высокое качество обслуживания.
       </p>
     </div>
+
+    
     <div class="repair2">
-      <!-- <p class="titlewhite">Комплексное техническое обслуживание и ремонт</p> -->
     </div>
   </div>
+
   <br />
+  <br />
+
   <div class="parent-container">
-    <div class="repair3">
-      <!-- <p class="titlewhite">
-        Запасные части: от болтов и гаек до крупных узлов и агрегатов
-      </p> -->
-    </div>
+    <div class="repair3"> </div>
     <div class="block">
       <p class="textblack">
         Запасные части: от болтов и гаек до крупных узлов и агрегатов
@@ -92,10 +95,11 @@
   </div>
 
   <br />
+  <br />
 
   <div class="parent-container-inv">
     <div class="block">
-      <p class="textblack">Навесное оборудование</p>
+      <p class="textblack-right">Навесное оборудование</p>
 
       <p class="text">
         Навесное оборудование предназначено для удовлетворения специфических
@@ -106,12 +110,15 @@
         областях применения.
       </p>
     </div>
+    
     <div class="repair4">
-      <!-- <p class="titlewhite">Навесное оборудование</p> -->
     </div>
   </div>
 
 </div>
+
+<br />
+
 
 <Footer />
 <ScrollToTop />
@@ -127,7 +134,7 @@
   }
 
   .repair1 {
-    background-image: url("../../images/photo/serv1.jpeg");
+    background-image: url("../../images/photo/serv1.jpg");
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
@@ -137,11 +144,11 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    width: 70%;
+    width: 50%;
   }
 
   .repair2 {
-    background-image: url("../../images/photo/serv2.jpeg");
+    background-image: url("../../images/photo/serv2.jpg");
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
@@ -151,11 +158,11 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    width: 80%;
+    width: 50%;
   }
 
   .repair3 {
-    background-image: url("../../images/photo/serv3.jpeg");
+    background-image: url("../../images/photo/serv3.jpg");
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
@@ -165,11 +172,11 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    width: 70%;
+    width: 50%;
   }
 
   .repair4 {
-    background-image: url("../../images/photo/serv4.jpeg");
+    background-image: url("../../images/photo/serv4.jpg");
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
@@ -179,7 +186,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    width: 80%;
+    width: 50%;
   }
 
   .parent-container {
@@ -208,20 +215,20 @@
     display: none;
   }
 
-  .titlewhite {
-    color: white;
-    font-size: 22px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    text-align: center;
-  }
-
   .textblack {
     color: black;
     font-size: 22px;
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
-    text-align: center;
+    text-align: left;
+  }
+
+  .textblack-right {
+    color: black;
+    font-size: 22px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    text-align: right;
   }
 
   .block {
@@ -236,10 +243,7 @@
       font-size: 14px;
     }
 
-    .titlewhite {
-      font-size: 18px;
-    }
-
+  
     .block {
       width: 100%;
       padding-top: 5%;
@@ -260,7 +264,7 @@
 
     .textbig {
       margin-top: 0%;
-      font-size: 18px;
+      font-size: 26px;
       color: black;
       font-family: "Montserrat", sans-serif;
       font-weight: 600;
@@ -268,6 +272,9 @@
       display: block;
     }
 
+    .textblack, .textblack-right {
+    text-align: left;
+  }
 
     .parent-container-inv {
       flex-wrap: wrap-reverse;

@@ -101,6 +101,7 @@
 
 <svelte:head>
 <title>ООО «КАДВА СПЕЦТЕХ»</title>
+<link rel="icon" type="image/png" href="/favicon.png">
 </svelte:head>
 
 <div class="main-desktop">
