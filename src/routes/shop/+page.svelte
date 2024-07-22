@@ -2,10 +2,10 @@
   import Nav from "../../lib/nav.svelte";
   import Footer from "../../lib/footer.svelte";
   import ScrollToTop from "../../lib/scrolltotop.svelte";
-  import { onMount } from 'svelte';
+  import { onMount } from "svelte";
   import data from "../../lib/test_data.json";
 
-  let searchQuery = '';
+  let searchQuery = "";
   let filteredData = [];
   let visibleData = [];
   let isMobile = false;
@@ -16,7 +16,14 @@
   const desktopLoadMoreCount = 36;
   const mobileLoadMoreCount = 8;
 
-  const headers = ["Артикул", "Производитель", "Код", "Единица", "Цена (₽)", "Наличие"];
+  const headers = [
+    "Артикул",
+    "Производитель",
+    "Код",
+    "Единица",
+    "Цена (₽)",
+    "Наличие",
+  ];
 
   $: {
     filterData(searchQuery);
@@ -24,20 +31,19 @@
   }
 
   function filterData(query) {
-    isSearching = query.trim() !== '';
+    isSearching = query.trim() !== "";
     if (!isSearching) {
       filteredData = [...data];
     } else {
       const lowerCaseQuery = query.toLowerCase();
-      filteredData = data.filter(row =>
-        row.some(cell => 
-          cell && cell.toString().toLowerCase().includes(lowerCaseQuery)
+      filteredData = data
+        .filter((row) =>
+          row.some(
+            (cell) =>
+              cell && cell.toString().toLowerCase().includes(lowerCaseQuery)
+          )
         )
-      ).map(row =>
-        row.map(cell =>
-          highlightText(cell, lowerCaseQuery)
-        )
-      );
+        .map((row) => row.map((cell) => highlightText(cell, lowerCaseQuery)));
     }
     totalItemsFound = filteredData.length;
     updateVisibleData();
@@ -45,19 +51,24 @@
 
   function highlightText(text, query) {
     if (!text || !query) return text;
-    const regex = new RegExp(`(${query})`, 'gi');
-    return text.toString().replace(regex, '<strong>$1</strong>');
+    const regex = new RegExp(`(${query})`, "gi");
+    return text.toString().replace(regex, "<strong>$1</strong>");
   }
 
   function updateVisibleData() {
-    const initialLoadCount = isMobile ? mobileInitialLoadCount : desktopInitialLoadCount;
+    const initialLoadCount = isMobile
+      ? mobileInitialLoadCount
+      : desktopInitialLoadCount;
     visibleData = filteredData.slice(0, initialLoadCount);
   }
 
   function loadMore() {
     const loadMoreCount = isMobile ? mobileLoadMoreCount : desktopLoadMoreCount;
     const currentLength = visibleData.length;
-    const newLength = Math.min(currentLength + loadMoreCount, filteredData.length);
+    const newLength = Math.min(
+      currentLength + loadMoreCount,
+      filteredData.length
+    );
     visibleData = filteredData.slice(0, newLength);
   }
 
@@ -67,30 +78,29 @@
   }
 
   onMount(() => {
-    filterData('');
+    filterData("");
     handleResize();
-    window.addEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
     return () => {
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener("resize", handleResize);
     };
   });
 </script>
 
 <svelte:head>
   <title>Каталог - ООО «КАДВА СПЕЦТЕХ»</title>
-  <meta name="theme-color" content="#000000">
-
+  <meta name="theme-color" content="#000000" />
 </svelte:head>
 
 <Nav />
 <div class="main">
   <p class="textbig">КАТАЛОГ</p>
   <p class="text">
-    Всегда в наличии большой выбор коронок, зубьев и ножей для экскаваторов
-    и погрузчиков. Эти детали изнашиваются первыми, поэтому их своевременная
-    замена важна для надёжной и безопасной работы техники.
-    У нас есть оригинальные детали с гарантией и качественные аналоги. Выбирайте
-    расходные материалы ответственно, чтобы избежать простоев.
+    Всегда в наличии большой выбор коронок, зубьев и ножей для экскаваторов и
+    погрузчиков. Эти детали изнашиваются первыми, поэтому их своевременная
+    замена важна для надёжной и безопасной работы техники. У нас есть
+    оригинальные детали с гарантией и качественные аналоги. Выбирайте расходные
+    материалы ответственно, чтобы избежать простоев.
   </p>
 
   <div class="repair">
@@ -105,7 +115,7 @@
         <label for="search">Поиск...</label>
       </div>
     </div>
-    
+
     <table>
       <thead class="desktop-header">
         <tr>
@@ -116,24 +126,23 @@
       </thead>
       <tbody>
         {#each visibleData as row}
-          <tr class:zero-availability={row[5] === '0'}>
+          <tr class:zero-availability={row[5] === "0"}>
             {#each row as cell, index}
-            <td
-          class={index === 0 ? 'fixed-width-column' : ''}
-          data-label={headers[index]}
-        >
+              <td
+                class={index === 0 ? "fixed-width-column" : ""}
+                data-label={headers[index]}
+              >
                 {@html cell}
               </td>
             {/each}
           </tr>
         {/each}
       </tbody>
-
     </table>
 
     {#if isSearching}
-    <p class="total-count">Найдено товаров в каталоге: {totalItemsFound}</p>
-  {/if}
+      <p class="total-count">Найдено товаров в каталоге: {totalItemsFound}</p>
+    {/if}
 
     {#if visibleData.length < filteredData.length}
       <button class="load-more-button" on:click={loadMore}>
@@ -142,7 +151,7 @@
     {/if}
   </div>
 </div>
-<br>
+<br />
 <Footer />
 <ScrollToTop />
 
@@ -186,7 +195,7 @@
   .search-container {
     justify-content: center;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
   }
 
   .form_wrapper {
@@ -210,7 +219,6 @@
     font-size: 16px;
     font-family: "Montserrat", sans-serif;
     font-weight: 300;
-
   }
 
   .styledInput:focus {
@@ -243,22 +251,26 @@
     border-collapse: collapse;
   }
 
-  th, td {
+  th,
+  td {
     border: 1px solid black;
     padding: 4px;
     text-align: left;
     font-size: 14px;
+    padding-left: 15px;
+
   }
 
   .fixed-width-column {
-  width: 750px; /* Фиксированная ширина столбца, можно изменить по необходимости */
-  word-wrap: break-word; /* Переносить длинные слова */
-  white-space: normal; /* Позволить перенос текста */
-}
+    width: 750px; /* Фиксированная ширина столбца, можно изменить по необходимости */
+    word-wrap: break-word; /* Переносить длинные слова */
+    white-space: normal; /* Позволить перенос текста */
+  }
 
   th {
     font-weight: 800;
     font-size: 14px;
+    
   }
 
   .zero-availability {
@@ -315,10 +327,12 @@
     }
 
     .fixed-width-column {
-    width: auto; /* Убираем фиксированную ширину для мобильной версии */
-  }
+      width: auto; /* Убираем фиксированную ширину для мобильной версии */
+    }
 
-    table, tbody, tr {
+    table,
+    tbody,
+    tr {
       display: block;
     }
 
@@ -330,10 +344,11 @@
     td {
       display: flex;
       border: none;
-      border-bottom: 1px solid black;
+      /* border-bottom: 1px solid black; */
       position: relative;
-      padding-left: 40%;
+      padding-left: 50%;
       text-align: left;
+      font-size: 14px;
     }
 
     td:last-child {
@@ -341,7 +356,7 @@
     }
 
     .repair {
-      font-size: 12px;
+      font-size: 14px;
       font-family: "Montserrat", sans-serif;
       font-weight: 300;
       word-wrap: break-word;
@@ -353,7 +368,6 @@
       position: absolute;
       left: 0;
       width: 45%;
-      padding: 4px;
       white-space: nowrap;
       font-weight: bold;
       text-align: left;
@@ -362,14 +376,16 @@
       display: flex;
       align-items: center;
       font-weight: 600;
+      font-size: 14px;
+      padding-left: 15px;
+
     }
 
-    .total-count {
-    font-size: 14px;
-  }
-  .styledInput {
-        font-size: 14px;
-  }
-
+      .total-count {
+      font-size: 14px;
+    }
+    .styledInput {
+      font-size: 14px;
+    }
   }
 </style>
