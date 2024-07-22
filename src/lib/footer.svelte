@@ -179,19 +179,34 @@
   }
 
   .submit-button {
-    width: 100%;
-    height: 36px;
-    background: red;
-    border: none;
-    border-radius: 11px;
-    color: white;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    font-size: 14px;
-    text-transform: uppercase;
-    cursor: pointer;
-    margin-top: 10px;
-  }
+      width: 100%;
+      height: 36px;
+      background: linear-gradient(270deg, #ff0000, #ff7f7f, #ff0000);
+      background-size: 600% 600%;
+      border: none;
+      border-radius: 11px;
+      color: white;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background-position 0.5s;
+      animation: gradientAnimation 5s ease infinite;
+    }
+
+    @keyframes gradientAnimation {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
 
   .textregels {
     color: gray;
