@@ -9,10 +9,11 @@
   let filteredData = [];
   let visibleData = [];
   let isMobile = false;
-  let totalItemsFound = 0;  // New variable to store the total count
-  const desktopInitialLoadCount = 16;
+  let totalItemsFound = 0;
+  let isSearching = false;
+  const desktopInitialLoadCount = 18;
   const mobileInitialLoadCount = 8;
-  const desktopLoadMoreCount = 16;
+  const desktopLoadMoreCount = 36;
   const mobileLoadMoreCount = 8;
 
   const headers = ["Артикул", "Производитель", "Код", "Единица", "Цена (₽)", "Наличие"];
@@ -23,7 +24,8 @@
   }
 
   function filterData(query) {
-    if (query.trim() === '') {
+    isSearching = query.trim() !== '';
+    if (!isSearching) {
       filteredData = [...data];
     } else {
       const lowerCaseQuery = query.toLowerCase();
@@ -31,10 +33,20 @@
         row.some(cell => 
           cell && cell.toString().toLowerCase().includes(lowerCaseQuery)
         )
+      ).map(row =>
+        row.map(cell =>
+          highlightText(cell, lowerCaseQuery)
+        )
       );
     }
-    totalItemsFound = filteredData.length;  // Update the total count
+    totalItemsFound = filteredData.length;
     updateVisibleData();
+  }
+
+  function highlightText(text, query) {
+    if (!text || !query) return text;
+    const regex = new RegExp(`(${query})`, 'gi');
+    return text.toString().replace(regex, '<strong>$1</strong>');
   }
 
   function updateVisibleData() {
@@ -66,6 +78,8 @@
 
 <svelte:head>
   <title>Каталог - ООО «КАДВА СПЕЦТЕХ»</title>
+  <meta name="theme-color" content="#000000">
+
 </svelte:head>
 
 <Nav />
@@ -80,50 +94,67 @@
   </p>
 
   <div class="repair">
-    <div>
-      <input
-        class="text search-input"
-        type="text"
-        placeholder="Поиск..."
-        bind:value={searchQuery}
-      />
-      
-      <p class="total-count">Всего позиций найдено: {totalItemsFound}</p>
-
-      <table>
-        <thead class="desktop-header">
-          <tr>
-            {#each headers as header}
-              <th>{header}</th>
+    <div class="search-container">
+      <div class="form_wrapper">
+        <input
+          class="styledInput"
+          type="text"
+          placeholder=" "
+          bind:value={searchQuery}
+        />
+        <label for="search">Поиск...</label>
+      </div>
+    </div>
+    
+    <table>
+      <thead class="desktop-header">
+        <tr>
+          {#each headers as header}
+            <th>{header}</th>
+          {/each}
+        </tr>
+      </thead>
+      <tbody>
+        {#each visibleData as row}
+          <tr class:zero-availability={row[5] === '0'}>
+            {#each row as cell, index}
+            <td
+          class={index === 0 ? 'fixed-width-column' : ''}
+          data-label={headers[index]}
+        >
+                {@html cell}
+              </td>
             {/each}
           </tr>
-        </thead>
-        <tbody>
-          {#each visibleData as row}
-            <tr class:zero-availability={row[5] === '0'}>
-              {#each row as cell, index}
-                <td data-label={headers[index]}>{cell}</td>
-              {/each}
-            </tr>
-          {/each}
-        </tbody>
-      </table>
+        {/each}
+      </tbody>
 
-      {#if visibleData.length < filteredData.length}
-        <button class="load-more-button" on:click={loadMore}>
-          Загрузить еще
-        </button>
-      {/if}
-    </div>
+    </table>
+
+    {#if isSearching}
+    <p class="total-count">Найдено товаров в каталоге: {totalItemsFound}</p>
+  {/if}
+
+    {#if visibleData.length < filteredData.length}
+      <button class="load-more-button" on:click={loadMore}>
+        Загрузить еще
+      </button>
+    {/if}
   </div>
 </div>
 <br>
 <Footer />
 <ScrollToTop />
 
-
 <style>
   @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+  }
 
   .main {
     padding: 1% 4%;
@@ -152,6 +183,61 @@
     font-size: 14px;
   }
 
+  .search-container {
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .form_wrapper {
+    height: 48px;
+    position: relative;
+  }
+
+  .styledInput {
+    width: 100%;
+    height: 100%;
+    background: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    padding: 1rem;
+    font-size: 1rem;
+    border: 1px solid #6c757d;
+    /* border-radius: 0.5rem; */
+    outline: none;
+    font-size: 16px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300;
+
+  }
+
+  .styledInput:focus {
+    border: 1.5px solid red;
+  }
+
+  label {
+    background-color: #fff;
+    color: gray;
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    padding: 0 0.25rem;
+    font-size: 1rem;
+    transition: 0.3s;
+  }
+
+  .styledInput:focus + label,
+  .styledInput:not(:placeholder-shown).styledInput:not(:focus) + label {
+    color: red;
+    top: -0.5rem;
+    left: 0.8rem;
+    z-index: 10;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
   table {
     width: 100%;
     border-collapse: collapse;
@@ -164,46 +250,27 @@
     font-size: 14px;
   }
 
+  .fixed-width-column {
+  width: 750px; /* Фиксированная ширина столбца, можно изменить по необходимости */
+  word-wrap: break-word; /* Переносить длинные слова */
+  white-space: normal; /* Позволить перенос текста */
+}
+
   th {
     font-weight: 800;
     font-size: 14px;
   }
 
   .zero-availability {
-    color: red;
+    color: gray;
     text-decoration: line-through;
-
-  }
-
-  input {
-    margin-bottom: 20px;
-    padding: 2px;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .search-input {
-    margin-bottom: 10px;
-    padding: 10px;
-    width: 100%;
-    box-sizing: border-box;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    font-size: 16px;
-    outline: none; /* Убираем стандартную обводку */
-    transition: border-color 0.3s, box-shadow 0.3s; /* Добавляем плавный переход */
-  }
-
-  .search-input:focus {
-    border-color: red; /* Изменяем цвет границы на красный при фокусе */
-    /* box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.2); Добавляем красную тень для эффекта свечения */
   }
 
   .total-count {
     margin-bottom: 20px;
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 16px;
     text-align: left;
+    color: black;
   }
 
   .load-more-button {
@@ -214,7 +281,6 @@
     cursor: pointer;
     transition: background-color 0.3s;
     height: 36px;
-
     border: none;
     border-radius: 11px;
     color: white;
@@ -222,7 +288,6 @@
     font-weight: 600;
     font-size: 14px;
     text-transform: uppercase;
-    cursor: pointer;
   }
 
   .load-more-button:hover {
@@ -248,6 +313,10 @@
     .desktop-header {
       display: none;
     }
+
+    .fixed-width-column {
+    width: auto; /* Убираем фиксированную ширину для мобильной версии */
+  }
 
     table, tbody, tr {
       display: block;
@@ -294,5 +363,13 @@
       align-items: center;
       font-weight: 600;
     }
+
+    .total-count {
+    font-size: 14px;
+  }
+  .styledInput {
+        font-size: 14px;
+  }
+
   }
 </style>
