@@ -11,10 +11,10 @@
   let isMobile = false;
   let totalItemsFound = 0;
   let isSearching = false;
-  const desktopInitialLoadCount = 18;
-  const mobileInitialLoadCount = 8;
-  const desktopLoadMoreCount = 36;
-  const mobileLoadMoreCount = 8;
+  const desktopInitialLoadCount = 24;
+  const mobileInitialLoadCount = 12;
+  const desktopLoadMoreCount = 48;
+  const mobileLoadMoreCount = 24;
 
   const headers = [
     "Артикул",
@@ -171,7 +171,7 @@
     padding-top: 95px;
   }
 
-  .text {
+  .text, .total-count {
     color: black;
     font-size: 16px;
     font-family: "Montserrat", sans-serif;
@@ -256,20 +256,20 @@
     border: 1px solid black;
     padding: 4px;
     text-align: left;
-    font-size: 14px;
     padding-left: 15px;
+    font-size: 16px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300;
+    word-wrap: break-word;
 
   }
 
   .fixed-width-column {
-    width: 750px; /* Фиксированная ширина столбца, можно изменить по необходимости */
-    word-wrap: break-word; /* Переносить длинные слова */
-    white-space: normal; /* Позволить перенос текста */
-  }
+  width: 500px;
+}
 
   th {
-    font-weight: 800;
-    font-size: 14px;
+    font-weight: 700;
     
   }
 
@@ -278,12 +278,6 @@
     text-decoration: line-through;
   }
 
-  .total-count {
-    margin-bottom: 20px;
-    font-size: 16px;
-    text-align: left;
-    color: black;
-  }
 
   .load-more-button {
     display: block;
@@ -310,6 +304,9 @@
     .text {
       margin-top: 0%;
       font-size: 14px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300;
+    word-wrap: break-word;
     }
 
     .textbig {
@@ -327,8 +324,13 @@
     }
 
     .fixed-width-column {
-      width: auto; /* Убираем фиксированную ширину для мобильной версии */
-    }
+    width: auto;
+    max-width: none;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    word-wrap: break-word;
+  }
 
     table,
     tbody,
@@ -342,17 +344,21 @@
     }
 
     td {
-      display: flex;
-      border: none;
-      /* border-bottom: 1px solid black; */
-      position: relative;
-      padding-left: 50%;
-      text-align: left;
-      font-size: 14px;
-    }
+    display: flex;
+    border: none;
+    position: relative;
+    padding-left: 50%;
+    text-align: left;
+    font-size: 14px;
+    font-family: "Montserrat", sans-serif;
+    word-wrap: break-word;
+    flex-wrap: wrap; /* Добавьте эту строку */
+  }
 
     td:last-child {
       border-bottom: none;
+      font-family: "Montserrat", sans-serif;
+      word-wrap: break-word;
     }
 
     .repair {
@@ -375,9 +381,11 @@
       bottom: 0;
       display: flex;
       align-items: center;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 14px;
       padding-left: 15px;
+    font-family: "Montserrat", sans-serif;
+    word-wrap: break-word;
 
     }
 
@@ -387,5 +395,6 @@
     .styledInput {
       font-size: 14px;
     }
+
   }
 </style>
