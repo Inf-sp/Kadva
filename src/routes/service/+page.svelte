@@ -7,6 +7,8 @@
 
 <svelte:head>
 <title>Сервис - ООО «КАДВА СПЕЦТЕХ»</title>
+<meta name="theme-color" content="#000000">
+
 </svelte:head>
 
 <Nav />

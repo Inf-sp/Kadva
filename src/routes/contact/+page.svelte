@@ -8,6 +8,8 @@
 
 <svelte:head>
 <title>Контакты - ООО «КАДВА СПЕЦТЕХ»</title>
+<meta name="theme-color" content="#000000">
+
 </svelte:head>
 
 <Nav />

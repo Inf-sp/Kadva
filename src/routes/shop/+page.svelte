@@ -78,6 +78,8 @@
 
 <svelte:head>
   <title>Каталог - ООО «КАДВА СПЕЦТЕХ»</title>
+  <meta name="theme-color" content="#000000">
+
 </svelte:head>
 
 <Nav />
@@ -116,7 +118,10 @@
         {#each visibleData as row}
           <tr class:zero-availability={row[5] === '0'}>
             {#each row as cell, index}
-              <td data-label={headers[index]}>
+            <td
+          class={index === 0 ? 'fixed-width-column' : ''}
+          data-label={headers[index]}
+        >
                 {@html cell}
               </td>
             {/each}
@@ -127,7 +132,7 @@
     </table>
 
     {#if isSearching}
-    <p class="total-count">Итого товаров найдено в каталоге: {totalItemsFound}</p>
+    <p class="total-count">Найдено товаров в каталоге: {totalItemsFound}</p>
   {/if}
 
     {#if visibleData.length < filteredData.length}
@@ -202,6 +207,10 @@
     border: 1px solid #6c757d;
     /* border-radius: 0.5rem; */
     outline: none;
+    font-size: 16px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300;
+
   }
 
   .styledInput:focus {
@@ -241,6 +250,12 @@
     font-size: 14px;
   }
 
+  .fixed-width-column {
+  width: 750px; /* Фиксированная ширина столбца, можно изменить по необходимости */
+  word-wrap: break-word; /* Переносить длинные слова */
+  white-space: normal; /* Позволить перенос текста */
+}
+
   th {
     font-weight: 800;
     font-size: 14px;
@@ -253,41 +268,27 @@
 
   .total-count {
     margin-bottom: 20px;
-    font-size: 14px;
+    font-size: 16px;
     text-align: left;
-    color: red;
+    color: black;
   }
 
   .load-more-button {
-      width: 100%;
-      height: 36px;
-      background: linear-gradient(270deg, #ff0000, #ff7f7f, #ff0000);
-      background-size: 600% 600%;
-      border: none;
-      border-radius: 11px;
-      color: white;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 600;
-      font-size: 14px;
-      text-transform: uppercase;
-      cursor: pointer;
-      margin-top: 10px;
-      transition: background-position 0.5s;
-      animation: gradientAnimation 5s ease infinite;
-    }
-
-    @keyframes gradientAnimation {
-      0% {
-        background-position: 0% 50%;
-      }
-      50% {
-        background-position: 100% 50%;
-      }
-      100% {
-        background-position: 0% 50%;
-      }
-    }
-  
+    display: block;
+    margin: 20px auto;
+    padding: 10px 20px;
+    background-color: red;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    height: 36px;
+    border: none;
+    border-radius: 11px;
+    color: white;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+  }
 
   .load-more-button:hover {
     background-color: #e9ecef;
@@ -312,6 +313,10 @@
     .desktop-header {
       display: none;
     }
+
+    .fixed-width-column {
+    width: auto; /* Убираем фиксированную ширину для мобильной версии */
+  }
 
     table, tbody, tr {
       display: block;
@@ -358,5 +363,13 @@
       align-items: center;
       font-weight: 600;
     }
+
+    .total-count {
+    font-size: 14px;
+  }
+  .styledInput {
+        font-size: 14px;
+  }
+
   }
 </style>
