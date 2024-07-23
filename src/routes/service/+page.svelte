@@ -2,129 +2,142 @@
   import Nav from "../../lib/nav.svelte";
   import Footer from "../../lib/footer.svelte";
   import ScrollToTop from "../../lib/scrolltotop.svelte";
+  import { onMount } from "svelte";
 
+  onMount(() => {
+    const accordions = document.querySelectorAll(".accordion");
+
+    accordions.forEach((accordion) => {
+      const head = accordion.querySelector(".accordion__head");
+      const content = accordion.querySelector(".accordion__content");
+      const icon = accordion.querySelector(".accordion__icon");
+
+      head.addEventListener("click", () => {
+        accordion.classList.toggle("active");
+        icon.textContent = accordion.classList.contains("active") ? "−" : "+";
+        if (accordion.classList.contains("active")) {
+          content.style.maxHeight = content.scrollHeight + "px";
+        } else {
+          content.style.maxHeight = null;
+        }
+      });
+    });
+  });
 </script>
 
 <svelte:head>
-<title>Сервис - ООО «КАДВА СПЕЦТЕХ»</title>
-<meta name="theme-color" content="#000000">
-
+  <title>Сервис - ООО «КАДВА СПЕЦТЕХ»</title>
+  <meta name="theme-color" content="#000000" />
 </svelte:head>
 
 <Nav />
 
 <div class="main">
-  <p class="textbig">СЕРВИС</p>
+  <h1 class="textbig">СЕРВИС</h1>
   <p class="text">
-    Добро пожаловать в наш сервисный центр. Мы постоянно обновляем ассортимент
-    и всегда имеем в наличии основные расходные детали и фильтры. Наша команда
+    Добро пожаловать в наш сервисный центр. Мы постоянно обновляем ассортимент и
+    всегда имеем в наличии основные расходные детали и фильтры. Наша команда
     осуществляет ремонт и техническое обслуживание топливной аппаратуры,
     гидравлических систем, а так же крупных узлов и агрегатов. Опыт наших
     специалистов и современное оснащение гарантируют высокое качество
     выполняемых работ по ремонту и обслуживанию Вашей спецтехники.
   </p>
 
-  <br />
-  <br />
-
-  <div class="parent-container">
-    <div class="repair1">
+  <div class="accordion-container">
+    <div class="accordion">
+      <div class="accordion__head">
+        <span class="accordion__icon">+</span>
+        <h3 class="accordion__title">
+          Ремонт ТНВД и форсунок дизельных двигателей
+        </h3>
+      </div>
+      <div class="accordion__content">
+        <p class="text">
+          Топливная аппаратура является «сердцем двигателя». От её работы
+          зависят мощность, скорость и экономичность автомобиля, трактора или
+          комбайна. Поэтому ООО «КАДВА СПЕЦТЕХ» специализируется на ремонте ТНВД
+          и дизельных форсунок. Наши специалисты обладают многолетним опытом в
+          обслуживании топливной системы.
+        </p>
+        <div class="image-container">
+          <div class="accordion__image repair1"></div>
+          <div class="accordion__image repair2"></div>
+        </div>
+      </div>
     </div>
-    <div class="block">
-      <p class="textblack">Ремонт ТНВД и форсунок дизельных двигателей</p>
-      <p class="text">
-        Топливная аппаратура является «сердцем двигателя». От её работы зависят
-        мощность, скорость и экономичность автомобиля, трактора или комбайна.
-        Поэтому ООО «КАДВА СПЕЦТЕХ» специализируется на ремонте ТНВД и дизельных
-        форсунок. Наши специалисты обладают многолетним опытом в обслуживании
-        топливной системы.
-      </p>
+
+    <div class="accordion">
+      <div class="accordion__head">
+        <span class="accordion__icon">+</span>
+        <h3 class="accordion__title">
+          Комплексное техническое обслуживание и ремонт
+        </h3>
+      </div>
+      <div class="accordion__content">
+        <p class="text">
+          Мы предлагаем профессиональное техническое обслуживание и ремонт
+          вашего оборудования. Наши квалифицированные специалисты с богатым
+          опытом готовы решить любые проблемы с вашей техникой. Они ежегодно
+          проходят аттестацию в учебных центрах, что гарантирует высокий уровень
+          сервиса. При проведении технического обслуживания мы используем как
+          оригинальные расходные материалы, так и качественные аналоги по вашему
+          выбору.
+        </p>
+        <div class="image-container">
+          <div class="accordion__image repair3"></div>
+          <div class="accordion__image repair4"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion__head">
+        <span class="accordion__icon">+</span>
+        <h3 class="accordion__title">
+          Запасные части: от болтов и гаек до крупных узлов и агрегатов
+        </h3>
+      </div>
+      <div class="accordion__content">
+        <p class="text">
+          ООО «КАДВА СПЕЦТЕХ» является современным и динамично развивающимся
+          производителем сменных деталей для всех типов дорожно-строительной,
+          грузоподъёмной и землеройной техники. Мы предлагаем более 90 тысяч
+          наименований продукции, специально предназначенной для спецтехники
+          таких марок, как Caterpillar, Komatsu, CASE, Hitachi, New Holland,
+          Hyundai, Doosan и других.
+        </p>
+        <div class="image-container">
+          <div class="accordion__image repair5"></div>
+          <div class="accordion__image repair6"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion__head">
+        <span class="accordion__icon">+</span>
+        <h3 class="accordion__title">Навесное оборудование</h3>
+      </div>
+      <div class="accordion__content">
+        <p class="text">
+          Навесное оборудование предназначено для удовлетворения специфических
+          требований <b>Заказчика</b>. Оно значительно повышает
+          производительность машины, обеспечивая все необходимое для выполнения
+          широкого спектра задач и условий работы. Мы предлагаем полные
+          системные решения для любых видов работ, что позволяет эффективно
+          использовать технику в различных областях применения.
+        </p>
+        <div class="image-container">
+          <div class="accordion__image repair7"></div>
+          <div class="accordion__image repair8"></div>
+        </div>
+      </div>
     </div>
   </div>
-
-  <br />
-  <br />
-
-  <div class="parent-container-inv">
-    <div class="block">
-      <p class="textblack-right">Комплексное техническое обслуживание и ремонт</p>
-
-      <p class="text">
-        Мы предлагаем профессиональное техническое обслуживание и ремонт вашего
-        оборудования. Наши квалифицированные специалисты с богатым опытом готовы
-        решить любые проблемы с вашей техникой. Они ежегодно проходят аттестацию
-        в учебных центрах, что гарантирует высокий уровень сервиса.
-        При проведении технического обслуживания мы используем как оригинальные
-        расходные материалы, так и качественные аналоги по вашему выбору.
-        Мы составляем графики проведения ТО и предоставляем сертификаты
-        от завода-изготовителя по договорённости. Кроме того, наша компания
-        располагает собственным складом масел TOTACHI и расходных материалов
-        брендов CAT, KOMATSU, XCMG, DOOSAN JOHN DEER и т.д МАСЛО TOTACHI и ENEOS
-        что обеспечивает оперативность и высокое качество обслуживания.
-      </p>
-    </div>
-
-    
-    <div class="repair2">
-    </div>
-  </div>
-
-  <br />
-  <br />
-
-  <div class="parent-container">
-    <div class="repair3"> </div>
-    <div class="block">
-      <p class="textblack">
-        Запасные части: от болтов и гаек до крупных узлов и агрегатов
-      </p>
-      <p class="text">
-        ООО «КАДВА СПЕЦТЕХ» является современным и динамично развивающимся
-        производителем сменных деталей для всех типов дорожно-строительной,
-        грузоподъёмной и землеройной техники. Мы предлагаем более 90 тысяч
-        наименований продукции, специально предназначенной для спецтехники таких
-        марок, как Caterpillar, Komatsu, CASE, Hitachi, New Holland, Hyundai,
-        Doosan и других. Вы можете отправить нам список необходимых запчастей,
-        и мы предложим несколько вариантов, отличающихся по стоимости,
-        производителю и стоимости доставки. На сегодняшний день мы предлагаем
-        около 10 000 видов деталей для решения любых задач. Ваш заказ будет
-        обработан в кратчайшие сроки, и по готовности вы получите уведомление.
-        Мы осуществляем прямые поставки с завода, что гарантирует минимальные
-        цены и качество продукции, подтверждённое гарантией от 6 месяцев до 1
-        года.
-      </p>
-    </div>
-  </div>
-
-  <br />
-  <br />
-
-  <div class="parent-container-inv">
-    <div class="block">
-      <p class="textblack-right">Навесное оборудование</p>
-
-      <p class="text">
-        Навесное оборудование предназначено для удовлетворения специфических
-        требований <b>Заказчика</b>. Оно значительно повышает производительность
-        машины, обеспечивая все необходимое для выполнения широкого спектра
-        задач и условий работы. Мы предлагаем полные системные решения для любых
-        видов работ, что позволяет эффективно использовать технику в различных
-        областях применения.
-      </p>
-    </div>
-    
-    <div class="repair4">
-    </div>
-  </div>
-
 </div>
-
-<br />
-
 
 <Footer />
 <ScrollToTop />
-
 
 <style>
   @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
@@ -133,80 +146,106 @@
     padding: 1% 4%;
     text-align: center;
     padding-top: 95px;
+    font-family: "Montserrat", sans-serif;
+  }
+
+  .textbig {
+    display: none;
+  }
+
+  .accordion:last-child {
+    border-bottom: none;
+    padding-bottom: 20px;
+  }
+
+  .accordion:hover .accordion__title {
+    color: red;
+  }
+
+  .accordion__head {
+    display: flex;
+    align-items: center;
+    transition: padding 0.25s cubic-bezier(0.445, 0.05, 0.55, 0.95);
+    cursor: pointer;
+  }
+
+  .accordion__icon {
+    color: red;
+    font-size: 24px;
+    font-weight: bold;
+    margin-right: 10px;
+    transition: transform 0.3s ease, color 0.3s ease;
+
+  }
+
+
+
+  .accordion__title {
+    font-weight: 600;
+    transition: color 0.25s cubic-bezier(0.445, 0.05, 0.55, 0.95);
+    margin-right: 20px;
+    text-align: left;
+  }
+
+  .accordion__content {
+    font-size: 16px;
+    line-height: 25px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+  }
+
+  .image-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+
+  .accordion__image {
+    width: 50%;
+    height: 200px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    /* border-radius: 20px; */
+    margin-bottom: 10px;
   }
 
   .repair1 {
     background-image: url("../../images/photo/serv1.jpg");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    border-radius: 20px;
-    padding: 10px 20px 20px 20px;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    width: 50%;
   }
 
   .repair2 {
     background-image: url("../../images/photo/serv2.jpg");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    border-radius: 20px;
-    padding: 10px 20px 20px 20px;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    width: 50%;
   }
 
   .repair3 {
     background-image: url("../../images/photo/serv3.jpg");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    border-radius: 20px;
-    padding: 10px 20px 20px 20px;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    width: 50%;
   }
 
   .repair4 {
     background-image: url("../../images/photo/serv4.jpg");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    border-radius: 20px;
-    padding: 10px 20px 20px 20px;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    width: 50%;
   }
 
-  .parent-container {
-    display: flex;
-    justify-content: center;
-    gap: 3%;
+  .repair5 {
+    background-image: url("../../images/photo/serv5.jpg");
   }
 
-  .parent-container-inv {
-    display: flex;
-    justify-content: center;
-    gap: 3%;
+  .repair6 {
+    background-image: url("../../images/photo/serv6.jpg");
+  }
+
+  .repair7 {
+    background-image: url("../../images/photo/serv7.jpg");
+  }
+
+  .repair8 {
+    background-image: url("../../images/photo/serv8.jpg");
   }
 
   .text {
     color: black;
     font-size: 16px;
-    font-family: "Montserrat", sans-serif;
     font-weight: 300;
     word-wrap: break-word;
     line-height: 1.5;
@@ -214,72 +253,36 @@
   }
 
   .textbig {
-    display: none;
-  }
-
-  .textblack {
+    font-size: 26px;
     color: black;
-    font-size: 22px;
-    font-family: "Montserrat", sans-serif;
     font-weight: 600;
     text-align: left;
-  }
-
-  .textblack-right {
-    color: black;
-    font-size: 22px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    text-align: right;
-  }
-
-  .block {
-    /* display: flex; */
-    width: 80%;
-    justify-content: center;
   }
 
   @media only screen and (max-width: 1024px) {
+    .accordion__head {
+      padding: 16px 0;
+    }
+    .accordion__title {
+      font-size: 17px;
+      line-height: 23px;
+    }
+    .accordion__icon {
+      font-size: 20px;
+    }
+    .accordion__content {
+      font-size: 16px;
+      line-height: 23px;
+    }
     .text {
-      margin-top: 0%;
       font-size: 14px;
     }
-
-  
-    .block {
+    .image-container {
+      flex-direction: column;
+    }
+    .accordion__image {
       width: 100%;
-      padding-top: 5%;
-    }
-
-    .repair1,
-    .repair2,
-    .repair3,
-    .repair4 {
-      height: 200px;
-      width: 100%;
-    }
-
-    .parent-container {
-      margin-bottom: 3%;
-      flex-wrap: wrap;
-    }
-
-    .textbig {
-      margin-top: 0%;
-      font-size: 26px;
-      color: black;
-      font-family: "Montserrat", sans-serif;
-      font-weight: 600;
-      text-align: left;
-      display: block;
-    }
-
-    .textblack, .textblack-right {
-    text-align: left;
-  }
-
-    .parent-container-inv {
-      flex-wrap: wrap-reverse;
+      margin-bottom: 10px;
     }
   }
 </style>
