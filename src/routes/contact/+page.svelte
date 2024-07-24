@@ -21,9 +21,9 @@
     Подшипниковая ул, влд. 8 стр. 2, офис 215
     <br />
 
-Телефон: <a href="tel:+78007700059" class="text">8 800 770-00-59</a> (бесплатно для звонков по РФ)
+<a href="tel:+78007700059" class="text">8 800 770-00-59</a> (бесплатно для звонков по РФ)
     <br />
-Электронная почта: <a href="mailto:info@oookst.com" class="text">info@oookst.com</a> <br />
+<a href="mailto:info@oookst.com" class="text">info@oookst.com</a> <br />
 
 Режим работы: Пн-Пт с 9:00 до 18:00, Сб и Вс  (выходной)
   </p>
@@ -34,9 +34,9 @@
         <p class="text">
           <b>Отдел запасных частей</b>
           <br /> 
-          Электронная почта: <a href="mailto:parts@oookst.com" class="text">parts@oookst.com</a>
+<a href="mailto:parts@oookst.com" class="text">parts@oookst.com</a>
           <br /> 
-          Телефон: <a href="tel:+79963417925" class="text">+7 996 341-79-25</a>, <a href="tel:+79178110090" class="text">+7 917 811-00-90</a>
+<a href="tel:+79963417925" class="text">+7 996 341-79-25</a>, <a href="tel:+79178110090" class="text">+7 917 811-00-90</a>
         </p>
         
       </div>
@@ -46,9 +46,9 @@
         <p class="text">
           <b>Отдел сервисного обслуживания</b>
           <br /> 
-          Электронная почта: <a href="mailto:service@oookst.com" class="text">service@oookst.com</a>
+<a href="mailto:service@oookst.com" class="text">service@oookst.com</a>
                     <br /> 
-                    Телефон: <a href="tel:+79373074785" class="text">+7 937 307-47-85</a>, <a href="tel:+79178110211" class="text">+7 917 811-02-11</a>
+<a href="tel:+79373074785" class="text">+7 937 307-47-85</a>, <a href="tel:+79178110211" class="text">+7 917 811-02-11</a>
         </p>
       </div>
     </div>
@@ -102,6 +102,8 @@
     word-wrap: break-word;
     line-height: 1.5;
     text-align: left;
+    text-decoration: none;
+
   }
 
   .textbig {
