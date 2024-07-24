@@ -25,7 +25,7 @@
           type="text"
           id="name"
           name="name"
-          placeholder="Как вас зовут?"
+          placeholder="Как Ваше имя?"
           required
         />
       </div>

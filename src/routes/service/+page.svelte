@@ -178,8 +178,6 @@
 
   }
 
-
-
   .accordion__title {
     font-weight: 600;
     transition: color 0.25s cubic-bezier(0.445, 0.05, 0.55, 0.95);
@@ -257,11 +255,12 @@
     color: black;
     font-weight: 600;
     text-align: left;
+    display: block;
   }
 
   @media only screen and (max-width: 1024px) {
     .accordion__head {
-      padding: 16px 0;
+      padding: 0;
     }
     .accordion__title {
       font-size: 17px;
