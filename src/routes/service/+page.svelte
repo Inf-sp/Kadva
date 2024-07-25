@@ -61,7 +61,9 @@
         </p>
         <div class="image-container">
           <div class="accordion__image repair1"></div>
-          <div class="accordion__image repair2"></div>
+          <div class="accordion__image repair5"></div>
+          <div class="accordion__image repair6"></div>
+
         </div>
       </div>
     </div>
@@ -84,6 +86,7 @@
           выбору.
         </p>
         <div class="image-container">
+          <div class="accordion__image repair2"></div>
           <div class="accordion__image repair3"></div>
           <div class="accordion__image repair4"></div>
         </div>
@@ -107,8 +110,9 @@
           Hyundai, Doosan и других.
         </p>
         <div class="image-container">
-          <div class="accordion__image repair5"></div>
-          <div class="accordion__image repair6"></div>
+          <div class="accordion__image repair10"></div>
+          <div class="accordion__image repair11"></div>
+          <div class="accordion__image repair12"></div>
         </div>
       </div>
     </div>
@@ -130,6 +134,8 @@
         <div class="image-container">
           <div class="accordion__image repair7"></div>
           <div class="accordion__image repair8"></div>
+          <div class="accordion__image repair9"></div>
+
         </div>
       </div>
     </div>
@@ -240,6 +246,23 @@
   .repair8 {
     background-image: url("../../images/photo/serv8.jpg");
   }
+
+  .repair9 {
+    background-image: url("../../images/photo/serv9.jpg");
+  }
+
+  .repair10 {
+    background-image: url("../../images/photo/serv10.jpg");
+  }
+
+  .repair11 {
+    background-image: url("../../images/photo/serv11.jpg");
+  }
+
+  .repair12 {
+    background-image: url("../../images/photo/serv12.jpg");
+  }
+
 
   .text {
     color: black;
