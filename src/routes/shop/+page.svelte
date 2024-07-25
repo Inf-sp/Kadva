@@ -13,8 +13,8 @@
   let isSearching = false;
   const desktopInitialLoadCount = 24;
   const mobileInitialLoadCount = 12;
-  const desktopLoadMoreCount = 48;
-  const mobileLoadMoreCount = 24;
+  const desktopLoadMoreCount = 72;
+  const mobileLoadMoreCount = 36;
 
   const headers = [
     "Артикул",
