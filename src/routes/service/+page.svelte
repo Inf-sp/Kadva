@@ -103,7 +103,7 @@
       <div class="accordion__content">
         <p class="text">
           ООО «КАДВА СПЕЦТЕХ» является современным и динамично развивающимся
-          производителем сменных деталей для всех типов дорожно-строительной,
+          поставщиком сменных деталей для всех типов дорожно-строительной,
           грузоподъёмной и землеройной техники. Мы предлагаем более 90 тысяч
           наименований продукции, специально предназначенной для спецтехники
           таких марок, как Caterpillar, Komatsu, CASE, Hitachi, New Holland,
@@ -273,13 +273,6 @@
     text-align: justify;
   }
 
-  .textbig {
-    font-size: 26px;
-    color: black;
-    font-weight: 600;
-    text-align: left;
-    display: block;
-  }
 
   @media only screen and (max-width: 1024px) {
     .accordion__head {
@@ -305,6 +298,15 @@
     .accordion__image {
       width: 100%;
       margin-bottom: 10px;
+    }
+    .textbig {
+      margin-top: 0%;
+      font-size: 26px;
+      color: black;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 600;
+      text-align: left;
+      display: block;
     }
   }
 </style>
