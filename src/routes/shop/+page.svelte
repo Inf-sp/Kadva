@@ -274,8 +274,8 @@
   }
 
   .zero-availability {
-    color: gray;
-    text-decoration: line-through;
+    color: red;
+    /* text-decoration: line-through; */
   }
 
 

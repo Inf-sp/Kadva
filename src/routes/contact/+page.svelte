@@ -17,7 +17,7 @@
 <div class="main">
   <p class="textbig">КОНТАКТЫ</p>
 
-  <p class="text">    <b>Адрес офиса ООО «КАДВА СПЕЦТЕХ»: <br /> </b> 443056, Самарская область, г Самара,
+  <p class="text">    <b>Адрес офиса: <br /> </b> 443056, Самарская область, г Самара,
     Подшипниковая ул, влд. 8 стр. 2, офис 215
     <br />
 
@@ -32,11 +32,11 @@
       <div class="workerblock">
         <img src={worker1} alt="worker" class="worker" />
         <p class="text">
-          <b>Отдел запасных частей</b>
+          <b>Отдел запасных частей:</b>
           <br /> 
 <a href="mailto:parts@oookst.com" class="text">parts@oookst.com</a>
           <br /> 
-<a href="tel:+79963417925" class="text">+7 996 341-79-25</a>, <a href="tel:+79178110090" class="text">+7 917 811-00-90</a>
+ <a href="tel:+79178110090" class="text">+7 917 811-00-90</a>
         </p>
         
       </div>
@@ -44,11 +44,11 @@
       <div class="workerblock">
         <img src={worker2} alt="worker" class="worker" />
         <p class="text">
-          <b>Отдел сервисного обслуживания</b>
+          <b>Отдел сервисного обслуживания:</b>
           <br /> 
 <a href="mailto:service@oookst.com" class="text">service@oookst.com</a>
                     <br /> 
-<a href="tel:+79373074785" class="text">+7 937 307-47-85</a>, <a href="tel:+79178110211" class="text">+7 917 811-02-11</a>
+<a href="tel:+79178110059" class="text">+7 917 811-00-59</a>
         </p>
       </div>
     </div>

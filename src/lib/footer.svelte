@@ -3,6 +3,7 @@
 
 </script>
 
+
 <footer class="info">
   <div class="feedback">
     <h1 class="textbig">ОБРАТНАЯ СВЯЗЬ</h1>
@@ -45,7 +46,7 @@
           type="tel"
           id="phone"
           name="phone"
-          placeholder="+7 800 770 00 59"
+          placeholder="+7 904 222 40 40"
         />
       </div>
       <div>
@@ -55,16 +56,15 @@
       <div>
         <input type="checkbox" id="myCheckbox" name="myCheckbox" required />
         <label for="myCheckbox" class="textgray">
-          Нажимая "Отправить", я соглашаюсь на обработку моих ПД в соответствии
+          Нажимая "Отправить", я соглашаюсь на обработку моих <a href="/pd" class="textgray" onclick="return confirm('Вы собираетесь покинуть эту страницу. Продолжить?');"><b>ПД</b></a> в соответствии
           с ФЗ №152 от 27.07.2006
-        </label>
+         </label>
         <button type="submit" class="submit-button">Отправить</button>
       </div>
     </form>
   </div>
 
-  <p class="textregels">
-    Все материалы являются объектом авторского права <b>ООО «КАДВА СПЕЦТЕХ»</b> © 2024
+  <p class="textregels">Все материалы являются объектом авторского права <b>ООО «КАДВА СПЕЦТЕХ»</b> © 2024 
   </p>
 
 </footer>
@@ -147,7 +147,7 @@
     font-weight: 300;
     word-wrap: break-word;
     margin-top: 0%;
-
+    text-decoration: none;
   }
 
   .textbold {
