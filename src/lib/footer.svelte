@@ -19,7 +19,7 @@
     <p class="text">
       Для запроса коммерческого предложения или сервисного обслуживания напишите нам!
     </p>
-    <form>
+    <form name="contact" method="POST" data-netlify="true">
       <div class="form">
         <label for="name">Представьтесь <span class="star">*</span></label>
         <input
@@ -51,14 +51,14 @@
       </div>
       <div>
         <label for="message">Сообщение <span class="star">*</span></label>
-        <input type="text" id="message" name="message" required />
+        <textarea id="message" name="message" required></textarea>
       </div>
       <div>
         <input type="checkbox" id="myCheckbox" name="myCheckbox" required />
         <label for="myCheckbox" class="textgray">
           Нажимая "Отправить", я соглашаюсь на обработку моих <a href="/pd" class="textgray" onclick="return confirm('Вы собираетесь покинуть эту страницу. Продолжить?');"><b>ПД</b></a> в соответствии
           с ФЗ №152 от 27.07.2006
-         </label>
+        </label>
         <button type="submit" class="submit-button">Отправить</button>
       </div>
     </form>
