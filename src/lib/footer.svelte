@@ -19,7 +19,8 @@
     <p class="text">
       Для запроса коммерческого предложения или сервисного обслуживания напишите нам!
     </p>
-    <form name="contact" method="POST" data-netlify="true" netlify>
+    <form name="contact" method="POST" netlify-honeypot="bot-field" data-netlify="true">
+      <input type="hidden" name="form-name" value="contact" />
       <div class="form">
         <label for="name">Представьтесь <span class="star">*</span></label>
         <input
