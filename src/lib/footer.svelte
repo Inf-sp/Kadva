@@ -19,7 +19,7 @@
     <p class="text">
       Для запроса коммерческого предложения или сервисного обслуживания напишите нам!
     </p>
-    <form name="contact" method="POST" data-netlify="true">
+    <form name="contact" netlify method="POST" data-netlify="true">
       <div class="form">
         <label for="name">Представьтесь <span class="star">*</span></label>
         <input
