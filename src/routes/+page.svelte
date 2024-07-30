@@ -226,52 +226,6 @@
 
 
 <Footer />
-
-<form name="contact" method="POST" netlify-honeypot="bot-field" data-netlify="true">
-  <input type="hidden" name="form-name" value="contact" />
-  <div class="form">
-    <label for="name">Представьтесь <span class="star">*</span></label>
-    <input
-      type="text"
-      id="name"
-      name="name"
-      placeholder="Как Ваше имя?"
-      required
-    />
-  </div>
-  <div>
-    <label for="email">Электронная почта <span class="star">*</span></label>
-    <input
-      type="email"
-      id="email"
-      name="email"
-      placeholder="info@mail.ru"
-      required
-    />
-  </div>
-  <div>
-    <label for="phone">Телефон</label>
-    <input
-      type="tel"
-      id="phone"
-      name="phone"
-      placeholder="+7 904 222 40 40"
-    />
-  </div>
-  <div>
-    <label for="message">Сообщение <span class="star">*</span></label>
-    <textarea id="message" name="message" required></textarea>
-  </div>
-  <div>
-    <input type="checkbox" id="myCheckbox" name="myCheckbox" required />
-    <label for="myCheckbox" class="textgray">
-      Нажимая "Отправить", я соглашаюсь на обработку моих <a href="/pd" class="textgray" onclick="return confirm('Вы собираетесь покинуть эту страницу. Продолжить?');"><b>ПД</b></a> в соответствии
-      с ФЗ №152 от 27.07.2006
-    </label>
-    <button type="submit" class="submit-button">Отправить</button>
-  </div>
-</form>
-
 <ScrollToTop />
 
 <style>
