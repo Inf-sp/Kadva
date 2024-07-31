@@ -1,29 +1,20 @@
 <script>
-  import { onMount } from 'svelte';
+  import arrow from "../images/arrow.svg"
+  import { goto } from '$app/navigation';
 
   let formData = {
     name: '',
     email: '',
     phone: '',
-    message: ''
+    message: '',
+    myCheckbox: false
   };
-  
-  let isSubmitting = false;
-  let isSuccess = false;
-  let isError = false;
-  
-  onMount(() => {
-    // Инициализация любой клиентской функциональности здесь
-  });
-  
+
   async function handleSubmit(event) {
     event.preventDefault();
-    isSubmitting = true;
-    isSuccess = false;
-    isError = false;
-  
+    
     try {
-      const response = await fetch('/form.html', {
+      const response = await fetch('/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams({
@@ -31,104 +22,96 @@
           ...formData
         }).toString()
       });
-  
+
       if (response.ok) {
-        isSuccess = true;
-        formData = { name: '', email: '', phone: '', message: '' }; // Сброс формы
+        alert('Форма успешно отправлена!');
+        // Или перенаправьте на другую страницу
+        // goto('/thank-you');
       } else {
-        throw new Error('Ошибка при отправке формы');
+        throw new Error('Ошибка отправки формы');
       }
     } catch (error) {
-      console.error('Ошибка при отправке формы:', error);
-      isError = true;
-    } finally {
-      isSubmitting = false;
+      console.error('Ошибка:', error);
+      alert('Произошла ошибка при отправке формы. Пожалуйста, попробуйте еще раз.');
     }
   }
 </script>
 
-  
-  <footer class="info">
-    <div class="feedback">
-      <h1 class="textbig">ОБРАТНАЯ СВЯЗЬ</h1>
-      <div class="footerdesk">
-        <img src="/images/arrow.svg" alt="arrow" class="arrow" />
-        <h2 class="textbold">8 800 770-00-59</h2>
-        <p class="textgray">Бесплатно для звонков по РФ</p>
-        <h2 class="textbold">info@oookst.com</h2>
-      </div>
+<footer class="info">
+  <div class="feedback">
+    <h1 class="textbig">ОБРАТНАЯ СВЯЗЬ</h1>
+    <div class="footerdesk">
+      <img src={arrow} alt="arrow" class="arrow" />
+      <h2 class="textbold">8 800 770-00-59</h2>
+      <p class="textgray">Бесплатно для звонков по РФ</p>
+      <h2 class="textbold">info@oookst.com</h2>
     </div>
-  
-    <div class="right-footer">
-      <p class="text">
-        Для запроса коммерческого предложения или сервисного обслуживания напишите нам!
-      </p>
-      <form on:submit={handleSubmit} name="contact" method="POST" data-netlify="true">
-        <input type="hidden" name="form-name" value="contact" />
-        <div>
-          <label for="name">Представьтесь <span class="star">*</span></label>
-          <input
-            type="text"
-            id="name"
-            name="name"
-            placeholder="Как Ваше имя?"
-            required
-            bind:value={formData.name}
-          />
-        </div>
-        <div>
-          <label for="email">Электронная почта <span class="star">*</span></label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            placeholder="info@mail.ru"
-            required
-            bind:value={formData.email}
-          />
-        </div>
-        <div>
-          <label for="phone">Телефон</label>
-          <input
-            type="tel"
-            id="phone"
-            name="phone"
-            placeholder="+7 904 222 40 40"
-            bind:value={formData.phone}
-          />
-        </div>
-        <div>
-          <label for="message">Сообщение <span class="star">*</span></label>
-          <textarea id="message" name="message" required bind:value={formData.message}></textarea>
-        </div>
-        <button class="submit-button" type="submit" disabled={isSubmitting}>
-          {isSubmitting ? 'Отправка...' : 'Отправить'}
-        </button>
-      </form>
-      
-      {#if isSuccess}
-        <p class="success">Форма успешно отправлена!</p>
-      {/if}
-      {#if isError}
-        <p class="error">Произошла ошибка при отправке формы. Пожалуйста, попробуйте еще раз.</p>
-      {/if}
-    </div>
-  
-    <p class="textregels">Все материалы являются объектом авторского права <b>ООО «КАДВА СПЕЦТЕХ»</b> © 2024</p>
-  </footer>
+  </div>
 
+  <div class="right-footer">
+    <p class="text">
+      Для запроса коммерческого предложения или сервисного обслуживания напишите нам!
+    </p>
+    <form name="contact" on:submit={handleSubmit}>
+      <input type="hidden" name="form-name" value="contact" />
+      <div class="form">
+        <label for="name">Представьтесь <span class="star">*</span></label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Как Ваше имя?"
+          required
+          bind:value={formData.name}
+        />
+      </div>
+      <div>
+        <label for="email">Электронная почта <span class="star">*</span></label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="info@mail.ru"
+          required
+          bind:value={formData.email}
+        />
+      </div>
+      <div>
+        <label for="phone">Телефон</label>
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          placeholder="+7 904 222 40 40"
+          bind:value={formData.phone}
+        />
+      </div>
+      <div>
+        <label for="message">Сообщение <span class="star">*</span></label>
+        <textarea id="message" name="message" required bind:value={formData.message}></textarea>
+      </div>
+      <div>
+        <input type="checkbox" id="myCheckbox" name="myCheckbox" required bind:checked={formData.myCheckbox} />
+        <label for="myCheckbox" class="textgray">
+          Нажимая "Отправить", я соглашаюсь на обработку моих <a href="/pd" class="textgray" on:click={(e) => {
+            if (!confirm('Вы собираетесь покинуть эту страницу. Продолжить?')) {
+              e.preventDefault();
+            }
+          }}><b>ПД</b></a> в соответствии
+          с ФЗ №152 от 27.07.2006
+        </label>
+        <button type="submit" class="submit-button">Отправить</button>
+      </div>
+    </form>
+  </div>
+
+  <p class="textregels">Все материалы являются объектом авторского права <b>ООО «КАДВА СПЕЦТЕХ»</b> © 2024 
+  </p>
+
+</footer>
 
 <style>
   @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
-
-  .success {
-    color: green;
-    font-weight: bold;
-  }
-  .error {
-    color: red;
-    font-weight: bold;
-  }
 
   .info {
     background: black;
