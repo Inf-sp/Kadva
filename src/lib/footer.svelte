@@ -1,6 +1,37 @@
 <script>
   import arrow from "../images/arrow.svg"
+  import { onMount } from 'svelte';
 
+  let formElement;
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    const formData = new FormData(formElement);
+    
+    try {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(formData).toString(),
+      });
+      
+      if (response.ok) {
+        console.log("Form successfully submitted");
+        // Здесь можно добавить код для отображения сообщения об успешной отправке
+      } else {
+        throw new Error('Form submission failed');
+      }
+    } catch (error) {
+      console.error("Error submitting form:", error);
+      // Здесь можно добавить код для отображения сообщения об ошибке
+    }
+  };
+
+  onMount(() => {
+    if (formElement) {
+      formElement.addEventListener("submit", handleSubmit);
+    }
+  });
 </script>
 
 
@@ -19,7 +50,7 @@
     <p class="text">
       Для запроса коммерческого предложения или сервисного обслуживания напишите нам!
     </p>
-    <form name="contact" method="POST" netlify-honeypot="bot-field" netlify>
+    <form bind:this={formElement} name="contact" method="POST" data-netlify="true">
       <input type="hidden" name="form-name" value="contact" />
       <div class="form">
         <label for="name">Представьтесь <span class="star">*</span></label>
