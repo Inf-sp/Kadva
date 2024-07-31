@@ -32,8 +32,39 @@
       formElement.addEventListener("submit", handleSubmit);
     }
   });
-</script>
 
+   import { enhance } from '$app/forms';
+
+   let formData = {
+     name: '',
+     email: '',
+     message: ''
+   };
+
+
+
+
+   
+   
+</script>
+<form
+     method="POST"
+     action="?/submit"
+     use:enhance={() => {
+       return ({ result, update }) => {
+         if (result.type === 'success') {
+           // Обработка успешной отправки
+           console.log('Form submitted successfully');
+         }
+         update();
+       };
+     }}
+   >
+     <input name="name" bind:value={formData.name} required />
+     <input type="email" name="email" bind:value={formData.email} required />
+     <textarea name="message" bind:value={formData.message} required></textarea>
+     <button type="submit">Отправить</button>
+   </form>
 
 <footer class="info">
   <div class="feedback">
