@@ -1,6 +1,5 @@
 <script>
   import { onMount } from 'svelte';
-  import arrow from "../images/arrow.svg"
 
   let formData = {
     name: '',
@@ -14,7 +13,7 @@
   let isError = false;
   
   onMount(() => {
-    // Initialize any client-side functionality here
+    // Инициализация любой клиентской функциональности здесь
   });
   
   async function handleSubmit(event) {
@@ -35,18 +34,19 @@
   
       if (response.ok) {
         isSuccess = true;
-        formData = { name: '', email: '', phone: '', message: '' }; // Reset form
+        formData = { name: '', email: '', phone: '', message: '' }; // Сброс формы
       } else {
-        throw new Error('Form submission failed');
+        throw new Error('Ошибка при отправке формы');
       }
     } catch (error) {
-      console.error('Error submitting form:', error);
+      console.error('Ошибка при отправке формы:', error);
       isError = true;
     } finally {
       isSubmitting = false;
     }
   }
-  </script>
+</script>
+
   
   <footer class="info">
     <div class="feedback">
@@ -63,9 +63,9 @@
       <p class="text">
         Для запроса коммерческого предложения или сервисного обслуживания напишите нам!
       </p>
-      <form on:submit={handleSubmit} name="contact" method="POST">
+      <form on:submit={handleSubmit} name="contact" method="POST" data-netlify="true">
         <input type="hidden" name="form-name" value="contact" />
-        <div class="form">
+        <div>
           <label for="name">Представьтесь <span class="star">*</span></label>
           <input
             type="text"
@@ -101,17 +101,11 @@
           <label for="message">Сообщение <span class="star">*</span></label>
           <textarea id="message" name="message" required bind:value={formData.message}></textarea>
         </div>
-        <div>
-          <input type="checkbox" id="myCheckbox" name="myCheckbox" required />
-          <label for="myCheckbox" class="textgray">
-            Нажимая "Отправить", я соглашаюсь на обработку моих <a href="/pd" class="textgray" on:click={(e) => { if (!confirm('Вы собираетесь покинуть эту страницу. Продолжить?')) e.preventDefault(); }}><b>ПД</b></a> в соответствии
-            с ФЗ №152 от 27.07.2006
-          </label>
-          <button type="submit" class="submit-button" disabled={isSubmitting}>
-            {isSubmitting ? 'Отправка...' : 'Отправить'}
-          </button>
-        </div>
+        <button class="submit-button" type="submit" disabled={isSubmitting}>
+          {isSubmitting ? 'Отправка...' : 'Отправить'}
+        </button>
       </form>
+      
       {#if isSuccess}
         <p class="success">Форма успешно отправлена!</p>
       {/if}
