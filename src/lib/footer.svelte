@@ -1,6 +1,5 @@
 <script>
   import arrow from "../images/arrow.svg"
-  import { goto } from '$app/navigation';
 
   let formData = {
     name: '',
@@ -25,8 +24,6 @@
 
       if (response.ok) {
         alert('Форма успешно отправлена!');
-        // Или перенаправьте на другую страницу
-        // goto('/thank-you');
       } else {
         throw new Error('Ошибка отправки формы');
       }
@@ -82,13 +79,14 @@
           type="tel"
           id="phone"
           name="phone"
-          placeholder="+7 904 222 40 40"
+          placeholder="+7 ..."
           bind:value={formData.phone}
         />
       </div>
       <div>
         <label for="message">Сообщение <span class="star">*</span></label>
-        <textarea id="message" name="message" required bind:value={formData.message}></textarea>
+        <textarea id="message" name="message"           placeholder="Введите Ваш текст"
+        required bind:value={formData.message}></textarea>
       </div>
       <div>
         <input type="checkbox" id="myCheckbox" name="myCheckbox" required bind:checked={formData.myCheckbox} />
@@ -159,6 +157,8 @@
     padding-left: 16px;
   }
 
+  
+
   .textbig {
     color: white;
     font-size: 20px;
@@ -226,6 +226,8 @@
     border-radius: 11px;
     border: 0;
     margin: 15px 0;
+    padding-top: 15px; /* Добавляем отступ сверху только для #message */
+
   }
 
   .submit-button {
