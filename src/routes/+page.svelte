@@ -224,23 +224,6 @@
   </div>
 </div>
 
-<!DOCTYPE html>
-   <html lang="ru">
-   <head>
-     <meta charset="UTF-8">
-     <title>Контактная форма</title>
-   </head>
-   <body>
-     <form name="contact" netlify netlify-honeypot="bot-field" hidden>
-       <input type="text" name="name" />
-       <input type="email" name="email" />
-       <input type="tel" name="phone" />
-       <textarea name="message"></textarea>
-       <input type="checkbox" name="myCheckbox" />
-     </form>
-   </body>
-   </html>
-
 <Footer />
 <ScrollToTop />
 
