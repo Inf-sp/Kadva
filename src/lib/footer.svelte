@@ -1,9 +1,7 @@
 <script>
-  import arrow from "../images/arrow.svg"
   export const prerender = true;
-
+  import arrow from "../images/arrow.svg"
 </script>
-
 
 <footer class="info">
   <div class="feedback">
@@ -20,7 +18,7 @@
     <p class="text">
       Для запроса коммерческого предложения или сервисного обслуживания напишите нам!
     </p>
-    <form name="contact" method="POST" netlify>
+    <form name="contact" method="POST" data-netlify="true">
       <input type="hidden" name="form-name" value="contact" />
       <div class="form">
         <label for="name">Представьтесь <span class="star">*</span></label>

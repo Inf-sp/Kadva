@@ -1,4 +1,6 @@
 <script>
+    export const prerender = true;
+
   import { onMount } from "svelte";
   import fon from "../video/fon.mp4";
   import poster from "../video/poster.jpg";
