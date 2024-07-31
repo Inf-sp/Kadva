@@ -147,6 +147,15 @@
     font-weight: 300;
     word-wrap: break-word;
     line-height: 1;
+  }
+
+  input, textarea {
+    color: black;
+    font-size: 14px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300;
+    word-wrap: break-word;
+    line-height: 1;
     padding-left: 16px;
   }
 
