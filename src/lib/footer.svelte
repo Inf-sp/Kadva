@@ -1,37 +1,45 @@
 <script>
-  import arrow from "../images/arrow.svg"
+ import arrow from "../images/arrow.svg"
 
-  let formData = {
-    name: '',
-    email: '',
-    phone: '',
-    message: '',
-    myCheckbox: false
-  };
+let formData = {
+  name: '',
+  email: '',
+  phone: '',
+  message: '',
+  myCheckbox: false
+};
 
-  async function handleSubmit(event) {
-    event.preventDefault();
-    
-    try {
-      const response = await fetch('/form.html', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({
-          'form-name': 'contact',
-          ...formData
-        }).toString()
-      });
+async function handleSubmit(event) {
+  event.preventDefault();
+  
+  try {
+    const response = await fetch('/form.html', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        'form-name': 'contact',
+        ...formData
+      }).toString()
+    });
 
-      if (response.ok) {
-        alert('Форма успешно отправлена!');
-      } else {
-        throw new Error('Ошибка отправки формы');
-      }
-    } catch (error) {
-      console.error('Ошибка:', error);
-      alert('Произошла ошибка при отправке формы. Пожалуйста, попробуйте еще раз.');
+    if (response.ok) {
+      alert('Форма успешно отправлена!');
+      // Clear the form after successful submission
+      formData = {
+        name: '',
+        email: '',
+        phone: '',
+        message: '',
+        myCheckbox: false
+      };
+    } else {
+      throw new Error('Ошибка отправки формы');
     }
+  } catch (error) {
+    console.error('Ошибка:', error);
+    alert('Произошла ошибка при отправке формы. Пожалуйста, попробуйте еще раз.');
   }
+}
 </script>
 
 <footer class="info">
