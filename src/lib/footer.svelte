@@ -1,5 +1,8 @@
-<script>
+<script context="module">
   export const prerender = true;
+</script>
+
+<script>
   import arrow from "../images/arrow.svg"
 </script>
 
