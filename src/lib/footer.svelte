@@ -1,45 +1,47 @@
 <script>
- import arrow from "../images/arrow.svg"
+  import arrow from "../images/arrow.svg";
 
-let formData = {
-  name: '',
-  email: '',
-  phone: '',
-  message: '',
-  myCheckbox: false
-};
+  let formData = {
+    name: "",
+    email: "",
+    phone: "",
+    message: "",
+    myCheckbox: false,
+  };
 
-async function handleSubmit(event) {
-  event.preventDefault();
-  
-  try {
-    const response = await fetch('/form.html', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({
-        'form-name': 'contact',
-        ...formData
-      }).toString()
-    });
+  async function handleSubmit(event) {
+    event.preventDefault();
 
-    if (response.ok) {
-      alert('Форма успешно отправлена!');
-      // Clear the form after successful submission
-      formData = {
-        name: '',
-        email: '',
-        phone: '',
-        message: '',
-        myCheckbox: false
-      };
-    } else {
-      throw new Error('Ошибка отправки формы');
+    try {
+      const response = await fetch("/form.html", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          "form-name": "contact",
+          ...formData,
+        }).toString(),
+      });
+
+      if (response.ok) {
+        alert("Форма успешно отправлена!");
+        // Clear the form after successful submission
+        formData = {
+          name: "",
+          email: "",
+          phone: "",
+          message: "",
+          myCheckbox: false,
+        };
+      } else {
+        throw new Error("Ошибка отправки формы");
+      }
+    } catch (error) {
+      console.error("Ошибка:", error);
+      alert(
+        "Произошла ошибка при отправке формы. Пожалуйста, попробуйте еще раз."
+      );
     }
-  } catch (error) {
-    console.error('Ошибка:', error);
-    alert('Произошла ошибка при отправке формы. Пожалуйста, попробуйте еще раз.');
   }
-}
 </script>
 
 <footer class="info">
@@ -55,7 +57,8 @@ async function handleSubmit(event) {
 
   <div class="right-footer">
     <p class="text">
-      Для запроса коммерческого предложения или сервисного обслуживания напишите нам!
+      Для запроса коммерческого предложения или сервисного обслуживания напишите
+      нам!
     </p>
     <form name="contact" on:submit={handleSubmit}>
       <input type="hidden" name="form-name" value="contact" />
@@ -93,27 +96,44 @@ async function handleSubmit(event) {
       </div>
       <div>
         <label for="message">Сообщение <span class="star">*</span></label>
-        <textarea id="message" name="message"           placeholder="Введите Ваш текст"
-        required bind:value={formData.message}></textarea>
+        <textarea
+          id="message"
+          name="message"
+          placeholder="Введите Ваш текст"
+          required
+          bind:value={formData.message}
+        ></textarea>
       </div>
       <div>
-        <input type="checkbox" id="myCheckbox" name="myCheckbox" required bind:checked={formData.myCheckbox} />
+        <input
+          type="checkbox"
+          id="myCheckbox"
+          name="myCheckbox"
+          required
+          bind:checked={formData.myCheckbox}
+        />
         <label for="myCheckbox" class="textgray">
-          Нажимая "Отправить", я соглашаюсь на обработку моих <a href="/pd" class="textgray" on:click={(e) => {
-            if (!confirm('Вы собираетесь покинуть эту страницу. Продолжить?')) {
-              e.preventDefault();
-            }
-          }}><b>ПД</b></a> в соответствии
-          с ФЗ №152 от 27.07.2006
+          Нажимая "Отправить", я соглашаюсь на обработку моих <a
+            href="/pd"
+            class="textgray"
+            on:click={(e) => {
+              if (
+                !confirm("Вы собираетесь покинуть эту страницу. Продолжить?")
+              ) {
+                e.preventDefault();
+              }
+            }}><b>ПД</b></a
+          > в соответствии с ФЗ №152 от 27.07.2006
         </label>
         <button type="submit" class="submit-button">Отправить</button>
       </div>
     </form>
   </div>
 
-  <p class="textregels">Все материалы являются объектом авторского права <b>ООО «КАДВА СПЕЦТЕХ»</b> © 2024 
+  <p class="textregels">
+    Все материалы являются объектом авторского права <b>ООО «КАДВА СПЕЦТЕХ»</b> ©
+    2024
   </p>
-
 </footer>
 
 <style>
@@ -155,7 +175,8 @@ async function handleSubmit(event) {
     line-height: 1;
   }
 
-  input, textarea {
+  input,
+  textarea {
     color: black;
     font-size: 14px;
     font-family: "Montserrat", sans-serif;
@@ -165,7 +186,19 @@ async function handleSubmit(event) {
     padding-left: 16px;
   }
 
-  
+  input::placeholder,
+  textarea::placeholder {
+    color: gray;
+    font-size: 14px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300;
+    transition: color 0.3s ease;
+  }
+
+  input:focus::placeholder,
+  textarea:focus::placeholder {
+    color: transparent;
+  }
 
   .textbig {
     color: white;
@@ -233,9 +266,8 @@ async function handleSubmit(event) {
     height: 70px;
     border-radius: 11px;
     border: 0;
-    margin: 15px 0;
+    margin: 16px 0;
     padding-top: 15px; /* Добавляем отступ сверху только для #message */
-
   }
 
   .submit-button {
@@ -267,7 +299,6 @@ async function handleSubmit(event) {
     padding: 1% 10%;
   }
 
-  
   @media only screen and (max-width: 800px) {
     .info {
       flex-direction: column;
@@ -292,22 +323,27 @@ async function handleSubmit(event) {
     }
 
     .textbig {
-    color: white;
-    font-size: 18px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    letter-spacing: 2px;
-    margin-top: 15%;
-  }
+      color: white;
+      font-size: 18px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 600;
+      letter-spacing: 2px;
+      margin-top: 15%;
+    }
 
-  .text {
-    color: white;
-    font-size: 14px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
-    margin: 0%;
-  }
+    .text {
+      color: white;
+      font-size: 14px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 300;
+      word-wrap: break-word;
+      margin: 0%;
+    }
 
+    input,
+    textarea {
+      padding-left: 0%;
+      text-align: center;
+    }
   }
 </style>
