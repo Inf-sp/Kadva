@@ -160,7 +160,7 @@
     </ul>
   </nav>
 
-  <video autoplay muted loop playsinline {poster} id="background-video">
+  <video pip="false" autoplay muted loop playsinline {poster} id="background-video">
     <source src={fon} type="video/mp4" />
   </video>
   <h1 class="textsmall">Сила в партнерстве</h1>
