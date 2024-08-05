@@ -183,8 +183,20 @@
     font-weight: 300;
     word-wrap: break-word;
     line-height: 1;
-    padding-left: 16px;
+    /* padding-left: 16px; */
   }
+
+  #name,
+#email,
+#phone,
+#message {
+  box-sizing: border-box;
+  padding: 0 16px;
+}
+
+#message {
+  padding: 16px;
+}
 
   input::placeholder,
   textarea::placeholder {
@@ -252,23 +264,22 @@
   }
 
   #name,
-  #email,
-  #phone {
-    width: 100%;
-    height: 25px;
-    border-radius: 8px;
-    border: 0;
-    margin: 10px 0;
-  }
+#email,
+#phone {
+  width: 100%;
+  height: 35px; /* Увеличил высоту на 10px для комфортного отображения текста */
+  border-radius: 8px;
+  border: 0;
+  margin: 10px 0;
+}
 
-  #message {
-    width: 100%;
-    height: 70px;
-    border-radius: 11px;
-    border: 0;
-    margin: 16px 0;
-    padding-top: 15px; /* Добавляем отступ сверху только для #message */
-  }
+#message {
+  width: 100%;
+  height: 80px; /* Увеличил высоту на 20px для учета вертикальных отступов */
+  border-radius: 11px;
+  border: 0;
+  margin: 16px 0;
+}
 
   .submit-button {
     width: 100%;
@@ -283,6 +294,7 @@
     text-transform: uppercase;
     cursor: pointer;
     margin-top: 10px;
+    padding: 0%;
   }
 
   .textregels {

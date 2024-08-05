@@ -59,7 +59,9 @@
     const initialLoadCount = isMobile
       ? mobileInitialLoadCount
       : desktopInitialLoadCount;
-    visibleData = filteredData.slice(0, initialLoadCount);
+    visibleData = filteredData.slice(0, initialLoadCount).map(row => 
+      row.map((cell, index) => index === 5 && cell === "0" ? "Под заказ" : cell)
+    );
   }
 
   function loadMore() {
@@ -69,7 +71,9 @@
       currentLength + loadMoreCount,
       filteredData.length
     );
-    visibleData = filteredData.slice(0, newLength);
+    visibleData = filteredData.slice(0, newLength).map(row => 
+      row.map((cell, index) => index === 5 && cell === "0" ? "Под заказ" : cell)
+    );
   }
 
   function handleResize() {
@@ -126,7 +130,7 @@
       </thead>
       <tbody>
         {#each visibleData as row}
-          <tr class:zero-availability={row[5] === "0"}>
+          <tr class:zero-availability={row[5] === "Под заказ"}>
             {#each row as cell, index}
               <td
                 class={index === 0 ? "fixed-width-column" : ""}
