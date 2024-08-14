@@ -15,7 +15,6 @@
   let isBurgerMenuOpen = false;
   let header;
 
-
   function toggleBurgerMenu() {
     isBurgerMenuOpen = !isBurgerMenuOpen;
     updateHeaderBackground();
@@ -23,17 +22,17 @@
     const contactSection = document.querySelector(".contact");
     if (contactSection) {
       if (isBurgerMenuOpen) {
-        contactSection.style.display = "none"; // Hide .contact section
+        contactSection.style.display = "none";
       } else {
-        contactSection.style.display = "flex"; // Show .contact section
+        contactSection.style.display = "flex";
       }
     }
     const logoSection = document.querySelector(".logo");
     if (logoSection) {
       if (isBurgerMenuOpen) {
-        logoSection.style.display = "none"; // Hide .logo section
+        logoSection.style.display = "none";
       } else {
-        logoSection.style.display = "flex"; // Show .logo section
+        logoSection.style.display = "flex";
       }
     }
   }
@@ -79,7 +78,7 @@
           }
         } else {
           header.classList.remove("nottop");
-          header.style.top = "0"; // Всегда показывать header, когда мы в верхней части страницы
+          header.style.top = "0";
           header.style.background = "transparent";
           header.style.boxShadow = "none";
         }
@@ -94,24 +93,23 @@
     };
   });
 
-  // Функция для прокрутки страницы до низа
   function scrollToBottom() {
     window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
   }
 </script>
 
 <svelte:head>
-<title>ООО «КАДВА СПЕЦТЕХ»</title>
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="icon" type="image/png" href="/images/favicon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon32.png">
-<meta name="theme-color" content="#000000">
-  <meta name="description" content="ООО «КАДВА СПЕЦТЕХ» - это гарантия надёжности и долгой службы вашей
-    спецтехники. Наша компания предоставляет <b>Заказчикам</b> возможность легко
+  <title>ООО «КАДВА СПЕЦТЕХ»</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="icon" type="image/ico" href="/favicon.ico" />
+  <meta name="theme-color" content="#000000" />
+  <meta
+    name="description"
+    content="Наша компания предоставляет возможность легко
     и удобно приобрести необходимые запчасти. Мы предлагаем конкурентоспособные цены
     и оперативную доставку по всей России. Наша команда экспертов всегда готова помочь
-    вам с выбором подходящих деталей.">
-
+    вам с выбором подходящих деталей."
+  />
 </svelte:head>
 
 <div class="main-desktop">
@@ -156,7 +154,6 @@
     </div>
   </div>
 
-  <!-- Burger menu  -->
   <nav class="burger-menu" class:open={isBurgerMenuOpen}>
     <ul>
       <li><a href="/shop">КАТАЛОГ</a></li>
@@ -165,7 +162,15 @@
     </ul>
   </nav>
 
-  <video pip="false" autoplay muted loop playsinline {poster} id="background-video">
+  <video
+    pip="false"
+    autoplay
+    muted
+    loop
+    playsinline
+    {poster}
+    id="background-video"
+  >
     <source src={fon} type="video/mp4" />
   </video>
   <h1 class="textsmall">Сила в партнерстве</h1>
@@ -200,11 +205,13 @@
     и удовлетворённость
     <b>Заказчиков</b> наши приоритеты.
   </p>
-  <br>
+  <br />
 
   <div class="brands">
-    <h1 class="title">Мы являемся прямыми поставщиками запчастей, фильтров и масел</h1>
-    <br>
+    <h1 class="title">
+      Мы являемся прямыми поставщиками запчастей, фильтров и масел
+    </h1>
+    <br />
 
     <Marquee />
     <p class="text">
@@ -212,19 +219,22 @@
       и помощь в подборе, гарантия качества на всю продаваемую продукцию.
     </p>
   </div>
-<br>
+  <br />
   <div class="brands">
-    <h1 class="title">Качественные решения для безупречной работы вашей спецтехники
+    <h1 class="title">
+      Качественные решения для безупречной работы вашей спецтехники
     </h1>
-    <br>
+    <br />
 
     <p class="text">
       Наши решения подходят для различных сфер применения — от
-      дорожно-строительных работ (<b>экскаваторы, бульдозеры, фронтальные
-      погрузчики, асфальтоукладчики, катки, грейдеры</b>) до сельскохозяйственной
-      деятельности (<b>тракторы, комбайны, косилки</b>). Независимо от масштаба ваших
-      задач, мы готовы предоставить качественные запчасти, чтобы обеспечить
-      бесперебойную работу вашей спецтехники.
+      дорожно-строительных работ (<b
+        >экскаваторы, бульдозеры, фронтальные погрузчики, асфальтоукладчики,
+        катки, грейдеры</b
+      >) до сельскохозяйственной деятельности (<b>тракторы, комбайны, косилки</b
+      >). Независимо от масштаба ваших задач, мы готовы предоставить
+      качественные запчасти, чтобы обеспечить бесперебойную работу вашей
+      спецтехники.
     </p>
   </div>
 </div>
@@ -236,14 +246,12 @@
   @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
 
   .main-desktop {
-    /* position: relative; */
     min-height: 100vh;
   }
 
   .main {
     padding: 1% 4%;
     text-align: center;
-    /* padding-top: 100px; */
   }
 
   .header {
