@@ -47,6 +47,7 @@
   $: {
     filterData(searchQuery);
     updateVisibleData();
+    updateURL(searchQuery);
   }
 
   function filterData(query) {
@@ -78,9 +79,13 @@
     const initialLoadCount = isMobile
       ? mobileInitialLoadCount
       : desktopInitialLoadCount;
-    visibleData = filteredData.slice(0, initialLoadCount).map(row => 
-      row.map((cell, index) => index === 5 && cell === "0" ? "Под заказ" : cell)
-    );
+    visibleData = filteredData
+      .slice(0, initialLoadCount)
+      .map((row) =>
+        row.map((cell, index) =>
+          index === 5 && cell === "0" ? "Под заказ" : cell
+        )
+      );
   }
 
   function loadMore() {
@@ -90,9 +95,13 @@
       currentLength + loadMoreCount,
       filteredData.length
     );
-    visibleData = filteredData.slice(0, newLength).map(row => 
-      row.map((cell, index) => index === 5 && cell === "0" ? "Под заказ" : cell)
-    );
+    visibleData = filteredData
+      .slice(0, newLength)
+      .map((row) =>
+        row.map((cell, index) =>
+          index === 5 && cell === "0" ? "Под заказ" : cell
+        )
+      );
   }
 
   function handleResize() {
@@ -100,8 +109,24 @@
     updateVisibleData();
   }
 
+  function updateURL(query) {
+    const url = new URL(window.location);
+    if (query) {
+      url.searchParams.set("search", query);
+    } else {
+      url.searchParams.delete("search");
+    }
+    history.replaceState({}, "", url);
+  }
+
+  function getSearchFromURL() {
+    const url = new URL(window.location);
+    return url.searchParams.get("search") || "";
+  }
+
   onMount(() => {
-    filterData("");
+    searchQuery = getSearchFromURL();
+    filterData(searchQuery);
     handleResize();
     window.addEventListener("resize", handleResize);
     return () => {
