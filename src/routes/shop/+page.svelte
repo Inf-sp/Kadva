@@ -78,13 +78,9 @@
     const initialLoadCount = isMobile
       ? mobileInitialLoadCount
       : desktopInitialLoadCount;
-    visibleData = filteredData
-      .slice(0, initialLoadCount)
-      .map((row) =>
-        row.map((cell, index) =>
-          index === 5 && cell === "0" ? "Под заказ" : cell
-        )
-      );
+    visibleData = filteredData.slice(0, initialLoadCount).map(row => 
+      row.map((cell, index) => index === 5 && cell === "0" ? "Под заказ" : cell)
+    );
   }
 
   function loadMore() {
@@ -94,13 +90,9 @@
       currentLength + loadMoreCount,
       filteredData.length
     );
-    visibleData = filteredData
-      .slice(0, newLength)
-      .map((row) =>
-        row.map((cell, index) =>
-          index === 5 && cell === "0" ? "Под заказ" : cell
-        )
-      );
+    visibleData = filteredData.slice(0, newLength).map(row => 
+      row.map((cell, index) => index === 5 && cell === "0" ? "Под заказ" : cell)
+    );
   }
 
   function handleResize() {
@@ -202,8 +194,7 @@
     padding-top: 95px;
   }
 
-  .text,
-  .total-count {
+  .text, .total-count {
     color: black;
     font-size: 16px;
     font-family: "Montserrat", sans-serif;
@@ -293,20 +284,23 @@
     font-family: "Montserrat", sans-serif;
     font-weight: 300;
     word-wrap: break-word;
+
   }
 
   .fixed-width-column {
-    width: 500px;
-  }
+  width: 500px;
+}
 
   th {
     font-weight: 700;
+    
   }
 
   .zero-availability {
     color: red;
     /* text-decoration: line-through; */
   }
+
 
   .load-more-button {
     display: block;
@@ -333,9 +327,9 @@
     .text {
       margin-top: 0%;
       font-size: 14px;
-      font-family: "Montserrat", sans-serif;
-      font-weight: 300;
-      word-wrap: break-word;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300;
+    word-wrap: break-word;
     }
 
     .textbig {
@@ -353,13 +347,13 @@
     }
 
     .fixed-width-column {
-      width: auto;
-      max-width: none;
-      white-space: normal;
-      overflow: visible;
-      text-overflow: clip;
-      word-wrap: break-word;
-    }
+    width: auto;
+    max-width: none;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    word-wrap: break-word;
+  }
 
     table,
     tbody,
@@ -373,16 +367,16 @@
     }
 
     td {
-      display: flex;
-      border: none;
-      position: relative;
-      padding-left: 50%;
-      text-align: left;
-      font-size: 14px;
-      font-family: "Montserrat", sans-serif;
-      word-wrap: break-word;
-      flex-wrap: wrap; /* Добавьте эту строку */
-    }
+    display: flex;
+    border: none;
+    position: relative;
+    padding-left: 50%;
+    text-align: left;
+    font-size: 14px;
+    font-family: "Montserrat", sans-serif;
+    word-wrap: break-word;
+    flex-wrap: wrap; /* Добавьте эту строку */
+  }
 
     td:last-child {
       border-bottom: none;
@@ -413,15 +407,17 @@
       font-weight: 700;
       font-size: 14px;
       padding-left: 15px;
-      font-family: "Montserrat", sans-serif;
-      word-wrap: break-word;
+    font-family: "Montserrat", sans-serif;
+    word-wrap: break-word;
+
     }
 
-    .total-count {
+      .total-count {
       font-size: 14px;
     }
     .styledInput {
       font-size: 14px;
     }
+
   }
 </style>
