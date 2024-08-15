@@ -4,7 +4,6 @@
   import ScrollToTop from "../../lib/scrolltotop.svelte";
   import { onMount } from "svelte";
   import data from "../../lib/test_data.json";
-  import { goto } from "$app/navigation";
 
   // export async function load({ fetch }) {
   //   try {
