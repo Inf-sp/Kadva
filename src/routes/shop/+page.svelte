@@ -1,9 +1,10 @@
 <script>
-  import Nav from "../../lib/nav.svelte";
+   import Nav from "../../lib/nav.svelte";
   import Footer from "../../lib/footer.svelte";
   import ScrollToTop from "../../lib/scrolltotop.svelte";
   import { onMount } from "svelte";
   import data from "../../lib/test_data.json";
+  import { goto } from "$app/navigation";
 
   // export async function load({ fetch }) {
   //   try {
