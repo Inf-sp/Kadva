@@ -1,29 +1,11 @@
 <script>
-   import Nav from "../../lib/nav.svelte";
+  import Nav from "../../lib/nav.svelte";
   import Footer from "../../lib/footer.svelte";
   import ScrollToTop from "../../lib/scrolltotop.svelte";
   import { onMount } from "svelte";
   import data from "../../lib/test_data.json";
 
-  // export async function load({ fetch }) {
-  //   try {
-  //     const response = await fetch("../../../netlify/functions/fetchSheet.mjs");
-  //     if (!response.ok) {
-  //       throw new Error(`HTTP error! status: ${response.status}`);
-  //     }
-  //     const { sheetData } = await response.json();
-  //     return { sheetData };
-  //   } catch (error) {
-  //     console.error("Error loading sheet data:", error);
-  //     return {
-  //       status: 500,
-  //       error: new Error("Failed to load sheet data"),
-  //     };
-  //   }
-  // }
-
-  // export let fetchedData;
-
+  let fetchedData = data;
   let searchQuery = "";
   let filteredData = [];
   let visibleData = [];
@@ -53,10 +35,10 @@
   function filterData(query) {
     isSearching = query.trim() !== "";
     if (!isSearching) {
-      filteredData = [...data];
+      filteredData = [...fetchedData];
     } else {
       const lowerCaseQuery = query.toLowerCase();
-      filteredData = data
+      filteredData = fetchedData
         .filter((row) =>
           row.some(
             (cell) =>
@@ -124,15 +106,38 @@
     return url.searchParams.get("search") || "";
   }
 
-  onMount(() => {
-    searchQuery = getSearchFromURL();
+  // onMount(() => {
+  //   searchQuery = getSearchFromURL();
+  //   filterData(searchQuery);
+  //   handleResize();
+  //   window.addEventListener("resize", handleResize);
+  //   return () => {
+  //     window.removeEventListener("resize", handleResize);
+  //   };
+  // });
+
+  onMount(async () => {
+  searchQuery = getSearchFromURL();
+  try {
+    const response = await fetch("/.netlify/functions/fetchSheet.mjs");
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    const sheetData = await response.json();
+    fetchedData = sheetData; // Overwrite with fetched data if successful
+  } catch (error) {
+    console.error("Error fetching sheet data, using local data instead:", error);
+  } finally {
     filterData(searchQuery);
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  });
+  }
+  handleResize();
+  window.addEventListener("resize", handleResize);
+  return () => {
+    window.removeEventListener("resize", handleResize);
+  };
+});
+
+
 </script>
 
 <svelte:head>
@@ -219,7 +224,8 @@
     padding-top: 95px;
   }
 
-  .text, .total-count {
+  .text,
+  .total-count {
     color: black;
     font-size: 16px;
     font-family: "Montserrat", sans-serif;
@@ -309,23 +315,20 @@
     font-family: "Montserrat", sans-serif;
     font-weight: 300;
     word-wrap: break-word;
-
   }
 
   .fixed-width-column {
-  width: 500px;
-}
+    width: 500px;
+  }
 
   th {
     font-weight: 700;
-    
   }
 
   .zero-availability {
     color: red;
     /* text-decoration: line-through; */
   }
-
 
   .load-more-button {
     display: block;
@@ -352,9 +355,9 @@
     .text {
       margin-top: 0%;
       font-size: 14px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 300;
+      word-wrap: break-word;
     }
 
     .textbig {
@@ -372,13 +375,13 @@
     }
 
     .fixed-width-column {
-    width: auto;
-    max-width: none;
-    white-space: normal;
-    overflow: visible;
-    text-overflow: clip;
-    word-wrap: break-word;
-  }
+      width: auto;
+      max-width: none;
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      word-wrap: break-word;
+    }
 
     table,
     tbody,
@@ -392,16 +395,16 @@
     }
 
     td {
-    display: flex;
-    border: none;
-    position: relative;
-    padding-left: 50%;
-    text-align: left;
-    font-size: 14px;
-    font-family: "Montserrat", sans-serif;
-    word-wrap: break-word;
-    flex-wrap: wrap; /* Добавьте эту строку */
-  }
+      display: flex;
+      border: none;
+      position: relative;
+      padding-left: 50%;
+      text-align: left;
+      font-size: 14px;
+      font-family: "Montserrat", sans-serif;
+      word-wrap: break-word;
+      flex-wrap: wrap; /* Добавьте эту строку */
+    }
 
     td:last-child {
       border-bottom: none;
@@ -432,17 +435,15 @@
       font-weight: 700;
       font-size: 14px;
       padding-left: 15px;
-    font-family: "Montserrat", sans-serif;
-    word-wrap: break-word;
-
+      font-family: "Montserrat", sans-serif;
+      word-wrap: break-word;
     }
 
-      .total-count {
+    .total-count {
       font-size: 14px;
     }
     .styledInput {
       font-size: 14px;
     }
-
   }
 </style>

@@ -25,9 +25,8 @@
     @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
    
     .main {
-      padding: 1% 4%;
+      padding: 8% 2%;
       text-align: center;
-      padding-top: 95px;
       min-height: 60vh;
       display: flex;
       flex-direction: column;
@@ -83,6 +82,10 @@
       .error-title {
         font-size: 80px;
       }
+
+      .main {
+      padding: 25% 5%;
+          }
    
       .error-text {
         font-size: 20px;
