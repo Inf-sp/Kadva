@@ -106,20 +106,10 @@
     return url.searchParams.get("search") || "";
   }
 
-  // onMount(() => {
-  //   searchQuery = getSearchFromURL();
-  //   filterData(searchQuery);
-  //   handleResize();
-  //   window.addEventListener("resize", handleResize);
-  //   return () => {
-  //     window.removeEventListener("resize", handleResize);
-  //   };
-  // });
-
   onMount(async () => {
   searchQuery = getSearchFromURL();
   try {
-    const response = await fetch("/.netlify/functions/fetchSheet.mjs");
+    const response = await fetch("/.netlify/functions/fetchSheet");
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
