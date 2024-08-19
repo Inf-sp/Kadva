@@ -1,6 +1,7 @@
 import fetch from 'node-fetch';
+import 'dotenv/config';
 
-exports.handler = async function(event, context) {
+export async function handler(event, context) {
     const API_KEY = process.env.GOOGLE_SHEETS_API_KEY;
     const SHEET_ID = process.env.GOOGLE_SHEET_ID;
     const RANGE = 'Sheet1!A2:F1000';
