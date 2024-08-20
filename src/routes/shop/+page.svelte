@@ -3,9 +3,9 @@
   import Footer from "../../lib/footer.svelte";
   import ScrollToTop from "../../lib/scrolltotop.svelte";
   import { onMount } from "svelte";
-  import data from "../../lib/test_data.json";
 
-  let fetchedData = data;
+
+  let fetchedData = [];
   let searchQuery = "";
   let filteredData = [];
   let visibleData = [];
@@ -107,27 +107,28 @@
   }
 
   onMount(async () => {
-  searchQuery = getSearchFromURL();
-  try {
-    const response = await fetch("/.netlify/functions/fetchSheet");
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
+    searchQuery = getSearchFromURL();
+    try {
+      const response = await fetch("/.netlify/functions/fetchSheet");
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      const sheetData = await response.json();
+      fetchedData = sheetData; // Overwrite with fetched data if successful
+    } catch (error) {
+      console.error(
+        "Error fetching sheet data, using local data instead:",
+        error
+      );
+    } finally {
+      filterData(searchQuery);
     }
-    const sheetData = await response.json();
-    fetchedData = sheetData; // Overwrite with fetched data if successful
-  } catch (error) {
-    console.error("Error fetching sheet data, using local data instead:", error);
-  } finally {
-    filterData(searchQuery);
-  }
-  handleResize();
-  window.addEventListener("resize", handleResize);
-  return () => {
-    window.removeEventListener("resize", handleResize);
-  };
-});
-
-
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  });
 </script>
 
 <svelte:head>
