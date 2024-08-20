@@ -4,7 +4,7 @@ import 'dotenv/config';
 export async function handler(event, context) {
     const API_KEY = process.env.GOOGLE_SHEETS_API_KEY;
     const SHEET_ID = process.env.GOOGLE_SHEET_ID;
-    const RANGE = 'Sheet1!A2:F1000';
+    const RANGE = 'Sheet1!A2:F100000';
     const url = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${RANGE}?key=${API_KEY}`;
     
     try {
