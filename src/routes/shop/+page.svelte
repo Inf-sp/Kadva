@@ -29,7 +29,6 @@
   $: {
     filterData(searchQuery);
     updateVisibleData();
-    updateURL(searchQuery);
   }
 
   function filterData(query) {
@@ -91,30 +90,14 @@
     updateVisibleData();
   }
 
-  function updateURL(query) {
-    const url = new URL(window.location);
-    if (query) {
-      url.searchParams.set("search", query);
-    } else {
-      url.searchParams.delete("search");
-    }
-    history.replaceState({}, "", url);
-  }
-
-  function getSearchFromURL() {
-    const url = new URL(window.location);
-    return url.searchParams.get("search") || "";
-  }
-
   onMount(async () => {
-    searchQuery = getSearchFromURL();
     try {
       const response = await fetch("/.netlify/functions/fetchSheet");
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
       const sheetData = await response.json();
-      fetchedData = sheetData; // Overwrite with fetched data if successful
+      fetchedData = sheetData;
     } catch (error) {
       console.error(
         "Error fetching sheet data, using local data instead:",
