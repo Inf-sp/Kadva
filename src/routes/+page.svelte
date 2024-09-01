@@ -100,6 +100,7 @@
 
 <svelte:head>
   <title>ООО «КАДВА СПЕЦТЕХ»</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="icon" type="image/ico" href="/favicon.ico" />
   <meta name="theme-color" content="#000000" />

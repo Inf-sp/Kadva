@@ -25,6 +25,10 @@
     "Наличие",
   ];
 
+  function autofocus(node) {
+    node.focus();
+  }
+
   $: {
     filterData(searchQuery);
     updateVisibleData();
@@ -129,6 +133,7 @@
     материалы ответственно, чтобы избежать простоев.
   </p>
 
+  
   <div class="repair">
     <div class="search-container">
       <div class="form_wrapper">
@@ -137,11 +142,14 @@
           type="text"
           placeholder=" "
           bind:value={searchQuery}
+          use:autofocus
+
         />
         <label for="search">Поиск...</label>
       </div>
     </div>
 
+   
     <table>
       <thead class="desktop-header">
         <tr>
@@ -250,11 +258,12 @@
     font-size: 14px;
   }
 
-  .search-container {
+    .search-container {
     justify-content: center;
     align-items: center;
     margin-bottom: 15px;
   }
+
 
   .form_wrapper {
     height: 48px;

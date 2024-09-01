@@ -12,14 +12,26 @@
       const content = accordion.querySelector(".accordion__content");
       const icon = accordion.querySelector(".accordion__icon");
 
-      head.addEventListener("click", () => {
-        accordion.classList.toggle("active");
-        icon.textContent = accordion.classList.contains("active") ? "−" : "+";
-        if (accordion.classList.contains("active")) {
-          content.style.maxHeight = content.scrollHeight + "px";
-        } else {
-          content.style.maxHeight = null;
-        }
+    const openAccordion = () => {
+      accordion.classList.add("active");
+      icon.textContent = "−";
+      content.style.maxHeight = content.scrollHeight + "px";
+    };
+
+    const closeAccordion = () => {
+      accordion.classList.remove("active");
+      icon.textContent = "+";
+      content.style.maxHeight = null;
+    };
+
+    openAccordion();
+
+    head.addEventListener("click", () => {
+      if (accordion.classList.contains("active")) {
+        closeAccordion();
+      } else {
+        openAccordion();
+      }
       });
     });
   });
