@@ -120,6 +120,8 @@
 <svelte:head>
   <title>Каталог - ООО «КАДВА СПЕЦТЕХ»</title>
   <meta name="theme-color" content="#000000" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
 </svelte:head>
 
 <Nav />
@@ -133,7 +135,6 @@
     материалы ответственно, чтобы избежать простоев.
   </p>
 
-  
   <div class="repair">
     <div class="search-container">
       <div class="form_wrapper">
@@ -143,13 +144,11 @@
           placeholder=" "
           bind:value={searchQuery}
           use:autofocus
-
         />
         <label for="search">Поиск...</label>
       </div>
     </div>
 
-   
     <table>
       <thead class="desktop-header">
         <tr>
@@ -204,10 +203,10 @@
   </ul>
 
   <p class="text">
-    <b>Бренды, с которыми мы работаем: </b> Caterpillar, Komatsu, John Deere, Hitachi, SEM, CASE, New Holland, Hyundai,
-    Doosan и прочие.
+    <b>Бренды, с которыми мы работаем: </b> Caterpillar, Komatsu, John Deere, Hitachi,
+    SEM, CASE, New Holland, Hyundai, Doosan и прочие.
   </p>
-   <p class="text">
+  <p class="text">
     Используйте поисковую строку выше, чтобы найти необходимые запчасти по
     названию, артикулу или модели техники. Наша база данных постоянно
     обновляется, чтобы предоставить вам актуальную информацию о наличии и ценах.
@@ -258,12 +257,11 @@
     font-size: 14px;
   }
 
-    .search-container {
+  .search-container {
     justify-content: center;
     align-items: center;
     margin-bottom: 15px;
   }
-
 
   .form_wrapper {
     height: 48px;

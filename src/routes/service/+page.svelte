@@ -12,26 +12,26 @@
       const content = accordion.querySelector(".accordion__content");
       const icon = accordion.querySelector(".accordion__icon");
 
-    const openAccordion = () => {
-      accordion.classList.add("active");
-      icon.textContent = "−";
-      content.style.maxHeight = content.scrollHeight + "px";
-    };
+      const openAccordion = () => {
+        accordion.classList.add("active");
+        icon.textContent = "−";
+        content.style.maxHeight = content.scrollHeight + "px";
+      };
 
-    const closeAccordion = () => {
-      accordion.classList.remove("active");
-      icon.textContent = "+";
-      content.style.maxHeight = null;
-    };
+      const closeAccordion = () => {
+        accordion.classList.remove("active");
+        icon.textContent = "+";
+        content.style.maxHeight = null;
+      };
 
-    openAccordion();
+      openAccordion();
 
-    head.addEventListener("click", () => {
-      if (accordion.classList.contains("active")) {
-        closeAccordion();
-      } else {
-        openAccordion();
-      }
+      head.addEventListener("click", () => {
+        if (accordion.classList.contains("active")) {
+          closeAccordion();
+        } else {
+          openAccordion();
+        }
       });
     });
   });
@@ -75,7 +75,6 @@
           <div class="accordion__image repair1"></div>
           <div class="accordion__image repair5"></div>
           <div class="accordion__image repair6"></div>
-
         </div>
       </div>
     </div>
@@ -147,7 +146,6 @@
           <div class="accordion__image repair7"></div>
           <div class="accordion__image repair8"></div>
           <div class="accordion__image repair9"></div>
-
         </div>
       </div>
     </div>
@@ -192,8 +190,9 @@
     font-size: 24px;
     font-weight: bold;
     margin-right: 10px;
-    transition: transform 0.3s ease, color 0.3s ease;
-
+    transition:
+      transform 0.3s ease,
+      color 0.3s ease;
   }
 
   .accordion__title {
@@ -275,7 +274,6 @@
     background-image: url("../../images/photo/serv12.jpg");
   }
 
-
   .text {
     color: black;
     font-size: 16px;
@@ -284,7 +282,6 @@
     line-height: 1.5;
     text-align: justify;
   }
-
 
   @media only screen and (max-width: 1024px) {
     .accordion__head {
