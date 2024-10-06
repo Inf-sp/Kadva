@@ -187,16 +187,16 @@
   }
 
   #name,
-#email,
-#phone,
-#message {
-  box-sizing: border-box;
-  padding: 0 16px;
-}
+  #email,
+  #phone,
+  #message {
+    box-sizing: border-box;
+    padding: 0 16px;
+  }
 
-#message {
-  padding: 16px;
-}
+  #message {
+    padding: 16px;
+  }
 
   input::placeholder,
   textarea::placeholder {
@@ -264,22 +264,22 @@
   }
 
   #name,
-#email,
-#phone {
-  width: 100%;
-  height: 35px; /* Увеличил высоту на 10px для комфортного отображения текста */
-  border-radius: 8px;
-  border: 0;
-  margin: 10px 0;
-}
+  #email,
+  #phone {
+    width: 100%;
+    height: 35px; /* Увеличил высоту на 10px для комфортного отображения текста */
+    border-radius: 8px;
+    border: 0;
+    margin: 10px 0;
+  }
 
-#message {
-  width: 100%;
-  height: 80px; /* Увеличил высоту на 20px для учета вертикальных отступов */
-  border-radius: 11px;
-  border: 0;
-  margin: 16px 0;
-}
+  #message {
+    width: 100%;
+    height: 80px; /* Увеличил высоту на 20px для учета вертикальных отступов */
+    border-radius: 11px;
+    border: 0;
+    margin: 16px 0;
+  }
 
   .submit-button {
     width: 100%;
@@ -356,6 +356,12 @@
     textarea {
       padding-left: 0%;
       text-align: center;
+    }
+  }
+
+  @media only screen and (max-width: 400px) {
+    .textbig {
+      margin-top: 0%;
     }
   }
 </style>
