@@ -311,7 +311,7 @@
     padding: 1% 10%;
   }
 
-  @media only screen and (max-width: 800px) {
+  @media only screen and (max-width: 600px) {
     .info {
       flex-direction: column;
       height: 100vh;
@@ -359,7 +359,7 @@
     }
   }
 
-  @media only screen and (max-width: 400px) {
+  @media only screen and (max-width: 375px) {
     .textbig {
       margin-top: 0%;
     }
