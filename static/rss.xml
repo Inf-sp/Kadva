@@ -1,6 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
 
-export async function GET() {
-  const rssFeed = `<?xml version="1.0" encoding="UTF-8"?>
 <rss xmlns:yandex="http://news.yandex.ru"
      xmlns:media="http://search.yahoo.com/mrss/"
      xmlns:turbo="http://turbo.yandex.ru"
@@ -72,11 +71,4 @@ export async function GET() {
             </turbo:content>
         </item>
     </channel>
-</rss>`;
-
-  return new Response(rssFeed, {
-    headers: {
-      'Content-Type': 'application/xml'
-    }
-  });
-}
+    </rss>
