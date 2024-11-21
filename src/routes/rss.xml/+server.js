@@ -10,7 +10,7 @@ export async function GET() {
         <link>https://kadva-spectech.ru</link>
         <description>Надежные запчасти для дорожно-строительной и сельскохозяйственной техники. Оригинальные и аналоговые детали для экскаваторов, тракторов, комбайнов и других видов спецтехники.</description>
         <language>ru</language>
-        <turbo:analytics>98829607</turbo:analytics>
+<turbo:analytics type="Yandex" id="98829607" />
 
         <item turbo="true">
             <turbo:extendedHtml>true</turbo:extendedHtml>
