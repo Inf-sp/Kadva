@@ -1,24 +1,13 @@
 <script>
-  const empty = { name: "", email: "", phone: "", message: "", myCheckbox: false };
+  const empty = { name: "", email: "", phone: "", message: "", consent: false };
 
   let formData = { ...empty };
-  let status = "idle";
+  let sent = false;
 
-  async function handleSubmit() {
-    status = "sending";
-    try {
-      const response = await fetch("/form.html", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({ "form-name": "contact", ...formData }).toString(),
-      });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      formData = { ...empty };
-      status = "sent";
-    } catch (error) {
-      console.error("Formulier niet verzonden:", error);
-      status = "error";
-    }
+  // Portfolioversie: het formulier werkt, maar verstuurt en bewaart niets.
+  function handleSubmit() {
+    formData = { ...empty };
+    sent = true;
   }
 </script>
 
@@ -30,12 +19,12 @@
       <dl>
         <div>
           <dt>Telefoon</dt>
-          <dd><a href="tel:+78007700059">8 800 770-00-59</a></dd>
+          <dd><a href="tel:+78000000000">8 800 000-00-00</a></dd>
           <dd class="note">Gratis bellen binnen Rusland</dd>
         </div>
         <div>
           <dt>E-mail</dt>
-          <dd><a href="mailto:info@oookst.com">info@oookst.com</a></dd>
+          <dd><a href="mailto:info@example.com">info@example.com</a></dd>
         </div>
       </dl>
     </div>
@@ -65,21 +54,17 @@
         ></textarea>
       </div>
       <div class="consent wide">
-        <input type="checkbox" id="myCheckbox" name="myCheckbox" required bind:checked={formData.myCheckbox} />
-        <label for="myCheckbox">
-          Ik ga akkoord met de verwerking van mijn persoonsgegevens volgens het
-          <a href="/pd" target="_blank">privacybeleid (opent in nieuw tabblad)</a>.
+        <input type="checkbox" id="consent" name="consent" required bind:checked={formData.consent} />
+        <label for="consent">
+          Ik heb gelezen hoe deze demo met gegevens omgaat:
+          <a href="/pd" target="_blank">privacy (opent in nieuw tabblad)</a>.
         </label>
       </div>
       <div class="wide">
-        <button class="button" type="submit" disabled={status === "sending"}>
-          {status === "sending" ? "Bezig met versturen" : "Bericht versturen"}
-        </button>
+        <button class="button" type="submit">Bericht versturen</button>
         <p class="status" role="status">
-          {#if status === "sent"}
-            Uw bericht is verstuurd.
-          {:else if status === "error"}
-            Het bericht is niet verstuurd. Probeer het opnieuw of mail naar info@oookst.com.
+          {#if sent}
+            Dit is een demo: uw bericht is niet verstuurd of opgeslagen.
           {/if}
         </p>
       </div>
@@ -87,8 +72,8 @@
   </div>
 
   <div class="wrap legal">
-    <p>© {new Date().getFullYear()} OOO Kadva Spechtech. Alle rechten voorbehouden.</p>
-    <a href="/pd">Privacybeleid</a>
+    <p>Portfolioproject, niet de officiële website van Kadva Spechtech. Contactgegevens en artikelen zijn voorbeelden.</p>
+    <a href="/pd">Privacy</a>
   </div>
 </footer>
 

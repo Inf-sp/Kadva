@@ -1,16 +1,14 @@
 <script>
-  import { onMount } from "svelte";
   import { page } from "$app/stores";
+  import catalog from "$lib/catalog.json";
 
   const PAGE_SIZE = 24;
   const LOAD_MORE = 72;
   const headers = ["Artikel", "Fabrikant", "Code", "Eenheid", "Prijs (₽)", "Voorraad"];
-  // De prijslijst wordt in het Russisch bijgehouden.
-  const units = { шт: "stuk", компл: "set", "к-т": "set", кг: "kg", л: "liter", м: "meter" };
   const number = new Intl.NumberFormat("nl-NL");
 
-  let rows = [];
-  let status = "loading";
+  const rows = catalog.map(toRow);
+
   let query = $page.url.searchParams.get("q") ?? "";
   let limit = PAGE_SIZE;
 
@@ -24,10 +22,9 @@
   }
 
   function toRow(source) {
-    const cells = headers.map((_, index) => String(source[index] ?? "").trim());
-    cells[3] = units[cells[3].toLowerCase().replace(/\.$/, "")] ?? cells[3];
-    const toOrder = cells[5] === "0";
-    if (toOrder) cells[5] = "Op bestelling";
+    const [article, brand, code, unit, price, stock] = source;
+    const toOrder = stock === 0;
+    const cells = [article, brand, code, unit, number.format(price), toOrder ? "Op bestelling" : String(stock)];
     return { cells, toOrder, search: cells.join("\n").toLowerCase() };
   }
 
@@ -46,34 +43,19 @@
     if (from < text.length) parts.push({ text: text.slice(from), hit: false });
     return parts;
   }
-
-  async function load() {
-    status = "loading";
-    try {
-      const response = await fetch("/.netlify/functions/fetchSheet");
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      rows = (await response.json()).map(toRow);
-      status = "ready";
-    } catch (error) {
-      console.error("Catalogus niet geladen:", error);
-      status = "error";
-    }
-  }
-
-  onMount(load);
 </script>
 
 <svelte:head>
   <title>Onderdelen zoeken | Kadva Spechtech</title>
   <meta
     name="description"
-    content="Zoek onderdelen voor zwaar materieel op artikelnummer, naam of merk. Met actuele prijzen en voorraad."
+    content="Zoek onderdelen voor zwaar materieel op artikelnummer, naam of merk."
   />
 </svelte:head>
 
 <div class="wrap page-head">
   <h1>Onderdelen zoeken</h1>
-  <p>Zoek op artikelnummer, naam of merk. Prijzen en voorraad worden doorlopend bijgewerkt.</p>
+  <p>Zoek op artikelnummer, naam of merk. De artikelen, prijzen en voorraad op deze pagina zijn voorbeelden.</p>
 </div>
 
 <div class="search">
@@ -85,31 +67,20 @@
 
 <section class="wrap results" aria-label="Resultaten">
   <p class="count" role="status">
-    {#if status === "loading"}
-      Catalogus wordt geladen.
-    {:else if status === "ready" && needle}
-      {number.format(found.length)} {found.length === 1 ? "artikel" : "artikelen"} gevonden
-    {:else if status === "ready"}
-      {number.format(rows.length)} artikelen in de catalogus
+    {#if needle}
+      {found.length} {found.length === 1 ? "artikel" : "artikelen"} gevonden
+    {:else}
+      {rows.length} voorbeeldartikelen
     {/if}
   </p>
 
-  {#if status === "error"}
-    <div class="message">
-      <h2>De catalogus kan niet worden geladen</h2>
-      <p>
-        Probeer het opnieuw of vraag het onderdeel aan via
-        <a href="mailto:parts@oookst.com">parts@oookst.com</a>.
-      </p>
-      <button class="button" type="button" on:click={load}>Opnieuw laden</button>
-    </div>
-  {:else if status === "ready" && found.length === 0}
+  {#if found.length === 0}
     <div class="message">
       <h2>Geen artikelen gevonden</h2>
       <p>Controleer het artikelnummer of zoek op een deel ervan. Staat uw onderdeel er niet bij, vraag het dan aan.</p>
       <a class="button" href="#offerte">Onderdeel aanvragen</a>
     </div>
-  {:else if visible.length}
+  {:else}
     <table>
       <thead>
         <tr>

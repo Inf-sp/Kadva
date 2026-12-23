@@ -106,8 +106,8 @@
     <h2>Afspraak maken?</h2>
     <p>Bel de serviceafdeling of stuur een bericht. Wij kijken samen met u wat uw machine nodig heeft.</p>
     <p class="links">
-      <a href="tel:+79178110059">+7 917 811-00-59</a>
-      <a href="mailto:service@oookst.com">service@oookst.com</a>
+      <a href="tel:+78000000000">8 800 000-00-00</a>
+      <a href="mailto:service@example.com">service@example.com</a>
     </p>
   </div>
 </section>

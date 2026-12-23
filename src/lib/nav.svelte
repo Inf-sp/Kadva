@@ -46,7 +46,7 @@
       {#each links as { href, label }}
         <a {href} aria-current={$page.url.pathname === href ? "page" : undefined}>{label}</a>
       {/each}
-      <a class="tel" href="tel:+78007700059">8 800 770-00-59</a>
+      <a class="tel" href="tel:+78000000000">8 800 000-00-00</a>
       <a class="button" href="#offerte" on:click={() => (open = false)}>Offerte aanvragen</a>
     </nav>
   </div>

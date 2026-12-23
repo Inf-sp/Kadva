@@ -44,7 +44,7 @@
   </video>
   <div class="panel">
     <h1>Onderdelen voor zwaar materieel</h1>
-    <p>Zoek direct in meer dan 90.000 artikelen voor grondverzet, wegenbouw en landbouw.</p>
+    <p>Zoek onderdelen voor grondverzet, wegenbouw en landbouw.</p>
     <form action="/shop" role="search">
       <label class="visually-hidden" for="q">Artikelnummer of merk</label>
       <input id="q" name="q" type="search" placeholder="Artikelnummer of merk" />
