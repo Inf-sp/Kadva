@@ -1,624 +1,386 @@
 <script>
   import { onMount } from "svelte";
-  import fon from "../video/fon.mp4";
+  import Brands from "$lib/brands.svelte";
+  import video from "../video/fon.mp4";
   import poster from "../video/poster.jpg";
-  import logo from "../images/logo.svg";
-  import envelope from "../images/envelope.svg";
-  import phone from "../images/phone.svg";
-  import buter from "../images/buter.svg";
-  import close from "../images/close.svg";
-  import Footer from "../lib/footer.svelte";
-  import Marquee from "../lib/marquee.svelte";
-  import FlippingCard from "../lib/flippingcard.svelte";
-  import ScrollToTop from "../lib/scrolltotop.svelte";
+  import fon1 from "../images/photo/fon1.jpg";
+  import fon2 from "../images/photo/fon2.jpg";
+  import fon3 from "../images/photo/fon3.jpg";
+  import fon4 from "../images/photo/fon4.jpg";
+  import fon5 from "../images/photo/fon5.jpg";
+  import fon6 from "../images/photo/fon6.jpg";
+  import machine from "../images/photo/serv8.jpg";
 
-  let isBurgerMenuOpen = false;
-  let header;
+  const benefits = [
+    { title: "Magazijn", text: "Een ruime keuze aan originele en vervangende onderdelen voor uw machines.", image: fon1 },
+    { title: "Levering", text: "Wij bezorgen zelf of via een transportbedrijf. Afhalen kan ook.", image: fon2 },
+    { title: "Montage", text: "Onze monteurs plaatsen of vervangen elk onderdeel dat u bij ons koopt.", image: fon3 },
+    { title: "Advies van specialisten", text: "Hulp bij onderhoud, reparatie en het kiezen van het juiste onderdeel.", image: fon4 },
+    { title: "Garantie op alle onderdelen", text: "Op elk onderdeel geldt de garantie van de fabrikant.", image: fon5 },
+    { title: "Korting", text: "Koopt u uw onderdelen bij ons, dan krijgt u korting op onderhoud en reparatie. Vaste klanten krijgen ook korting.", image: fon6 },
+  ];
 
-  function toggleBurgerMenu() {
-    isBurgerMenuOpen = !isBurgerMenuOpen;
-    updateHeaderBackground();
-
-    const contactSection = document.querySelector(".contact");
-    if (contactSection) {
-      if (isBurgerMenuOpen) {
-        contactSection.style.display = "none";
-      } else {
-        contactSection.style.display = "flex";
-      }
-    }
-    const logoSection = document.querySelector(".logo");
-    if (logoSection) {
-      if (isBurgerMenuOpen) {
-        logoSection.style.display = "none";
-      } else {
-        logoSection.style.display = "flex";
-      }
-    }
-  }
-
-  function scrollToAbout() {
-    const Main = document.querySelector(".main");
-    if (Main) {
-      Main.scrollIntoView({ behavior: "smooth" });
-    }
-  }
-
-  function updateHeaderBackground() {
-    if (header) {
-      const scrollPosition = window.pageYOffset;
-      if (scrollPosition > 80 || isBurgerMenuOpen) {
-        header.style.background = "black";
-        header.style.boxShadow = "0px 0px 10px rgba(0, 0, 0, 0.5)";
-      } else {
-        header.style.background = "transparent";
-        header.style.boxShadow = "none";
-      }
-    }
-  }
+  let player;
+  let paused = true;
 
   onMount(() => {
-    header = document.querySelector(".header");
-    let prevScrollpos = window.pageYOffset;
-
-    window.onscroll = function () {
-      const currentScrollPos = window.pageYOffset;
-      if (!isBurgerMenuOpen) {
-        updateHeaderBackground();
-
-        if (currentScrollPos > 80) {
-          header.classList.add("nottop");
-
-          if (prevScrollpos > currentScrollPos) {
-            header.style.top = "0";
-            header.classList.add("up");
-          } else {
-            header.style.top = "-80px";
-            header.classList.remove("up");
-          }
-        } else {
-          header.classList.remove("nottop");
-          header.style.top = "0";
-          header.style.background = "transparent";
-          header.style.boxShadow = "none";
-        }
-      }
-      prevScrollpos = currentScrollPos;
-    };
-
-    updateHeaderBackground();
-
-    return () => {
-      window.onscroll = null;
-    };
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      player.play().catch(() => {});
+    }
   });
-
-  function scrollToBottom() {
-    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
-  }
 </script>
 
 <svelte:head>
-  <title>ООО «КАДВА СПЕЦТЕХ»</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="icon" type="image/png" href="/favicon.png" />
-  <link rel="icon" type="image/ico" href="/favicon.ico" />
-  <meta name="theme-color" content="#000000" />
+  <title>Onderdelen voor zwaar materieel | Kadva Spechtech</title>
   <meta
     name="description"
-    content="Наша компания предоставляет возможность легко
-    и удобно приобрести необходимые запчасти. Мы предлагаем конкурентоспособные цены
-    и оперативную доставку по всей России. Наша команда экспертов всегда готова помочь
-    вам с выбором подходящих деталей."
+    content="Originele en vervangende onderdelen, filters en oliën voor graafmachines, laders, tractoren en ander zwaar materieel. Met advies, montage en levering door heel Rusland."
   />
-  <!-- Yandex.Metrika counter -->
-<script type="text/javascript" >
-  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-  m[i].l=1*new Date();
-  for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-  k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-  (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-
-  ym(98829607, "init", {
-       clickmap:true,
-       trackLinks:true,
-       accurateTrackBounce:true
-  });
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/98829607" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
- 
 </svelte:head>
 
-<div class="main-desktop">
-  <div class="header" bind:this={header}>
-    <button on:click={toggleBurgerMenu} class="burger-menu-button">
-      {#if isBurgerMenuOpen}
-        <img src={close} alt="close" class="close" />
-      {:else}
-        <img src={buter} alt="buter" class="buter" />
-      {/if}
-    </button>
-
-    <div class="logo">
-      <a href="/">
-        <img src={logo} alt="logo" class="logo" />
-      </a>
-    </div>
-    <nav class="menu">
-      <ul class="menufull">
-        <li><a href="/shop">КАТАЛОГ</a></li>
-        <li><a href="/service">СЕРВИС</a></li>
-        <li><a href="/contact">КОНТАКТЫ</a></li>
-      </ul>
-    </nav>
-
-    <div class="contact">
-      <a class="phone" href="tel:+78007700059">
-        <h2 class="textbold">8 800 770-00-59</h2>
-        <p class="textgray">Бесплатно для звонков по РФ</p>
-      </a>
-      <a class="phoneico" href="tel:+78007700059">
-        <img
-          src={phone}
-          alt="phoneico"
-          href="tel:+78007700059"
-          class="phoneico"
-        />
-      </a>
-      <a on:click={scrollToBottom}>
-        <img src={envelope} alt="envelope" class="envelope" /></a
-      >
-    </div>
-  </div>
-
-  <nav class="burger-menu" class:open={isBurgerMenuOpen}>
-    <ul>
-      <li><a href="/shop">КАТАЛОГ</a></li>
-      <li><a href="/service">СЕРВИС</a></li>
-      <li><a href="/contact">КОНТАКТЫ</a></li>
-    </ul>
-  </nav>
-
-  <video
-    pip="false"
-    autoplay
-    muted
-    loop
-    playsinline
-    {poster}
-    id="background-video"
-  >
-    <source src={fon} type="video/mp4" />
+<section class="hero on-dark">
+  <video bind:this={player} bind:paused muted loop playsinline preload="metadata" {poster} aria-hidden="true" tabindex="-1">
+    <source src={video} type="video/mp4" />
   </video>
-  <h1 class="textsmall">Сила в партнерстве</h1>
-
-  <div class="container" role="button" tabindex="0" on:click={scrollToAbout}>
-    <div class="chevron"></div>
-    <div class="chevron"></div>
-    <div class="chevron"></div>
+  <div class="panel">
+    <h1>Onderdelen voor zwaar materieel</h1>
+    <p>Zoek direct in meer dan 90.000 artikelen voor grondverzet, wegenbouw en landbouw.</p>
+    <form action="/shop" role="search">
+      <label class="visually-hidden" for="q">Artikelnummer of merk</label>
+      <input id="q" name="q" type="search" placeholder="Artikelnummer of merk" />
+      <button type="submit">Zoeken</button>
+    </form>
   </div>
-</div>
+  <button class="playback" type="button" on:click={() => (paused = !paused)}>
+    {paused ? "Video afspelen" : "Video pauzeren"}
+  </button>
+</section>
 
-<div class="main">
-  <h1 class="textred"><strong>УВАЖАЕМЫЕ ГОСПОДА!</strong></h1>
-  <p class="text">
-    ООО «КАДВА СПЕЦТЕХ» - это гарантия надёжности и долгой службы вашей
-    спецтехники. Наша компания предоставляет <b>Заказчикам</b> возможность легко
-    и удобно приобрести необходимые запчасти. Мы предлагаем конкурентоспособные цены
-    и оперативную доставку по всей России. Наша команда экспертов всегда готова помочь
-    вам с выбором подходящих деталей.
-  </p>
-
-  <FlippingCard />
-
-  <br />
-  <p class="text">
-    Мы понимаем, что надёжность и производительность вашей спецтехники играют
-    важную роль в вашем бизнесе. Поэтому мы стремимся предоставить нашим
-    <b>Заказчикам</b> только лучшие запчасти и высокий уровень обслуживания.
-    Наша компания — это не просто место покупки, это партнёрство, направленное
-    на взаимовыгодный успех. С нами вы можете быть уверены, что ваша техника
-    всегда будет в отличной рабочей форме. Надёжность, качество
-    и удовлетворённость
-    <b>Заказчиков</b> наши приоритеты.
-  </p>
-  <br />
-
-  <div class="brands">
-    <h1 class="title">
-      Мы являемся прямыми поставщиками запчастей, фильтров и масел
-    </h1>
-    <br />
-
-    <Marquee />
-    <p class="text">
-      Широкий выбор <b>оригинальных</b> и <b>аналоговых</b> запасных запчастей, консультация
-      и помощь в подборе, гарантия качества на всю продаваемую продукцию.
+<section class="wrap intro">
+  <h2>Sterk door samenwerking</h2>
+  <div>
+    <p>
+      Uw machines moeten draaien. Kadva Spechtech levert de onderdelen die daarvoor nodig zijn, tegen
+      scherpe prijzen en met snelle levering door heel Rusland.
+    </p>
+    <p>
+      Weet u niet zeker welk onderdeel past? Onze specialisten zoeken het met u uit. Zo bent u niet alleen
+      klant, maar ook partner.
     </p>
   </div>
-  <br />
-  <div class="brands">
-    <h1 class="title">
-      Качественные решения для безупречной работы вашей спецтехники
-    </h1>
-    <br />
+</section>
 
-    <p class="text">
-      Наши решения подходят для различных сфер применения — от
-      дорожно-строительных работ (<b
-        >экскаваторы, бульдозеры, фронтальные погрузчики, асфальтоукладчики,
-        катки, грейдеры</b
-      >) до сельскохозяйственной деятельности (<b>тракторы, комбайны, косилки</b
-      >). Независимо от масштаба ваших задач, мы готовы предоставить
-      качественные запчасти, чтобы обеспечить бесперебойную работу вашей
-      спецтехники.
-    </p>
+<section class="benefits" aria-labelledby="voordelen">
+  <h2 id="voordelen" class="visually-hidden">Wat wij voor u doen</h2>
+  <ul>
+    {#each benefits as { title, text, image }}
+      <li>
+        <img src={image} alt="" width="600" height="338" loading="lazy" />
+        <div>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </div>
+      </li>
+    {/each}
+  </ul>
+</section>
+
+<section class="wrap brands">
+  <div class="brands-head">
+    <h2>Onderdelen, filters en oliën, rechtstreeks geleverd</h2>
+    <p>Origineel of vervangend, altijd met kwaliteitsgarantie en hulp bij het kiezen.</p>
   </div>
-</div>
+  <Brands />
+</section>
 
-<Footer />
-<ScrollToTop />
+<section class="sectors">
+  <img src={machine} alt="Gele graafmachine op een bouwterrein" width="700" height="300" loading="lazy" />
+  <div class="sectors-text">
+    <h2>Van bouwplaats tot akker</h2>
+    <div class="lists">
+      <div>
+        <h3>Wegenbouw en grondverzet</h3>
+        <ul>
+          <li>Graafmachines</li>
+          <li>Bulldozers</li>
+          <li>Wielladers</li>
+          <li>Asfaltspreidmachines</li>
+          <li>Walsen</li>
+          <li>Graders</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Landbouw</h3>
+        <ul>
+          <li>Tractoren</li>
+          <li>Maaidorsers</li>
+          <li>Maaimachines</li>
+        </ul>
+      </div>
+    </div>
+    <a class="button" href="/service">Bekijk onze service</a>
+  </div>
+</section>
 
 <style>
-  @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
-
-  .main-desktop {
-    min-height: 100vh;
-  }
-
-  .main {
-    padding: 1% 4%;
-    text-align: center;
-  }
-
-  .header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    display: flex;
-    padding: 0% 4%;
-    justify-content: space-between;
-    z-index: 10000;
-    transition:
-      top 0.6s,
-      background-color 0.3s;
-    background: transparent;
-    box-sizing: border-box;
-  }
-
-  .header ul li a {
+  .hero {
+    --snede: clamp(7rem, 17vw, 17rem);
     position: relative;
-    margin: 0 15px;
-    text-decoration: none;
-    color: #fff;
-    letter-spacing: 2px;
-    font-weight: 500;
-    transition: 0.6s;
+    display: grid;
+    grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+    min-height: min(calc(100svh - var(--kop)), 54rem);
+    background: #000;
+    overflow: hidden;
   }
 
-  .burger-menu-button {
-    display: none;
-    background-color: transparent;
-    border: 0;
-    padding: 0;
-    color: white;
-    font-weight: 600;
-  }
-
-  .burger-menu {
-    display: none;
-    position: fixed;
-    left: 0;
-    width: 100%;
-    background-color: black;
-    z-index: 9999;
-    transition: transform 0.3s ease;
-    transform: translateX(-100%);
-  }
-
-  .burger-menu.open {
-    transform: translateX(0);
-  }
-
-  .burger-menu ul {
-    list-style-type: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  .burger-menu li:last-child {
-    padding-bottom: 80vh;
-  }
-
-  .burger-menu a {
-    text-decoration: none;
-    color: white;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    font-size: 20px;
-    text-decoration: none;
-    color: inherit;
-  }
-
-  .burger-menu li {
-    padding: 15% 0% 0% 5%;
-    background-color: black;
-    color: white;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    font-size: 28px;
-  }
-
-  .burger-menu ul :last-child {
-    padding-bottom: 80vh;
-  }
-
-  .burger-menu a:hover {
-    color: red;
-  }
-
-  #background-video {
+  video {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
+    inset: 0 0 0 auto;
+    width: 72%;
     height: 100%;
     object-fit: cover;
-    z-index: -1;
+    object-position: 60% 50%;
   }
 
-  .container {
-    height: 24px;
-    text-align: center;
-    padding: 35% 0% 0% 0%;
+  /* De schuine snede onder 45 graden komt uit het logo. */
+  .panel {
+    position: relative;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    justify-content: center;
+    padding: 4rem calc(var(--snede) * 0.55) 4rem max(var(--rand), calc((100vw - 100rem) / 2 + var(--rand)));
+    background: var(--rood);
+    color: #fff;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--snede)), calc(100% - var(--snede)) 100%, 0 100%);
   }
 
-  .container:hover {
+  .panel p {
+    margin-top: 1.5rem;
+    max-width: 38ch;
+    font-size: 1.25rem;
+    line-height: 1.45;
+  }
+
+  form {
+    display: flex;
+    max-width: 34rem;
+    margin-top: 2.5rem;
+  }
+
+  form input {
+    flex: 1;
+    min-width: 0;
+    height: 3.75rem;
+    padding: 0 1.25rem;
+    border: 0;
+    background: #fff;
+    color: var(--tekst);
+    appearance: none;
+  }
+
+  form input::placeholder {
+    color: var(--grijs);
+    opacity: 1;
+  }
+
+  form button {
+    padding: 0 1.75rem;
+    border: 0;
+    background: var(--tekst);
+    color: #fff;
+    font-weight: 650;
     cursor: pointer;
   }
 
-  .chevron {
+  form button:hover {
+    background: #000;
+  }
+
+  .playback {
     position: absolute;
-    width: 28px;
-    height: 8px;
-    opacity: 0;
-    transform: scale3d(0.5, 0.5, 0.5);
-    animation: move 3s ease-out infinite;
+    right: var(--rand);
+    bottom: 1.5rem;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font-size: 0.9375rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
   }
 
-  .chevron:first-child {
-    animation: move 3s ease-out 1s infinite;
+  .intro {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 1.5rem clamp(2rem, 6vw, 6rem);
+    padding-block: var(--sectie);
   }
 
-  .chevron:nth-child(2) {
-    animation: move 3s ease-out 2s infinite;
+  .intro p {
+    font-size: 1.25rem;
+    line-height: 1.55;
   }
 
-  .chevron:before,
-  .chevron:after {
-    content: " ";
-    position: absolute;
-    top: 0;
-    height: 100%;
-    width: 51%;
-    background: #fff;
+  .intro p + p {
+    margin-top: 1.25rem;
   }
 
-  .chevron:before {
-    left: 0;
-    transform: skew(0deg, 30deg);
+  .benefits {
+    background: var(--staal);
   }
 
-  .chevron:after {
-    right: 0;
-    width: 50%;
-    transform: skew(0deg, -30deg);
-  }
-
-  @keyframes move {
-    25% {
-      opacity: 1;
-    }
-    33% {
-      opacity: 1;
-      transform: translateY(30px);
-    }
-    67% {
-      opacity: 1;
-      transform: translateY(40px);
-    }
-    100% {
-      opacity: 0;
-      transform: translateY(55px) scale3d(0.5, 0.5, 0.5);
-    }
-  }
-
-  @keyframes pulse {
-    to {
-      opacity: 1;
-    }
-  }
-
-  .logo {
-    width: 45px;
-    height: auto;
-    padding: 2px 0px;
-  }
-
-  .envelope,
-  .phoneico {
-    padding-left: 15px;
-    height: 25px;
-  }
-
-  .contact {
-    display: flex;
-    padding-top: 15px;
-    text-align: right;
-  }
-
-  .phoneico {
-    display: none;
-  }
-
-  .contact a {
-    text-decoration: none;
-  }
-
-  .close,
-  .buter {
-    height: 25px;
-  }
-
-  .menufull {
-    gap: 30px;
+  .benefits ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 0;
     list-style: none;
-    padding-top: 15px;
-    margin: 0;
-    display: flex;
-    justify-content: center;
   }
 
-  .menufull a:hover {
-    color: red;
+  .benefits img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
   }
 
-  .menufull a {
-    text-decoration: none;
-    color: inherit;
-    color: white;
-    font-size: 18px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    word-wrap: break-word;
-    text-align: center;
+  .benefits div {
+    padding: 1.75rem clamp(1.25rem, 2.5vw, 2.5rem) 3rem;
   }
 
-  .text {
-    color: black;
-    font-size: 16px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
-    line-height: 1.5;
-    text-align: justify;
+  .benefits li:nth-child(3n + 1) div {
+    padding-left: var(--rand);
   }
 
-  .title {
-    color: black;
-    font-size: 24px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    text-align: center;
+  .benefits p {
+    margin-top: 0.5rem;
+    max-width: 40ch;
   }
 
-  .textred {
-    color: rgb(255, 0, 0);
-    font-size: 24px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    word-wrap: break-word;
-    line-height: 1;
-    min-width: 30%;
-    padding: 1% 3%;
-    text-align: center;
+  .brands {
+    padding-block: var(--sectie);
   }
 
-  .textsmall {
-    color: white;
-    font-size: 18px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    word-wrap: break-word;
-    margin: 0;
-    padding: 5% 0% 0% 4%;
+  .brands-head {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 46rem;
+    margin-bottom: 2.5rem;
   }
 
-  .textgray {
-    color: gray;
-    font-size: 10px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
-    margin-top: 0%;
-    text-decoration: none;
+  .sectors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--staal);
   }
 
-  .textbold {
-    color: white;
-    font-size: 14px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    word-wrap: break-word;
-    line-height: 1;
-    margin: 0;
-    text-decoration: none;
+  .sectors > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9rem), calc(100% - 9rem) 100%, 0 100%);
   }
 
-  @media only screen and (max-width: 1024px) {
-    .text {
-      font-size: 14px;
+  .sectors-text {
+    padding: var(--sectie) var(--rand);
+  }
+
+  .lists {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-block: 2.5rem;
+  }
+
+  .lists ul {
+    margin-top: 1rem;
+    padding: 0;
+    list-style: none;
+    line-height: 1.9;
+  }
+
+  @media (max-width: 60rem) {
+    .hero {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
     }
 
-    .phoneico {
-      display: block;
-    }
-
-    .menufull {
-      display: none;
-    }
-
-    .phone {
-      display: none;
-    }
-
-    .main-desktop {
-      top: 0;
-      left: 0;
+    video {
+      position: static;
       width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
     }
 
-    .header {
-      min-height: 64px;
+    .panel {
+      --snede: 4.5rem;
+      margin-top: calc(var(--snede) * -1);
+      padding: 5rem var(--rand) 3rem;
+      clip-path: polygon(0 0, calc(100% - var(--snede)) 0, 100% var(--snede), 100% 100%, 0 100%);
     }
 
-    .burger-menu,
-    .burger-menu-button {
-      display: block;
+    .panel p {
+      margin-top: 1rem;
+      font-size: 1.125rem;
     }
 
-    .logo {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
+    form {
+      max-width: none;
+      margin-top: 2rem;
     }
 
-    .textsmall {
-      padding: 20% 0% 0% 0%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    form input {
+      padding-inline: 1rem;
     }
 
-    .container {
-      padding: 55% 0% 0% 0%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    form button {
+      padding-inline: 1.25rem;
     }
 
-    .title {
-      font-size: 20px;
+    .playback {
+      top: 0.75rem;
+      bottom: auto;
     }
 
-    .text {
-      margin-top: 0%;
-      font-size: 14px;
+    .intro,
+    .sectors {
+      grid-template-columns: 1fr;
+    }
+
+    .benefits ul {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .benefits li div,
+    .benefits li:nth-child(3n + 1) div {
+      padding: 1.5rem var(--rand) 2.5rem;
+    }
+
+    .sectors > img {
+      aspect-ratio: 16 / 9;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4.5rem), calc(100% - 4.5rem) 100%, 0 100%);
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .benefits ul {
+      grid-template-columns: 1fr;
+    }
+
+    .lists {
+      gap: 1.25rem;
+    }
+
+    .lists h3 {
+      font-size: 1.0625rem;
+    }
+  }
+
+  @media (max-width: 22rem) {
+    .lists {
+      grid-template-columns: 1fr;
     }
   }
 </style>

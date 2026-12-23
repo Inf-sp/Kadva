@@ -1,321 +1,147 @@
 <script>
-  import { onMount } from "svelte";
+  import { page } from "$app/stores";
+  import { afterNavigate } from "$app/navigation";
   import logo from "../images/logo.svg";
-  import envelope from "../images/envelope.svg";
-  import phone from "../images/phone.svg";
-  import buter from "../images/buter.svg";
-  import close from "../images/close.svg";
 
-  let isBurgerMenuOpen = false;
-  let header;
-  let currentPath = "";
+  const links = [
+    { href: "/shop", label: "Onderdelen" },
+    { href: "/service", label: "Service" },
+    { href: "/contact", label: "Contact" },
+  ];
 
+  let open = false;
+  let toggle;
 
-  function toggleBurgerMenu() {
-    isBurgerMenuOpen = !isBurgerMenuOpen;
-    updateHeaderBackground();
+  afterNavigate(() => (open = false));
 
-    const contactSection = document.querySelector(".contact");
-    if (contactSection) {
-      if (isBurgerMenuOpen) {
-        contactSection.style.display = "none"; // Hide .contact section
-      } else {
-        contactSection.style.display = "flex"; // Show .contact section
-      }
-    }
-    const logoSection = document.querySelector(".logo");
-    if (logoSection) {
-      if (isBurgerMenuOpen) {
-        logoSection.style.display = "none"; // Hide .logo section
-      } else {
-        logoSection.style.display = "flex"; // Show .logo section
-      }
+  function onKeydown(event) {
+    if (event.key === "Escape" && open) {
+      open = false;
+      toggle.focus();
     }
   }
-  
-  function scrollToBottom() {
-    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
-  }
-
-  function updateHeaderBackground() {
-    if (header) {
-      const scrollPosition = window.pageYOffset;
-      if (scrollPosition > 80 || isBurgerMenuOpen) {
-        header.style.background = "black";
-        header.style.boxShadow = "0px 0px 10px rgba(0, 0, 0, 0.5)";
-      } else {
-        header.style.background = "black";
-      }
-    }
-  }
-
-  onMount(() => {
-    header = document.querySelector(".header");
-    let prevScrollpos = window.pageYOffset;
-
-    window.onscroll = function () {
-    const currentScrollPos = window.pageYOffset;
-    if (!isBurgerMenuOpen) {
-      updateHeaderBackground();
-      
-      if (currentScrollPos > 80) {
-        header.classList.add("nottop");
-        
-        if (prevScrollpos > currentScrollPos) {
-          header.style.top = "0";
-          header.classList.add("up");
-        } else {
-          header.style.top = "-80px";
-          header.classList.remove("up");
-        }
-      } else {
-        header.classList.remove("nottop");
-        header.style.top = "0"; // Всегда показывать header, когда мы в верхней части страницы
-      }
-    }
-    prevScrollpos = currentScrollPos;
-  };
-
-    updateHeaderBackground();
-
-    currentPath = window.location.pathname;
-
-
-    return () => {
-      window.onscroll = null;
-    };
-  });
 </script>
 
-<div class="main-desktop">
-  <div class="header" bind:this={header}>
-    <button on:click={toggleBurgerMenu} class="burger-menu-button">
-      <img
-        src={isBurgerMenuOpen ? close : buter}
-        alt={isBurgerMenuOpen ? "close" : "buter"}
-        class="menu-icon"
-      />
+<svelte:window on:keydown={onKeydown} />
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/">
+      <img src={logo} alt="" width="44" height="43" />
+      <span>Kadva Spechtech</span>
+    </a>
+
+    <button
+      class="toggle"
+      type="button"
+      bind:this={toggle}
+      aria-expanded={open}
+      aria-controls="menu"
+      on:click={() => (open = !open)}
+    >
+      {open ? "Sluiten" : "Menu"}
     </button>
-    <div class="logo">
-      <a href="/">
-        <img src={logo} alt="logo" class="logo" />
-      </a>
-    </div>
 
-    <nav>
-      <ul class="menufull">
-        <li><a href="/shop" class="{currentPath === '/shop' ? 'active' : ''}">КАТАЛОГ</a></li>
-        <li><a href="/service" class="{currentPath === '/service' ? 'active' : ''}">СЕРВИС</a></li>
-        <li><a href="/contact" class="{currentPath === '/contact' ? 'active' : ''}">КОНТАКТЫ</a></li>
-      </ul>
+    <nav id="menu" class:open aria-label="Hoofdmenu">
+      {#each links as { href, label }}
+        <a {href} aria-current={$page.url.pathname === href ? "page" : undefined}>{label}</a>
+      {/each}
+      <a class="tel" href="tel:+78007700059">8 800 770-00-59</a>
+      <a class="button" href="#offerte" on:click={() => (open = false)}>Offerte aanvragen</a>
     </nav>
-
-    <div class="contact">
-      <a class="phone" href="tel:+78007700059">
-        <h2 class="textbold">8 800 770-00-59</h2>
-        <p class="textgray">Бесплатно для звонков по РФ</p>
-      </a>
-      <a class="phoneico" href="tel:+78007700059" > 
-        <img src={phone} alt="phoneico" href="tel:+78007700059" class="phoneico" />   </a>
-      <a on:click={scrollToBottom}>
-        <img src={envelope} alt="envelope" class="envelope" /></a      >
-    </div>
-  
-    
   </div>
-
-  <nav class="burger-menu" class:open={isBurgerMenuOpen}>
-    <ul>
-      <li><a href="/">ГЛАВНАЯ</a></li>
-      <li><a href="/shop">КАТАЛОГ</a></li>
-      <li><a href="/service">СЕРВИС</a></li>
-      <li><a href="/contact">КОНТАКТЫ</a></li>
-    </ul>
-  </nav>
-</div>
+</header>
 
 <style>
-  @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
-
-  .header {
-    position: fixed;
+  header {
+    position: sticky;
     top: 0;
-    left: 0;
-    width: 100%;
+    z-index: 20;
+    background: #fff;
+    border-bottom: 1px solid var(--lijn);
+  }
+
+  .bar {
     display: flex;
-    padding: 0% 4%;
+    align-items: center;
     justify-content: space-between;
-    z-index: 10000;
-    /* align-items: center; */
-    transition:
-      top 0.6s,
-      background-color 0.3s;
-    box-sizing: border-box;
-    color: white;
+    height: var(--kop);
   }
 
-  .header ul li a {
-    position: relative;
-    margin: 0 15px;
-    text-decoration: none;
-    color: white;
-    letter-spacing: 2px;
-    font-weight: 500;
-    transition: 0.6s;
-  
-  }
-
-  .menufull {
-    gap: 30px;
-    list-style: none;
-    padding-top: 15px;
-    margin: 0;
+  .brand {
     display: flex;
-    justify-content: center;
-  }
-
-  .menufull a:hover {
-    color: red;
-  }
-
-  .menufull a {
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.125rem;
+    font-stretch: 118%;
+    font-weight: 750;
+    letter-spacing: -0.01em;
     text-decoration: none;
-    color: inherit;
-    color: white;
-    font-size: 18px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    word-wrap: break-word;
-    text-align: center;
   }
 
-  .menufull a.active {
-    color: red;
-  }
-
-  .logo {
-    width: 45px;
-    height: auto;
-    padding: 2px 0px;
-  }
-
-  .envelope, .phoneico {
-    padding-left: 15px;
-    height: 25px;
-  }
-
-
-  .contact {
+  nav {
     display: flex;
-    padding-top: 15px;
-    text-align: right;
+    align-items: center;
+    gap: clamp(1.25rem, 2.4vw, 2.5rem);
   }
 
-  .phoneico {
-    display: none;
-  }
-
-  .contact a {
-      text-decoration: none;
-  }
-
-  .textgray {
-    color: gray;
-    font-size: 10px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
-    margin-top: 0%;
+  nav a:not(.button) {
+    padding-block: 0.5rem;
+    font-weight: 550;
     text-decoration: none;
+    box-shadow: inset 0 0 0 var(--rood);
+    transition: box-shadow 0.15s;
   }
 
-  .textbold {
-    color: white;
-    font-size: 14px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    word-wrap: break-word;
-    line-height: 1;
-    margin: 0;
-    text-decoration: none;
-
+  nav a:not(.button):hover,
+  nav a[aria-current] {
+    box-shadow: inset 0 -3px 0 var(--rood);
   }
 
-  .menu-icon {
-    height: 25px;
+  .tel {
+    white-space: nowrap;
   }
 
-  .burger-menu-button {
+  .toggle {
     display: none;
-    background-color: transparent;
-    border: 0;
-    padding: 0;
-    color: white;
-    font-weight: 600;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 2px solid var(--tekst);
+    background: none;
+    font-weight: 650;
+    cursor: pointer;
   }
 
-  .burger-menu {
-    display: none;
-    position: fixed;
-    left: 0;
-    width: 100%;
-    background-color: black;
-     z-index: 9999;
-    transition: transform 0.3s ease;
-    transform: translateX(-100%);
-  }
-
-  .burger-menu.open {
-    transform: translateX(0);
-  }
-
-  .burger-menu ul {
-    list-style-type: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  .burger-menu li {
-    padding: 20% 0% 0% 5%;
-  }
-
-  .burger-menu li:last-child {
-    padding-bottom: 80vh;
-  }
-
-  .burger-menu a {
-    text-decoration: none;
-    color: white;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    font-size: 20px;
-  }
-
-  @media only screen and (max-width: 1024px) {
-    .header {
-      min-height: 64px;
-    }
-
-    
-
-    .phoneico {
+  @media (max-width: 60rem) {
+    .toggle {
       display: block;
     }
 
-    .menufull,
-    .phone {
-      display: none;
-    }
-
-    .logo {
+    nav {
       position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
+      inset: 100% 0 auto;
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      height: calc(100dvh - var(--kop));
+      padding: 1rem var(--rand) 2rem;
+      background: #fff;
+      overflow-y: auto;
     }
 
-    .burger-menu,
-    .burger-menu-button {
-      display: block;
+    nav.open {
+      display: flex;
+    }
+
+    nav a:not(.button) {
+      padding-block: 1.125rem;
+      border-bottom: 1px solid var(--lijn);
+      font-size: 1.5rem;
+    }
+
+    nav .button {
+      margin-top: 2rem;
     }
   }
 </style>

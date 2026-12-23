@@ -1,367 +1,215 @@
 <script>
-  import arrow from "../images/arrow.svg";
+  const empty = { name: "", email: "", phone: "", message: "", myCheckbox: false };
 
-  let formData = {
-    name: "",
-    email: "",
-    phone: "",
-    message: "",
-    myCheckbox: false,
-  };
+  let formData = { ...empty };
+  let status = "idle";
 
-  async function handleSubmit(event) {
-    event.preventDefault();
-
+  async function handleSubmit() {
+    status = "sending";
     try {
       const response = await fetch("/form.html", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({
-          "form-name": "contact",
-          ...formData,
-        }).toString(),
+        body: new URLSearchParams({ "form-name": "contact", ...formData }).toString(),
       });
-
-      if (response.ok) {
-        alert("Форма успешно отправлена!");
-        // Clear the form after successful submission
-        formData = {
-          name: "",
-          email: "",
-          phone: "",
-          message: "",
-          myCheckbox: false,
-        };
-      } else {
-        throw new Error("Ошибка отправки формы");
-      }
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      formData = { ...empty };
+      status = "sent";
     } catch (error) {
-      console.error("Ошибка:", error);
-      alert(
-        "Произошла ошибка при отправке формы. Пожалуйста, попробуйте еще раз."
-      );
+      console.error("Formulier niet verzonden:", error);
+      status = "error";
     }
   }
 </script>
 
-<footer class="info">
-  <div class="feedback">
-    <h1 class="textbig">ОБРАТНАЯ СВЯЗЬ</h1>
-    <div class="footerdesk">
-      <img src={arrow} alt="arrow" class="arrow" />
-      <h2 class="textbold">8 800 770-00-59</h2>
-      <p class="textgray">Бесплатно для звонков по РФ</p>
-      <h2 class="textbold">info@oookst.com</h2>
+<footer class="on-dark">
+  <div class="wrap grid" id="offerte">
+    <div class="intro">
+      <h2>Offerte of service nodig?</h2>
+      <p>Vertel ons om welke machine het gaat en welk onderdeel of welke reparatie u nodig heeft.</p>
+      <dl>
+        <div>
+          <dt>Telefoon</dt>
+          <dd><a href="tel:+78007700059">8 800 770-00-59</a></dd>
+          <dd class="note">Gratis bellen binnen Rusland</dd>
+        </div>
+        <div>
+          <dt>E-mail</dt>
+          <dd><a href="mailto:info@oookst.com">info@oookst.com</a></dd>
+        </div>
+      </dl>
     </div>
-  </div>
 
-  <div class="right-footer">
-    <p class="text">
-      Для запроса коммерческого предложения или сервисного обслуживания напишите
-      нам!
-    </p>
-    <form name="contact" on:submit={handleSubmit}>
-      <input type="hidden" name="form-name" value="contact" />
-      <div class="form">
-        <label for="name">Представьтесь <span class="star">*</span></label>
-        <input
-          type="text"
-          id="name"
-          name="name"
-          placeholder="Как Ваше имя?"
-          required
-          bind:value={formData.name}
-        />
+    <form name="contact" on:submit|preventDefault={handleSubmit}>
+      <div class="field">
+        <label for="name">Naam</label>
+        <input type="text" id="name" name="name" autocomplete="name" required bind:value={formData.name} />
       </div>
-      <div>
-        <label for="email">Электронная почта <span class="star">*</span></label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          placeholder="info@mail.ru"
-          required
-          bind:value={formData.email}
-        />
+      <div class="field">
+        <label for="email">E-mailadres</label>
+        <input type="email" id="email" name="email" autocomplete="email" required bind:value={formData.email} />
       </div>
-      <div>
-        <label for="phone">Телефон</label>
-        <input
-          type="tel"
-          id="phone"
-          name="phone"
-          placeholder="+7 ..."
-          bind:value={formData.phone}
-        />
+      <div class="field wide">
+        <label for="phone">Telefoonnummer (niet verplicht)</label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel" bind:value={formData.phone} />
       </div>
-      <div>
-        <label for="message">Сообщение <span class="star">*</span></label>
+      <div class="field wide">
+        <label for="message">Bericht</label>
         <textarea
           id="message"
           name="message"
-          placeholder="Введите Ваш текст"
+          rows="5"
+          placeholder="Bijvoorbeeld: merk, type machine en artikelnummer"
           required
           bind:value={formData.message}
         ></textarea>
       </div>
-      <div>
-        <input
-          type="checkbox"
-          id="myCheckbox"
-          name="myCheckbox"
-          required
-          bind:checked={formData.myCheckbox}
-        />
-        <label for="myCheckbox" class="textgray">
-          Нажимая "Отправить", я соглашаюсь на обработку моих <a
-            href="/pd"
-            class="textgray"
-            on:click={(e) => {
-              if (
-                !confirm("Вы собираетесь покинуть эту страницу. Продолжить?")
-              ) {
-                e.preventDefault();
-              }
-            }}><b>ПД</b></a
-          > в соответствии с ФЗ №152 от 27.07.2006
+      <div class="consent wide">
+        <input type="checkbox" id="myCheckbox" name="myCheckbox" required bind:checked={formData.myCheckbox} />
+        <label for="myCheckbox">
+          Ik ga akkoord met de verwerking van mijn persoonsgegevens volgens het
+          <a href="/pd" target="_blank">privacybeleid (opent in nieuw tabblad)</a>.
         </label>
-        <button type="submit" class="submit-button">Отправить</button>
+      </div>
+      <div class="wide">
+        <button class="button" type="submit" disabled={status === "sending"}>
+          {status === "sending" ? "Bezig met versturen" : "Bericht versturen"}
+        </button>
+        <p class="status" role="status">
+          {#if status === "sent"}
+            Uw bericht is verstuurd.
+          {:else if status === "error"}
+            Het bericht is niet verstuurd. Probeer het opnieuw of mail naar info@oookst.com.
+          {/if}
+        </p>
       </div>
     </form>
   </div>
 
-  <p class="textregels">
-    Все материалы являются объектом авторского права <b>ООО «КАДВА СПЕЦТЕХ»</b> ©
-    2024
-  </p>
+  <div class="wrap legal">
+    <p>© {new Date().getFullYear()} OOO Kadva Spechtech. Alle rechten voorbehouden.</p>
+    <a href="/pd">Privacybeleid</a>
+  </div>
 </footer>
 
 <style>
-  @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
-
-  .info {
-    background: black;
-    height: 100vh;
-    display: flex;
-    position: relative;
-    margin: 0;
+  footer {
+    background: var(--grafiet);
+    color: #fff;
   }
 
-  .form {
-    padding-top: 5%;
-  }
-  .right-footer {
-    flex: 2;
-    padding: 8% 4%;
-  }
-  .feedback {
-    padding: 8% 0% 0% 4%;
-  }
-  .footerdesk {
-    flex: 1;
+  .grid {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 3rem clamp(3rem, 8vw, 8rem);
+    padding-block: var(--sectie);
   }
 
-  .arrow {
-    height: 250px;
-    padding-bottom: 24%;
+  .intro p {
+    margin-top: 1.25rem;
+    max-width: 40ch;
   }
 
-  input::placeholder {
-    color: gray;
-    font-size: 14px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
-    line-height: 1;
+  dl {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
   }
 
-  input,
-  textarea {
-    color: black;
-    font-size: 14px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
-    line-height: 1;
-    /* padding-left: 16px; */
+  dt,
+  .note {
+    color: #b9c2c8;
+    font-size: 0.9375rem;
   }
 
-  #name,
-  #email,
-  #phone,
-  #message {
-    box-sizing: border-box;
-    padding: 0 16px;
-  }
-
-  #message {
-    padding: 16px;
-  }
-
-  input::placeholder,
-  textarea::placeholder {
-    color: gray;
-    font-size: 14px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    transition: color 0.3s ease;
-  }
-
-  input:focus::placeholder,
-  textarea:focus::placeholder {
-    color: transparent;
-  }
-
-  .textbig {
-    color: white;
-    font-size: 20px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    letter-spacing: 2px;
-    margin-top: 0%;
-  }
-
-  .text {
-    color: white;
-    font-size: 16px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
-    margin: 0%;
-  }
-
-  label {
-    color: white;
-    font-size: 14px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
-    line-height: 1;
-  }
-
-  .star {
-    color: red;
-  }
-
-  .textgray {
-    color: gray;
-    font-size: 12px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
-    margin-top: 0%;
+  dd a {
+    font-size: 1.375rem;
+    font-weight: 650;
     text-decoration: none;
   }
 
-  .textbold {
-    color: white;
-    font-size: 16px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    word-wrap: break-word;
-    line-height: 1;
+  dd a:hover {
+    text-decoration: underline;
+  }
+
+  form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+
+  .field label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 550;
+  }
+
+  .field input,
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    border: 0;
+    background: #fff;
+    color: var(--tekst);
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  ::placeholder {
+    color: var(--grijs);
+    opacity: 1;
+  }
+
+  .consent {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.9375rem;
+  }
+
+  .consent input {
+    flex: none;
+    width: 1.375rem;
+    height: 1.375rem;
     margin: 0;
+    accent-color: var(--rood);
   }
 
-  #name,
-  #email,
-  #phone {
-    width: 100%;
-    height: 35px; /* Увеличил высоту на 10px для комфортного отображения текста */
-    border-radius: 8px;
-    border: 0;
-    margin: 10px 0;
+  .status {
+    min-height: 1.6em;
+    margin-top: 1rem;
   }
 
-  #message {
-    width: 100%;
-    height: 80px; /* Увеличил высоту на 20px для учета вертикальных отступов */
-    border-radius: 11px;
-    border: 0;
-    margin: 16px 0;
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 1.5rem;
+    color: #b9c2c8;
+    font-size: 0.9375rem;
   }
 
-  .submit-button {
-    width: 100%;
-    height: 36px;
-    background: red;
-    border: none;
-    border-radius: 11px;
-    color: white;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    font-size: 14px;
-    text-transform: uppercase;
-    cursor: pointer;
-    margin-top: 10px;
-    padding: 0%;
-  }
-
-  .textregels {
-    color: gray;
-    font-size: 12px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    text-align: center;
-    box-sizing: border-box;
-    padding: 1% 10%;
-  }
-
-  @media only screen and (max-width: 600px) {
-    .info {
-      flex-direction: column;
-      height: 100vh;
-      margin: 0;
-    }
-
-    .footerdesk {
-      display: none;
-    }
-
-    .right-footer {
-      order: 2;
-      padding: 0% 5%;
-      text-align: center;
-    }
-
-    .feedback {
-      text-align: center;
-      margin: 0%;
-      padding: 0%;
-    }
-
-    .textbig {
-      color: white;
-      font-size: 18px;
-      font-family: "Montserrat", sans-serif;
-      font-weight: 600;
-      letter-spacing: 2px;
-      margin-top: 15%;
-    }
-
-    .text {
-      color: white;
-      font-size: 14px;
-      font-family: "Montserrat", sans-serif;
-      font-weight: 300;
-      word-wrap: break-word;
-      margin: 0%;
-    }
-
-    input,
-    textarea {
-      padding-left: 0%;
-      text-align: center;
+  @media (max-width: 60rem) {
+    .grid {
+      grid-template-columns: 1fr;
     }
   }
 
-  @media only screen and (max-width: 375px) {
-    .textbig {
-      margin-top: 0%;
+  @media (max-width: 36rem) {
+    form {
+      grid-template-columns: 1fr;
+    }
+
+    form .button {
+      width: 100%;
     }
   }
 </style>

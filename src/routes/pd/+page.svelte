@@ -1,131 +1,73 @@
-<script>
-    import Nav from "../../lib/nav.svelte";
-    import Footer from "../../lib/footer.svelte";
-    import ScrollToTop from "../../lib/scrolltotop.svelte";
-  </script>
-  
-  <svelte:head>
-    <title>Политика конфиденциальности - ООО «КАДВА СПЕЦТЕХ»</title>
-    <meta name="theme-color" content="#000000" />
-  </svelte:head>
-  
-  <Nav />
-  
-  <div class="main">
-    <h1 class="textbig">ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ</h1>
-    <p class="text">
-      Настоящее Положение о политике конфиденциальности является официальным документом ООО «КАДВА СПЕЦТЕХ» и определяет порядок обработки и защиты информации о физических лицах, пользующихся сервисами, информацией, услугами и продуктами нашего интернет-сайта.
-    </p>
-  
-    <div class="content-container">
-      <div class="content-section">
-        <h3 class="section-title">Обработка персональных данных</h3>
-        <p class="text">
-          Компания осуществляет обработку персональных данных Пользователей в соответствии с Федеральным законом №152-ФЗ от 27.07.2006 "О персональных данных". Мы обязуемся соблюдать конфиденциальность и обеспечивать безопасность персональных данных Пользователей в процессе их обработки.
-        </p>
-      </div>
-  
-      <div class="content-section">
-        <h3 class="section-title">Цели сбора персональных данных</h3>
-        <p class="text">
-          Персональные данные Пользователей Сайта Компании собираются и обрабатываются в следующих целях:
-        </p>
-        <ul class="text">
-          <li>Для коммуникации с Пользователями по их запросам</li>
-          <li>Для предоставления информации о продуктах и услугах Компании</li>
-          <li>Для улучшения качества обслуживания и услуг Компании</li>
-          <li>Для выполнения обязательств перед Пользователями</li>
-        </ul>
-      </div>
-  
-      <div class="content-section">
-        <h3 class="section-title">Конфиденциальность и безопасность</h3>
-        <p class="text">
-          ООО «КАДВА СПЕЦТЕХ» принимает необходимые организационные и технические меры для защиты персональных данных Пользователей от неправомерного или случайного доступа, уничтожения, изменения, блокирования, копирования, распространения, а также от иных неправомерных действий третьих лиц.
-        </p>
-        <p class="text important">
-          Важно: Пожалуйста, не предоставляйте персональную информацию, если вы не согласны с условиями настоящей Политики конфиденциальности.
-        </p>
-      </div>
-  
-      <div class="content-section">
-        <h3 class="section-title">Изменение Политики конфиденциальности</h3>
-        <p class="text">
-          Компания оставляет за собой право вносить изменения в настоящую Политику конфиденциальности. При внесении изменений в актуальной редакции указывается дата последнего обновления. Новая редакция Политики вступает в силу с момента ее размещения на Сайте, если иное не предусмотрено новой редакцией Политики.
-        </p>
-        <p class="text">
-          Действие настоящей Политики не распространяется на действия и интернет-ресурсы третьих лиц.
-        </p>
-      </div>
-    </div>
-  </div>
-  
-  <Footer />
-  <ScrollToTop />
-  
-  <style>
-    @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
-  
-    .main {
-      padding: 1% 4%;
-      text-align: center;
-      padding-top: 95px;
-      font-family: "Montserrat", sans-serif;
-    }
-  
-    .textbig {
-      display: none;
-    }
-  
-    .content-container {
-      margin-top: 30px;
-    }
-  
-    .content-section {
-      margin-bottom: 30px;
-      text-align: left;
-    }
-  
-    .section-title {
-      font-size: 20px;
-      font-weight: 600;
-      color: black;
-      margin-bottom: 15px;
-    }
-  
-    .text {
-      color: black;
-      font-size: 16px;
-      font-weight: 300;
-      word-wrap: break-word;
-      line-height: 1.5;
-      text-align: justify;
-    }
-  
-    .important {
-      font-weight: 400;
-      color: #ff0000;
-    }
-  
-    ul {
-      padding-left: 20px;
-    }
-  
-    @media only screen and (max-width: 1024px) {
-      .section-title {
-        font-size: 18px;
-      }
-      .text {
-        font-size: 14px;
-      }
-      .textbig {
-      margin-top: 0%;
-      font-size: 26px;
-      color: black;
-      font-family: "Montserrat", sans-serif;
-      font-weight: 600;
-      text-align: left;
-      display: block;
-    }
-    }
-  </style>
+<svelte:head>
+  <title>Privacybeleid | Kadva Spechtech</title>
+</svelte:head>
+
+<div class="wrap page-head">
+  <h1>Privacybeleid</h1>
+  <p>
+    Dit privacybeleid is een officieel document van OOO Kadva Spechtech. Het beschrijft hoe wij gegevens
+    verwerken en beschermen van personen die de diensten, informatie en producten op onze website gebruiken.
+  </p>
+</div>
+
+<div class="wrap text">
+  <h2>Verwerking van persoonsgegevens</h2>
+  <p>
+    Wij verwerken persoonsgegevens van gebruikers volgens de Russische federale wet nr. 152-FZ van 27 juli 2006
+    "Over persoonsgegevens". Wij houden deze gegevens vertrouwelijk en zorgen dat ze tijdens de verwerking
+    beveiligd zijn.
+  </p>
+
+  <h2>Waarvoor wij gegevens verzamelen</h2>
+  <p>Wij verzamelen en verwerken persoonsgegevens van gebruikers van de website om:</p>
+  <ul>
+    <li>te reageren op vragen van gebruikers</li>
+    <li>informatie te geven over onze producten en diensten</li>
+    <li>onze service en diensten te verbeteren</li>
+    <li>onze verplichtingen tegenover gebruikers na te komen</li>
+  </ul>
+
+  <h2>Vertrouwelijkheid en beveiliging</h2>
+  <p>
+    OOO Kadva Spechtech neemt de nodige organisatorische en technische maatregelen om persoonsgegevens te
+    beschermen tegen onrechtmatige of onbedoelde toegang, vernietiging, wijziging, blokkering, kopiëren en
+    verspreiding, en tegen ander onrechtmatig handelen van derden.
+  </p>
+  <p><strong>Belangrijk: verstrek geen persoonlijke gegevens als u niet akkoord gaat met dit privacybeleid.</strong></p>
+
+  <h2>Wijzigingen in het privacybeleid</h2>
+  <p>
+    Wij mogen dit privacybeleid wijzigen. Bij een wijziging vermelden wij de datum van de laatste aanpassing. De
+    nieuwe versie geldt vanaf het moment dat deze op de website staat, tenzij in de nieuwe versie iets anders is
+    bepaald.
+  </p>
+  <p>Dit beleid geldt niet voor het handelen en de websites van derden.</p>
+</div>
+
+<style>
+  .text {
+    padding-bottom: var(--sectie);
+  }
+
+  h2 {
+    margin-top: 2.5rem;
+    font-size: 1.5rem;
+  }
+
+  h2:first-child {
+    margin-top: 0;
+  }
+
+  p,
+  ul {
+    margin-top: 0.75rem;
+  }
+
+  .page-head p {
+    margin-top: 0;
+  }
+
+  ul {
+    padding-left: 1.125rem;
+  }
+</style>
