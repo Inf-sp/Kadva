@@ -29,7 +29,7 @@
     <source src={video} type="video/mp4" />
   </video>
   <div class="wrap hero-text">
-    <h1>Sterk door samenwerking</h1>
+    <h1>Uw machines moeten draaien</h1>
     <p>Onderdelen en service voor zwaar materieel</p>
     <a class="button" href="{base}/shop">Bekijk de catalogus</a>
   </div>
@@ -52,8 +52,7 @@
 <section class="wrap block" id="welkom">
   <h2 class="red">Welkom bij Kadva Spechtech</h2>
   <p class="lead">
-    Uw machines moeten draaien. Wij leveren de onderdelen die daarvoor nodig zijn, tegen scherpe prijzen en met
-    snelle levering door heel Rusland. Weet u niet zeker welk onderdeel past? Onze specialisten zoeken het met u
+    Wij leveren onderdelen voor zwaar materieel, tegen scherpe prijzen en met snelle levering door heel Rusland. Weet u niet zeker welk onderdeel past? Onze specialisten zoeken het met u
     uit.
   </p>
   <FlippingCard />
