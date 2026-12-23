@@ -14,7 +14,7 @@
 
   const cards = [
     { title: "Magazijn", text: "Een ruime keuze aan originele en aftermarket onderdelen voor uw machines.", icon: ico1, image: fon1 },
-    { title: "Levering", text: "Wij bezorgen zelf of via een transportbedrijf. Afhalen kan ook.", icon: ico2, image: fon2 },
+    { title: "Levering", text: "Wij bezorgen in heel Nederland. Afhalen in de werkplaats kan ook.", icon: ico2, image: fon2 },
     { title: "Service", text: "Onze monteurs plaatsen of vervangen elk onderdeel dat u bij ons koopt.", icon: ico3, image: fon3 },
     { title: "Deskundig advies", text: "Hulp bij onderhoud, reparatie en het kiezen van het juiste onderdeel.", icon: ico4, image: fon4 },
     { title: "Garantie", text: "Op elk onderdeel geldt de garantie van de fabrikant.", icon: ico5, image: fon5 },
@@ -49,16 +49,32 @@
 <style>
   ul {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: clamp(13rem, 19vw, 18rem);
+    gap: 1rem;
     padding: 0;
     list-style: none;
+  }
+
+  /* Ongelijk raster: het magazijn is de kern, dus het grootste vlak. */
+  li:first-child {
+    grid-area: span 2 / span 2;
+  }
+
+  li:nth-child(4),
+  li:nth-child(5),
+  li:nth-child(6) {
+    grid-column: span 2;
+  }
+
+  li:nth-child(4) {
+    grid-column: 3 / -1;
   }
 
   button {
     display: block;
     width: 100%;
-    height: clamp(13rem, 18vw, 16rem);
+    height: 100%;
     padding: 0;
     border: 0;
     border-radius: var(--radius-kaart);
@@ -85,10 +101,11 @@
     inset: 0;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    align-items: flex-start;
+    justify-content: space-between;
     gap: 1rem;
     padding: 1.5rem;
+    text-align: left;
     border-radius: var(--radius-kaart);
     overflow: hidden;
     backface-visibility: hidden;
@@ -117,10 +134,11 @@
   }
 
   .title {
-    font-size: 1.125rem;
-    font-weight: 700;
-    line-height: 1.3;
-    text-transform: uppercase;
+    padding-right: 2rem;
+    font-size: clamp(1.375rem, 2vw, 1.875rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
   }
 
   .front .hint {
@@ -132,7 +150,8 @@
   .back {
     gap: 0.5rem;
     background: #000;
-    line-height: 1.5;
+    font-size: 1.0625rem;
+    line-height: 1.45;
     transform: rotateY(180deg);
   }
 
@@ -141,23 +160,41 @@
   }
 
   .back-title {
-    font-weight: 700;
+    font-size: 1.375rem;
+    font-weight: 800;
+  }
+
+  li:first-child .back {
+    font-size: clamp(1.125rem, 2vw, 1.75rem);
+    line-height: 1.3;
+  }
+
+  li:first-child .back-title {
+    font-size: clamp(1.375rem, 3vw, 2.5rem);
   }
 
   @media (max-width: 64rem) {
     ul {
       grid-template-columns: 1fr 1fr;
+      grid-auto-rows: 13rem;
+    }
+
+    li:nth-child(4),
+    li:nth-child(5),
+    li:nth-child(6) {
+      grid-column: 1 / -1;
     }
   }
 
   @media (max-width: 40rem) {
     ul {
       grid-template-columns: 1fr;
-      gap: 1rem;
+      grid-auto-rows: 11.5rem;
+      gap: 0.75rem;
     }
 
-    button {
-      height: 11.5rem;
+    li:first-child {
+      grid-area: span 1 / span 1;
     }
   }
 </style>

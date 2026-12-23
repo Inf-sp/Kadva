@@ -1,70 +1,130 @@
 <script>
+  import { afterNavigate, replaceState } from "$app/navigation";
+  import PageHead from "$lib/pagehead.svelte";
+  import image from "../../images/photo/slangen.jpg";
   import catalog from "$lib/catalog.json";
+  import { requested } from "$lib/request.js";
 
   const PAGE_SIZE = 24;
   const LOAD_MORE = 72;
-  const headers = ["Artikel", "Merk", "Code", "Eenheid", "Prijs (₽)", "Voorraad"];
-  const number = new Intl.NumberFormat("nl-NL");
+  const headers = ["Artikel", "Merk", "Code", "Eenheid", "Prijs excl. btw", "Voorraad"];
+  const euro = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" });
+
+  const SEARCHABLE = 3; // Artikel, merk en code; prijs en voorraad geven valse treffers.
 
   const rows = catalog.map(toRow);
+  const brands = [...new Set(catalog.map(([, brand]) => brand))].sort();
 
   let query = "";
+  let brand = "";
   let limit = PAGE_SIZE;
 
-  $: needle = query.trim().toLowerCase();
-  $: found = needle ? rows.filter((row) => row.search.includes(needle)) : rows;
-  $: resetLimit(needle);
+  $: terms = query.split(/\s+/).map(normalize).filter(Boolean);
+  $: pattern = toPattern(terms);
+  $: found = rows.filter((row) => (!brand || row.brand === brand) && terms.every((term) => matches(row, term)));
+  $: resetLimit(query, brand);
   $: visible = found.slice(0, limit);
 
   function resetLimit() {
     limit = PAGE_SIZE;
   }
 
+  // Zoekopdracht en merk staan in de URL, zodat ze blijven staan na 'terug' en deelbaar zijn.
+  afterNavigate(() => {
+    const params = new URLSearchParams(location.search);
+    query = params.get("q") ?? "";
+    brand = brands.find((name) => name === params.get("merk")) ?? "";
+  });
+
+  function saveToUrl() {
+    const url = new URL(location.href);
+    for (const [key, value] of [["q", query.trim()], ["merk", brand]]) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    replaceState(url, {});
+  }
+
+  function chooseBrand(name) {
+    brand = name;
+    saveToUrl();
+  }
+
+  function clearFilters() {
+    query = "";
+    chooseBrand("");
+  }
+
+  function normalize(text) {
+    return text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  }
+
+  // 'filters' vindt ook 'filter'.
+  function singular(term) {
+    return term.length > 4 && term.endsWith("s") ? term.slice(0, -1) : term;
+  }
+
+  function matches(row, term) {
+    return row.search.includes(singular(term));
+  }
+
+  // Letters mogen in de tekst door een streepje of spatie gescheiden zijn: 'sm1455' markeert 'SM-1455'.
+  function toPattern(list) {
+    if (!list.length) return null;
+    const parts = list.map((term) => [...singular(term)].join("[^\\p{L}\\p{N}]?"));
+    return new RegExp(`(${parts.join("|")})`, "giu");
+  }
+
   function toRow(source) {
     const [article, brand, code, unit, price, stock] = source;
     const toOrder = stock === 0;
-    const cells = [article, brand, code, unit, number.format(price), toOrder ? "Op bestelling" : String(stock)];
-    return { cells, toOrder, search: cells.join("\n").toLowerCase() };
+    const cells = [article, brand, code, unit, euro.format(price), toOrder ? "Op bestelling" : String(stock)];
+    return {
+      cells,
+      toOrder,
+      article,
+      brand,
+      request: `${article}, ${brand}, code ${code}`,
+      search: cells.slice(0, SEARCHABLE).map(normalize).join("\n"),
+    };
   }
 
   // Splitst tekst in delen, zodat treffers zonder {@html} gemarkeerd worden.
-  function split(text, term) {
-    if (!term) return [{ text, hit: false }];
-    const lower = text.toLowerCase();
-    const parts = [];
-    let from = 0;
-    let at;
-    while ((at = lower.indexOf(term, from)) !== -1) {
-      if (at > from) parts.push({ text: text.slice(from, at), hit: false });
-      parts.push({ text: text.slice(at, at + term.length), hit: true });
-      from = at + term.length;
-    }
-    if (from < text.length) parts.push({ text: text.slice(from), hit: false });
-    return parts;
+  function split(text, regex) {
+    if (!regex) return [{ text, hit: false }];
+    return text
+      .split(regex)
+      .map((part, index) => ({ text: part, hit: index % 2 === 1 }))
+      .filter((part) => part.text);
   }
 </script>
 
 <svelte:head>
-  <title>Catalogus | Kadva Spechtech</title>
+  <title>Catalogus | Kadva</title>
   <meta
     name="description"
     content="Zoek onderdelen voor zwaar materieel op artikelnummer, naam of merk."
   />
 </svelte:head>
 
-<div class="wrap page-head">
-  <h1>Catalogus</h1>
-  <p>Zoek op artikelnummer, naam of merk. De artikelen, prijzen en voorraad op deze pagina zijn voorbeelden.</p>
-</div>
+<PageHead title="Catalogus" {image}>
+  <p>Voor zakelijke klanten. De artikelen, prijzen en voorraad op deze pagina zijn voorbeelden.</p>
+</PageHead>
 
 <div class="wrap search">
-  <input id="search" type="search" autocomplete="off" placeholder=" " bind:value={query} />
+  <input id="search" type="search" autocomplete="off" placeholder=" " bind:value={query} on:input={saveToUrl} />
   <label for="search">Artikelnummer, naam of merk</label>
+</div>
+
+<div class="wrap brands" role="group" aria-label="Filter op merk">
+  {#each ["", ...brands] as name}
+    <button type="button" aria-pressed={brand === name} on:click={() => chooseBrand(name)}>{name || "Alle merken"}</button>
+  {/each}
 </div>
 
 <section class="wrap results" aria-label="Resultaten">
   <p class="count" role="status">
-    {#if needle}
+    {#if terms.length || brand}
       {found.length} {found.length === 1 ? "artikel" : "artikelen"} gevonden
     {:else}
       {rows.length} voorbeeldartikelen
@@ -75,7 +135,10 @@
     <div class="message">
       <h2>Geen artikelen gevonden voor “{query.trim()}”</h2>
       <p>Controleer het artikelnummer of zoek op een deel ervan. Staat uw onderdeel er niet bij? Vraag het bij ons aan.</p>
-      <a class="button" href="#offerte">Vraag een onderdeel aan</a>
+      <div class="actions">
+        <a class="button" href="#offerte" on:click={() => requested.set([query.trim(), brand].filter(Boolean).join(", "))}>Vraag een onderdeel aan</a>
+        <button class="clear" type="button" on:click={clearFilters}>Wis filters</button>
+      </div>
     </div>
   {:else}
     <table>
@@ -84,6 +147,7 @@
           {#each headers as header, index}
             <th scope="col" class:num={index === 4}>{header}</th>
           {/each}
+          <th scope="col"><span class="visually-hidden">Aanvragen</span></th>
         </tr>
       </thead>
       <tbody>
@@ -91,9 +155,12 @@
           <tr>
             {#each row.cells as cell, index}
               <td data-label={headers[index]} class:num={index === 4} class:order={index === 5 && row.toOrder}>
-                <span>{#each split(cell, needle) as part}{#if part.hit}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}</span>
+                <span>{#each split(cell, index < SEARCHABLE ? pattern : null) as part}{#if part.hit}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}</span>
               </td>
             {/each}
+            <td class="request">
+              <a href="#offerte" aria-label="Vraag aan: {row.article}" on:click={() => requested.set(row.request)}>Vraag aan</a>
+            </td>
           </tr>
         {/each}
       </tbody>
@@ -112,7 +179,7 @@
         Tandpunten, graaftanden en snijmessen voor graafmachines en laders slijten het eerst. Vervangt u ze
         op tijd, dan blijft uw machine veilig en voorkomt u stilstand.
       </p>
-      <p>U kiest uit originele en aftermarket delen, allebei met fabrieksgarantie.</p>
+      <p>U kiest uit originele en aftermarket delen.</p>
     </div>
     <div>
       <h3>In ons assortiment</h3>
@@ -134,6 +201,7 @@
 <style>
   .search {
     position: relative;
+    margin-top: clamp(2rem, 4vw, 3rem);
   }
 
   .search input {
@@ -174,6 +242,34 @@
     color: var(--rood);
     font-size: 0.8125rem;
     font-weight: 600;
+  }
+
+  .brands {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 1rem;
+  }
+
+  .brands button {
+    flex: none;
+    min-height: 2.75rem;
+    padding: 0.25rem 1rem;
+    border: 1px solid #767676;
+    border-radius: var(--radius);
+    background: #fff;
+    font-size: 0.9375rem;
+    cursor: pointer;
+  }
+
+  .brands button:hover {
+    border-color: #000;
+  }
+
+  .brands button[aria-pressed="true"] {
+    border-color: #000;
+    background: #000;
+    color: #fff;
   }
 
   .results {
@@ -233,6 +329,38 @@
   .order {
     color: var(--rood);
     font-weight: 600;
+  }
+
+  .request {
+    text-align: right;
+  }
+
+  .request a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+    font-weight: 600;
+  }
+
+  .request a:hover {
+    color: var(--rood);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+  }
+
+  .clear {
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
   }
 
   mark {
@@ -298,8 +426,16 @@
       display: block;
     }
 
+    .brands {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
     tr {
-      display: block;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem 1rem;
       margin-bottom: 1rem;
       padding: 1rem 1.25rem;
       border: 1px solid var(--lijn);
@@ -308,9 +444,9 @@
 
     td,
     td.num {
-      display: grid;
-      grid-template-columns: 7rem 1fr;
-      padding: 0.1875rem 0;
+      display: block;
+      padding: 0;
+      line-height: 1.4;
       border: 0;
       text-align: left;
       white-space: normal;
@@ -318,19 +454,30 @@
 
     td::before {
       content: attr(data-label);
+      display: block;
+      font-size: 0.8125rem;
       color: var(--grijs);
       font-weight: 400;
     }
 
     td:first-child {
-      display: block;
+      grid-column: 1 / -1;
       width: auto;
-      margin-bottom: 0.375rem;
       font-size: 1.0625rem;
     }
 
-    td:first-child::before {
+    td:first-child::before,
+    td.request::before {
       content: none;
+    }
+
+    td.request a {
+      justify-content: center;
+      width: 100%;
+      min-height: 2.75rem;
+      border: 1px solid #000;
+      border-radius: var(--radius);
+      text-decoration: none;
     }
 
     .more {

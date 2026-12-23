@@ -1,18 +1,30 @@
 <script>
   import { base } from "$app/paths";
   import arrow from "../images/arrow.svg";
+  import { requested } from "$lib/request.js";
 
-  const empty = { name: "", email: "", phone: "", message: "", consent: false };
+  const empty = { name: "", email: "", phone: "", message: "" };
 
   let formData = { ...empty };
   let sent = false;
+  let messageField;
+
+  $: if ($requested) addToMessage($requested);
+
+  // Vult het bericht aan, zodat een klant meerdere artikelen in één keer kan aanvragen.
+  function addToMessage(item) {
+    const lines = formData.message.split("\n");
+    if (!lines.includes(item)) formData.message = [formData.message.trimEnd(), item].filter(Boolean).join("\n");
+    messageField?.setCustomValidity(""); // Invullen via code geeft geen input-event.
+    sent = false;
+    requested.set(null);
+  }
 
   // Eigen meldingen: de standaardteksten volgen de taal van de browser, niet die van de site.
   const errors = {
     name: "Vul uw naam in.",
     email: "Vul uw e-mailadres in, zodat wij kunnen antwoorden.",
     message: "Schrijf kort wat u nodig heeft.",
-    consent: "Vink dit vakje aan om uw bericht te versturen.",
   };
 
   function showError({ target }) {
@@ -36,18 +48,17 @@
 <footer class="on-dark">
   <div class="wrap grid" id="offerte">
     <div class="intro">
-      <h2>Neem contact op</h2>
+      <h2>Wat heeft uw machine nodig?</h2>
       <img class="arrow" src={arrow} alt="" />
       <div class="direct">
-        <a href="tel:+78000000000">8 800 000-00-00</a>
-        <span>Gratis bellen binnen Rusland</span>
-        <a href="mailto:info@example.com">info@example.com</a>
+        <a href="mailto:info@kadva.example">info@kadva.example</a>
+        <span>Maandag t/m vrijdag van 7.30 tot 17.00 uur</span>
       </div>
     </div>
 
     <form name="contact" on:submit|preventDefault={handleSubmit} on:invalid|capture={showError} on:input={clearError}>
       <p class="wide">Wilt u een offerte of heeft u service nodig? Stuur ons een bericht.</p>
-      <p class="note wide">Velden met een * zijn verplicht. Dit formulier is een demo en verstuurt niets.</p>
+      <p class="note wide">Velden met een * zijn verplicht. Dit formulier is een demo en verstuurt niets. Lees de <a href="{base}/privacy">privacyverklaring</a>.</p>
       <div class="field">
         <label for="name">Naam <span class="star" aria-hidden="true">*</span></label>
         <input type="text" id="name" name="name" autocomplete="name" required bind:value={formData.name} />
@@ -69,14 +80,8 @@
           placeholder="Bijvoorbeeld: merk, type machine en artikelnummer"
           required
           bind:value={formData.message}
+          bind:this={messageField}
         ></textarea>
-      </div>
-      <div class="consent wide">
-        <input type="checkbox" id="consent" name="consent" required bind:checked={formData.consent} />
-        <label for="consent">
-          Ik heb de <a href="{base}/pd" target="_blank">privacyverklaring (opent in nieuw tabblad)</a> gelezen.
-          <span class="star" aria-hidden="true">*</span>
-        </label>
       </div>
       <div class="wide">
         <button class="button" type="submit">Verstuur bericht</button>
@@ -90,8 +95,9 @@
   </div>
 
   <div class="wrap legal">
-    <p>Portfolioproject, niet de officiële website van Kadva Spechtech. Contactgegevens en artikelen zijn voorbeelden.</p>
-    <a href="{base}/pd">Privacyverklaring</a>
+    <p>Portfolioproject. Hier wordt niets verkocht en alle gegevens zijn voorbeelden.</p>
+    <a href="{base}/colofon">Colofon</a>
+    <a href="{base}/privacy">Privacyverklaring</a>
   </div>
 </footer>
 
@@ -103,7 +109,7 @@
 
   .grid {
     display: grid;
-    grid-template-columns: 1fr 2fr;
+    grid-template-columns: 5fr 7fr;
     gap: 2.5rem clamp(2.5rem, 6vw, 6rem);
     padding-block: var(--sectie) clamp(2.5rem, 5vw, 4rem);
   }
@@ -114,9 +120,9 @@
   }
 
   h2 {
-    font-size: 1.375rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    max-width: 10ch;
+    font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+    line-height: 1;
   }
 
   .arrow {
@@ -190,21 +196,6 @@
   ::placeholder {
     color: #6b6b6b;
     opacity: 1;
-  }
-
-  .consent {
-    display: flex;
-    gap: 0.75rem;
-    color: #cfcfcf;
-    font-size: 0.875rem;
-  }
-
-  .consent input {
-    flex: none;
-    width: 1.375rem;
-    height: 1.375rem;
-    margin: 0;
-    accent-color: var(--rood);
   }
 
   .button {

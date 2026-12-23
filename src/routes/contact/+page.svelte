@@ -1,88 +1,67 @@
 <script>
-  import photo from "../../images/photo/serv8.jpg";
-  import parts from "../../images/worker1.png";
-  import service from "../../images/worker2.png";
+  import PageHead from "$lib/pagehead.svelte";
+  import image from "../../images/photo/bak.jpg";
 
   const departments = [
-    { title: "Afdeling onderdelen", email: "parts@example.com", image: parts },
-    { title: "Afdeling service", email: "service@example.com", image: service },
+    { title: "Onderdelen", text: "Prijzen, levertijden en het juiste artikelnummer.", email: "onderdelen@kadva.example" },
+    { title: "Service", text: "Onderhoud, storingen en montage op locatie.", email: "service@kadva.example" },
+    { title: "Algemeen", text: "Al het andere.", email: "info@kadva.example" },
   ];
 </script>
 
 <svelte:head>
-  <title>Contact | Kadva Spechtech</title>
-  <meta name="description" content="Contactgegevens en openingstijden van Kadva Spechtech in Samara, Rusland." />
+  <title>Contact | Kadva</title>
+  <meta name="description" content="Stel uw vraag over onderdelen, onderhoud of montage van zwaar materieel." />
 </svelte:head>
 
-<div class="wrap page-head">
-  <h1>Contact</h1>
-</div>
+<PageHead title="Contact" {image}>
+  <p>Weet u het artikelnummer? Zet het in uw bericht, dan zoeken wij gericht.</p>
+</PageHead>
 
 <div class="wrap grid">
-  <img class="photo" src={photo} alt="Gele graafmachine op een bouwterrein" width="700" height="300" />
-
-  <div>
-    <h2>Kantoor</h2>
-    <p>
-      Samara, Rusland<br />
-      <a href="tel:+78000000000">8 800 000-00-00</a> (gratis binnen Rusland)<br />
-      <a href="mailto:info@example.com">info@example.com</a>
-    </p>
-    <p>
-      Maandag t/m vrijdag van 9.00 tot 18.00 uur (lokale tijd)<br />
-      Zaterdag en zondag gesloten
-    </p>
-
-    <div class="departments">
-      {#each departments as { title, email, image }}
-        <section>
-          <img src={image} alt="" width="120" height="120" />
-          <h2>{title}</h2>
-          <p><a href="mailto:{email}">{email}</a></p>
-        </section>
-      {/each}
-    </div>
-  </div>
+  {#each departments as { title, text, email }}
+    <section>
+      <h2>{title}</h2>
+      <p>{text}</p>
+      <a href="mailto:{email}">{email}</a>
+    </section>
+  {/each}
+  <section class="hours">
+    <h2>Werkplaats Rotterdam</h2>
+    <p>Maandag t/m vrijdag van 7.30 tot 17.00 uur. In het weekend en op feestdagen gesloten.</p>
+  </section>
 </div>
 
 <style>
   .grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5rem clamp(2rem, 5vw, 5rem);
-    padding-bottom: var(--sectie);
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 clamp(1.5rem, 4vw, 4rem);
+    padding-block: clamp(1.5rem, 4vw, 3rem) var(--sectie);
   }
 
-  .photo {
-    width: 100%;
-    height: 100%;
-    min-height: 30rem;
-    border-radius: var(--radius-kaart);
-    object-fit: cover;
-    object-position: 65% 50%;
-  }
-
-  h2 {
-    font-size: 1.25rem;
+  section {
+    padding-block: 2rem;
   }
 
   p {
-    margin-top: 0.75rem;
+    margin-block: 0.5rem 0.75rem;
   }
 
-  .departments {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-    margin-top: 2.5rem;
+  a {
+    display: inline-block;
+    padding-block: 0.375rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
   }
 
-  .departments img {
-    margin: 0 0 1rem -0.75rem;
+  a:hover {
+    color: var(--rood);
   }
 
-  .departments p {
-    margin-top: 0.25rem;
+  .hours {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--lijn);
   }
 
   @media (max-width: 64rem) {
@@ -90,16 +69,8 @@
       grid-template-columns: 1fr;
     }
 
-    .photo {
-      height: auto;
-      min-height: 0;
-      aspect-ratio: 16 / 9;
-    }
-  }
-
-  @media (max-width: 26rem) {
-    .departments {
-      grid-template-columns: 1fr;
+    section {
+      padding-block: 1.25rem;
     }
   }
 </style>
