@@ -135,8 +135,8 @@
       <h2>Geen artikelen gevonden</h2>
       <p>Controleer het artikelnummer of zoek op een deel ervan. Staat uw onderdeel er niet bij, vraag het dan aan.</p>
       <div class="actions">
-        <a class="button" href="#offerte" on:click={() => requested.set([query.trim(), brand].filter(Boolean).join(", "))}>Onderdeel aanvragen</a>
-        <button class="clear" type="button" on:click={clearFilters}>Filters wissen</button>
+        <a class="button" href="#offerte" on:click={() => requested.set([query.trim(), brand].filter(Boolean).join(", "))}>Vraag een onderdeel aan</a>
+        <button class="clear" type="button" on:click={clearFilters}>Wis filters</button>
       </div>
     </div>
   {:else}
@@ -158,7 +158,7 @@
               </td>
             {/each}
             <td class="request">
-              <a href="#offerte" aria-label="{row.article} aanvragen" on:click={() => requested.set(row.request)}>Aanvragen</a>
+              <a href="#offerte" aria-label="Vraag aan: {row.article}" on:click={() => requested.set(row.request)}>Vraag aan</a>
             </td>
           </tr>
         {/each}
