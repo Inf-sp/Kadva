@@ -21,8 +21,8 @@
       id: "onderhoud",
       title: "Volledig onderhoud en reparatie",
       text: [
-        "Onze ervaren monteurs lossen elk probleem met uw machine op. Elk jaar halen zij opnieuw hun certificering in een trainingscentrum.",
-        "Bij onderhoud kiest u zelf: originele verbruiksdelen of vervangende delen van goede kwaliteit.",
+        "Onze ervaren monteurs sporen de storing op en verhelpen die. Elk jaar halen zij opnieuw hun certificering in een trainingscentrum.",
+        "Bij onderhoud kiest u zelf: originele of aftermarket verbruiksdelen.",
       ],
       images: [
         [3, "Brandstof- en luchtfilters voor zware machines"],
@@ -72,7 +72,7 @@
   <h1>Service</h1>
   <p>
     Wij onderhouden en repareren brandstofsystemen, hydrauliek en grote aggregaten. Filters en veelgebruikte
-    verbruiksdelen liggen altijd op voorraad.
+    verbruiksdelen liggen meestal op voorraad.
   </p>
 </div>
 
@@ -106,8 +106,8 @@
 
   <div class="closing">
     <h2>Laat uw machines onderhouden door vakmensen</h2>
-    <p>Stuur een bericht voor advies of een afspraak. Wij kijken samen met u wat uw machine nodig heeft.</p>
-    <a class="button" href="#offerte">Afspraak maken</a>
+    <p>Vertel ons welke machine u heeft en wat er speelt. Wij kijken samen met u wat er nodig is.</p>
+    <a class="button" href="#offerte">Vraag een afspraak aan</a>
   </div>
 </div>
 

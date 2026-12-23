@@ -20,7 +20,7 @@
   <title>Onderdelen voor zwaar materieel | Kadva Spechtech</title>
   <meta
     name="description"
-    content="Originele en vervangende onderdelen, filters en oliën voor graafmachines, laders, tractoren en ander zwaar materieel. Met advies, montage en levering door heel Rusland."
+    content="Originele en aftermarket onderdelen, filters en oliën voor graafmachines, laders, tractoren en ander zwaar materieel. Met advies, montage en levering door heel Rusland."
   />
 </svelte:head>
 
@@ -66,8 +66,7 @@
   <Marquee />
   <div class="wrap">
     <p>
-      Een ruime keuze aan <b>originele</b> en <b>vervangende</b> onderdelen, met kwaliteitsgarantie en hulp bij het
-      kiezen.
+      Kies uit <b>originele</b> en <b>aftermarket</b> onderdelen, met fabrieksgarantie en hulp bij het kiezen.
     </p>
   </div>
 </section>
