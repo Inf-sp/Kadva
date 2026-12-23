@@ -5,10 +5,10 @@
 
   const PAGE_SIZE = 24;
   const LOAD_MORE = 72;
-  const headers = ["Artikel", "Fabrikant", "Code", "Eenheid", "Prijs (₽)", "Voorraad"];
+  const headers = ["Artikel", "Merk", "Code", "Eenheid", "Prijs (₽)", "Voorraad"];
   const number = new Intl.NumberFormat("nl-NL");
 
-  const SEARCHABLE = 3; // Artikel, fabrikant en code; prijs en voorraad geven valse treffers.
+  const SEARCHABLE = 3; // Artikel, merk en code; prijs en voorraad geven valse treffers.
 
   const rows = catalog.map(toRow);
   const brands = [...new Set(catalog.map(([, brand]) => brand))].sort();
@@ -132,8 +132,8 @@
 
   {#if found.length === 0}
     <div class="message">
-      <h2>Geen artikelen gevonden</h2>
-      <p>Controleer het artikelnummer of zoek op een deel ervan. Staat uw onderdeel er niet bij, vraag het dan aan.</p>
+      <h2>Geen artikelen gevonden voor “{query.trim()}”</h2>
+      <p>Controleer het artikelnummer of zoek op een deel ervan. Staat uw onderdeel er niet bij? Vraag het bij ons aan.</p>
       <div class="actions">
         <a class="button" href="#offerte" on:click={() => requested.set([query.trim(), brand].filter(Boolean).join(", "))}>Vraag een onderdeel aan</a>
         <button class="clear" type="button" on:click={clearFilters}>Wis filters</button>
@@ -165,7 +165,7 @@
       </tbody>
     </table>
     {#if visible.length < found.length}
-      <button class="button more" type="button" on:click={() => (limit += LOAD_MORE)}>Meer artikelen tonen</button>
+      <button class="button more" type="button" on:click={() => (limit += LOAD_MORE)}>Toon meer artikelen</button>
     {/if}
   {/if}
 </section>
@@ -173,12 +173,12 @@
 <section class="range">
   <div class="wrap grid">
     <div>
-      <h2>Slijtdelen op voorraad</h2>
+      <h2>Vervang slijtdelen op tijd</h2>
       <p>
-        Tandpunten, graaftanden en snijmessen voor graafmachines en laders slijten het eerst. Vervang ze op tijd,
-        dan blijft uw machine veilig en voorkomt u stilstand.
+        Tandpunten, graaftanden en snijmessen voor graafmachines en laders slijten het eerst. Vervangt u ze
+        op tijd, dan blijft uw machine veilig en voorkomt u stilstand.
       </p>
-      <p>U kiest uit originele delen met garantie en vervangende delen van goede kwaliteit.</p>
+      <p>U kiest uit originele en aftermarket delen, allebei met fabrieksgarantie.</p>
     </div>
     <div>
       <h3>In ons assortiment</h3>
@@ -191,7 +191,7 @@
       </ul>
       <h3>Merken</h3>
       <p>
-        Onder meer Caterpillar, Komatsu, John Deere, Hitachi, SEM, CASE, New Holland, Hyundai en Doosan.
+        Onder meer Caterpillar, Komatsu, John Deere, Hitachi, CASE, New Holland, Hyundai en Doosan.
       </p>
     </div>
   </div>

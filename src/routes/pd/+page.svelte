@@ -1,9 +1,9 @@
 <svelte:head>
-  <title>Privacy | Kadva Spechtech</title>
+  <title>Privacyverklaring | Kadva Spechtech</title>
 </svelte:head>
 
 <div class="wrap page-head">
-  <h1>Privacy</h1>
+  <h1>Privacyverklaring</h1>
   <p>
     Dit is een portfolioversie van een website. De site plaatst geen cookies, meet geen bezoek en vraagt geen
     gegevens op bij andere diensten.
