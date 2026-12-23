@@ -7,6 +7,25 @@
   let formData = { ...empty };
   let sent = false;
 
+  // Eigen meldingen: de standaardteksten volgen de taal van de browser, niet die van de site.
+  const errors = {
+    name: "Vul uw naam in.",
+    email: "Vul uw e-mailadres in, zodat wij kunnen antwoorden.",
+    message: "Schrijf kort wat u nodig heeft.",
+    consent: "Vink dit vakje aan om uw bericht te versturen.",
+  };
+
+  function showError({ target }) {
+    // Een oude eigen melding telt mee in validity, dus eerst wissen.
+    target.setCustomValidity("");
+    if (target.validity.valid) return;
+    target.setCustomValidity(
+      target.validity.typeMismatch ? "Dit e-mailadres klopt niet. Gebruik de vorm naam@voorbeeld.nl." : errors[target.name]
+    );
+  }
+
+  const clearError = ({ target }) => target.setCustomValidity("");
+
   // Portfolioversie: het formulier werkt, maar verstuurt en bewaart niets.
   function handleSubmit() {
     formData = { ...empty };
@@ -26,8 +45,9 @@
       </div>
     </div>
 
-    <form name="contact" on:submit|preventDefault={handleSubmit}>
+    <form name="contact" on:submit|preventDefault={handleSubmit} on:invalid|capture={showError} on:input={clearError}>
       <p class="wide">Wilt u een offerte of heeft u service nodig? Stuur ons een bericht.</p>
+      <p class="note wide">Velden met een * zijn verplicht. Dit formulier is een demo en verstuurt niets.</p>
       <div class="field">
         <label for="name">Naam <span class="star" aria-hidden="true">*</span></label>
         <input type="text" id="name" name="name" autocomplete="name" required bind:value={formData.name} />
@@ -54,15 +74,15 @@
       <div class="consent wide">
         <input type="checkbox" id="consent" name="consent" required bind:checked={formData.consent} />
         <label for="consent">
-          Ik heb gelezen hoe deze demo met gegevens omgaat:
-          <a href="{base}/pd" target="_blank">privacy (opent in nieuw tabblad)</a>.
+          Ik heb de <a href="{base}/pd" target="_blank">privacyverklaring (opent in nieuw tabblad)</a> gelezen.
+          <span class="star" aria-hidden="true">*</span>
         </label>
       </div>
       <div class="wide">
-        <button class="button" type="submit">Bericht versturen</button>
+        <button class="button" type="submit">Verstuur bericht</button>
         <p class="status" role="status">
           {#if sent}
-            Dit is een demo: uw bericht is niet verstuurd of opgeslagen.
+            Het formulier is goed ingevuld. Dit is een demo, dus uw bericht is niet verstuurd of opgeslagen.
           {/if}
         </p>
       </div>
@@ -71,7 +91,7 @@
 
   <div class="wrap legal">
     <p>Portfolioproject, niet de officiële website van Kadva Spechtech. Contactgegevens en artikelen zijn voorbeelden.</p>
-    <a href="{base}/pd">Privacy</a>
+    <a href="{base}/pd">Privacyverklaring</a>
   </div>
 </footer>
 
@@ -134,6 +154,11 @@
 
   .wide {
     grid-column: 1 / -1;
+  }
+
+  .note {
+    color: #cfcfcf;
+    font-size: 0.875rem;
   }
 
   .field label {

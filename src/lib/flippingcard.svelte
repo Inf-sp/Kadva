@@ -13,12 +13,12 @@
   import fon6 from "../images/photo/fon6.jpg";
 
   const cards = [
-    { title: "Magazijn", text: "Een ruime keuze aan originele en vervangende onderdelen voor uw machines.", icon: ico1, image: fon1 },
+    { title: "Magazijn", text: "Een ruime keuze aan originele en aftermarket onderdelen voor uw machines.", icon: ico1, image: fon1 },
     { title: "Levering", text: "Wij bezorgen zelf of via een transportbedrijf. Afhalen kan ook.", icon: ico2, image: fon2 },
     { title: "Service", text: "Onze monteurs plaatsen of vervangen elk onderdeel dat u bij ons koopt.", icon: ico3, image: fon3 },
     { title: "Deskundig advies", text: "Hulp bij onderhoud, reparatie en het kiezen van het juiste onderdeel.", icon: ico4, image: fon4 },
-    { title: "Garantie op alle onderdelen", text: "Op elk onderdeel geldt de garantie van de fabrikant.", icon: ico5, image: fon5 },
-    { title: "Korting", text: "Koopt u onderdelen bij ons, dan krijgt u korting op onderhoud en reparatie. Vaste klanten krijgen ook korting.", icon: ico6, image: fon6 },
+    { title: "Garantie", text: "Op elk onderdeel geldt de garantie van de fabrikant.", icon: ico5, image: fon5 },
+    { title: "Korting", text: "Korting op onderhoud en reparatie als u de onderdelen bij ons koopt. Ook voor vaste klanten.", icon: ico6, image: fon6 },
   ];
 
   let flipped = cards.map(() => false);
