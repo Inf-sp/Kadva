@@ -125,7 +125,7 @@
       </ul>
       <h3>Merken</h3>
       <p>
-        Onder meer Caterpillar, Komatsu, John Deere, Hitachi, SEM, CASE, New Holland, Hyundai en Doosan.
+        Onder meer Caterpillar, Komatsu, John Deere, Hitachi, CASE, New Holland, Hyundai en Doosan.
       </p>
     </div>
   </div>
