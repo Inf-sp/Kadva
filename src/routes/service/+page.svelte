@@ -68,132 +68,142 @@
 </svelte:head>
 
 <div class="wrap page-head">
-  <h1>Service en reparatie</h1>
+  <h1>Service</h1>
   <p>
     Wij onderhouden en repareren brandstofsystemen, hydrauliek en grote aggregaten. Filters en veelgebruikte
     verbruiksdelen liggen altijd op voorraad.
   </p>
-  <nav aria-label="Op deze pagina">
-    {#each services as { id, title }}
-      <a href="#{id}">{title}</a>
-    {/each}
-  </nav>
 </div>
 
-{#each services as { id, title, text, images, link }}
-  <section {id}>
-    <div class="wrap grid">
-      <div class="text">
+<div class="wrap list">
+  {#each services as { id, title, text, images, link }}
+    <details {id} open>
+      <summary>
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+          <path d="M4 12h16" />
+          <path class="vertical" d="M12 4v16" />
+        </svg>
         <h2>{title}</h2>
-        {#each text as paragraph}
-          <p>{paragraph}</p>
-        {/each}
-        {#if link}
-          <a class="button" href={link.href}>{link.label}</a>
-        {/if}
+      </summary>
+      <div class="content">
+        <div class="text">
+          {#each text as paragraph}
+            <p>{paragraph}</p>
+          {/each}
+          {#if link}
+            <a class="button" href={link.href}>{link.label}</a>
+          {/if}
+        </div>
+        <div class="images">
+          {#each images as [number, alt]}
+            <img src={photo(number)} {alt} width="700" height="300" loading="lazy" />
+          {/each}
+        </div>
       </div>
-      <div class="images">
-        {#each images as [number, alt]}
-          <img src={photo(number)} {alt} width="700" height="300" loading="lazy" />
-        {/each}
-      </div>
-    </div>
-  </section>
-{/each}
+    </details>
+  {/each}
 
-<section class="closing">
-  <div class="wrap">
-    <h2>Afspraak maken?</h2>
-    <p>Bel de serviceafdeling of stuur een bericht. Wij kijken samen met u wat uw machine nodig heeft.</p>
-    <p class="links">
-      <a href="tel:+78000000000">8 800 000-00-00</a>
-      <a href="mailto:service@example.com">service@example.com</a>
-    </p>
+  <div class="closing">
+    <h2>Laat uw machines onderhouden door vakmensen</h2>
+    <p>Stuur een bericht voor advies of een afspraak. Wij kijken samen met u wat uw machine nodig heeft.</p>
+    <a class="button" href="#offerte">Afspraak maken</a>
   </div>
-</section>
+</div>
 
 <style>
-  nav {
+  details {
+    border-top: 1px solid var(--lijn);
+  }
+
+  summary {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 2rem;
-    margin-top: 1rem;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1.5rem;
+    list-style: none;
+    cursor: pointer;
   }
 
-  nav a {
-    font-weight: 550;
+  summary::-webkit-details-marker {
+    display: none;
   }
 
-  section {
-    padding-block: clamp(3rem, 6vw, 5.5rem);
+  summary svg {
+    flex: none;
+    color: var(--rood);
   }
 
-  section:nth-of-type(odd) {
-    background: var(--staal);
+  details[open] .vertical {
+    display: none;
   }
 
-  .grid {
+  summary h2 {
+    font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+    transition: color 0.2s;
+  }
+
+  summary:hover h2 {
+    color: var(--rood);
+  }
+
+  .content {
+    padding: 0 0 2.5rem 2.5rem;
+  }
+
+  .text {
     display: grid;
-    grid-template-columns: 5fr 7fr;
-    gap: 2rem clamp(2rem, 6vw, 6rem);
-    align-items: start;
-  }
-
-  .text h2 {
-    font-size: clamp(1.625rem, 2.6vw, 2.375rem);
-    hyphens: auto;
-  }
-
-  .text p {
-    margin-top: 1.25rem;
+    justify-items: start;
+    gap: 0.75rem;
   }
 
   .text .button {
-    margin-top: 2rem;
+    margin-top: 0.5rem;
   }
 
   .images {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-top: 1.75rem;
   }
 
   .images img {
     width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
+    height: clamp(12rem, 17vw, 15rem);
+    border-radius: var(--radius-kaart);
     object-fit: cover;
   }
 
-  .images img:first-child {
-    grid-column: 1 / -1;
-    aspect-ratio: 7 / 3;
+  #onderdelen img {
+    border: 1px solid var(--lijn);
   }
 
-  section.closing {
-    background: var(--rood);
-    color: #fff;
+  .closing {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    padding-block: var(--sectie);
+    border-top: 1px solid var(--lijn);
+    text-align: center;
   }
 
-  .closing p {
-    margin-top: 1rem;
-    font-size: 1.1875rem;
-  }
+  @media (max-width: 40rem) {
+    .content {
+      padding-left: 0;
+    }
 
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 2rem;
-    font-weight: 650;
-  }
+    .images {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
 
-  .closing :focus-visible {
-    outline-color: #fff;
-  }
+    .images img {
+      height: 8.5rem;
+    }
 
-  @media (max-width: 60rem) {
-    .grid {
-      grid-template-columns: 1fr;
+    .images img:first-child {
+      grid-column: 1 / -1;
+      height: 12rem;
     }
   }
 </style>

@@ -1,4 +1,6 @@
 <script>
+  import arrow from "../images/arrow.svg";
+
   const empty = { name: "", email: "", phone: "", message: "", consent: false };
 
   let formData = { ...empty };
@@ -14,36 +16,31 @@
 <footer class="on-dark">
   <div class="wrap grid" id="offerte">
     <div class="intro">
-      <h2>Offerte of service nodig?</h2>
-      <p>Vertel ons om welke machine het gaat en welk onderdeel of welke reparatie u nodig heeft.</p>
-      <dl>
-        <div>
-          <dt>Telefoon</dt>
-          <dd><a href="tel:+78000000000">8 800 000-00-00</a></dd>
-          <dd class="note">Gratis bellen binnen Rusland</dd>
-        </div>
-        <div>
-          <dt>E-mail</dt>
-          <dd><a href="mailto:info@example.com">info@example.com</a></dd>
-        </div>
-      </dl>
+      <h2>Neem contact op</h2>
+      <img class="arrow" src={arrow} alt="" />
+      <div class="direct">
+        <a href="tel:+78000000000">8 800 000-00-00</a>
+        <span>Gratis bellen binnen Rusland</span>
+        <a href="mailto:info@example.com">info@example.com</a>
+      </div>
     </div>
 
     <form name="contact" on:submit|preventDefault={handleSubmit}>
+      <p class="wide">Wilt u een offerte of heeft u service nodig? Stuur ons een bericht.</p>
       <div class="field">
-        <label for="name">Naam</label>
+        <label for="name">Naam <span class="star" aria-hidden="true">*</span></label>
         <input type="text" id="name" name="name" autocomplete="name" required bind:value={formData.name} />
       </div>
       <div class="field">
-        <label for="email">E-mailadres</label>
+        <label for="email">E-mailadres <span class="star" aria-hidden="true">*</span></label>
         <input type="email" id="email" name="email" autocomplete="email" required bind:value={formData.email} />
       </div>
       <div class="field wide">
-        <label for="phone">Telefoonnummer (niet verplicht)</label>
+        <label for="phone">Telefoonnummer</label>
         <input type="tel" id="phone" name="phone" autocomplete="tel" bind:value={formData.phone} />
       </div>
       <div class="field wide">
-        <label for="message">Bericht</label>
+        <label for="message">Bericht <span class="star" aria-hidden="true">*</span></label>
         <textarea
           id="message"
           name="message"
@@ -79,48 +76,59 @@
 
 <style>
   footer {
-    background: var(--grafiet);
+    background: #000;
     color: #fff;
   }
 
   .grid {
     display: grid;
-    grid-template-columns: 5fr 7fr;
-    gap: 3rem clamp(3rem, 8vw, 8rem);
-    padding-block: var(--sectie);
+    grid-template-columns: 1fr 2fr;
+    gap: 2.5rem clamp(2.5rem, 6vw, 6rem);
+    padding-block: var(--sectie) clamp(2.5rem, 5vw, 4rem);
   }
 
-  .intro p {
-    margin-top: 1.25rem;
-    max-width: 40ch;
+  .intro {
+    display: flex;
+    flex-direction: column;
   }
 
-  dl {
-    display: grid;
-    gap: 1.5rem;
-    margin-top: 2.5rem;
-  }
-
-  dt,
-  .note {
-    color: #b9c2c8;
-    font-size: 0.9375rem;
-  }
-
-  dd a {
+  h2 {
     font-size: 1.375rem;
-    font-weight: 650;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .arrow {
+    width: min(100%, 20rem);
+    margin-block: 1.5rem auto;
+  }
+
+  .direct {
+    display: grid;
+    justify-items: start;
+    margin-top: 2rem;
+  }
+
+  .direct a {
+    font-size: 1.125rem;
+    font-weight: 600;
     text-decoration: none;
   }
 
-  dd a:hover {
+  .direct a:hover {
     text-decoration: underline;
+  }
+
+  .direct span {
+    margin-bottom: 0.75rem;
+    color: #b3b3b3;
+    font-size: 0.875rem;
   }
 
   form {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
+    gap: 1.25rem;
   }
 
   .wide {
@@ -129,19 +137,24 @@
 
   .field label {
     display: block;
-    margin-bottom: 0.5rem;
-    font-weight: 550;
+    margin-bottom: 0.375rem;
+    font-size: 0.9375rem;
+  }
+
+  .star {
+    color: #ff4d57;
   }
 
   .field input,
   textarea {
     display: block;
     width: 100%;
-    min-height: 3.25rem;
-    padding: 0.75rem 1rem;
+    min-height: 3rem;
+    padding: 0.625rem 1rem;
     border: 0;
+    border-radius: var(--radius);
     background: #fff;
-    color: var(--tekst);
+    color: #000;
   }
 
   textarea {
@@ -149,14 +162,15 @@
   }
 
   ::placeholder {
-    color: var(--grijs);
+    color: #6b6b6b;
     opacity: 1;
   }
 
   .consent {
     display: flex;
     gap: 0.75rem;
-    font-size: 0.9375rem;
+    color: #cfcfcf;
+    font-size: 0.875rem;
   }
 
   .consent input {
@@ -167,34 +181,51 @@
     accent-color: var(--rood);
   }
 
+  .button {
+    width: 100%;
+  }
+
   .status {
-    min-height: 1.6em;
-    margin-top: 1rem;
+    min-height: 1.65em;
+    margin-top: 0.75rem;
   }
 
   .legal {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.5rem 2rem;
-    padding-block: 1.5rem;
-    color: #b9c2c8;
-    font-size: 0.9375rem;
+    justify-content: center;
+    gap: 0.25rem 1.5rem;
+    padding-bottom: 1.5rem;
+    color: #a6a6a6;
+    font-size: 0.8125rem;
+    text-align: center;
   }
 
-  @media (max-width: 60rem) {
+  .legal p {
+    max-width: none;
+  }
+
+  @media (max-width: 64rem) {
     .grid {
       grid-template-columns: 1fr;
     }
+
+    .arrow {
+      display: none;
+    }
+
+    .direct {
+      margin-top: 1.25rem;
+    }
   }
 
-  @media (max-width: 36rem) {
+  @media (max-width: 40rem) {
     form {
       grid-template-columns: 1fr;
     }
 
-    form .button {
-      width: 100%;
+    .legal {
+      padding-bottom: 5.5rem;
     }
   }
 </style>

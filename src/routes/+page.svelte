@@ -1,24 +1,9 @@
 <script>
   import { onMount } from "svelte";
-  import Brands from "$lib/brands.svelte";
+  import FlippingCard from "$lib/flippingcard.svelte";
+  import Marquee from "$lib/marquee.svelte";
   import video from "../video/fon.mp4";
   import poster from "../video/poster.jpg";
-  import fon1 from "../images/photo/fon1.jpg";
-  import fon2 from "../images/photo/fon2.jpg";
-  import fon3 from "../images/photo/fon3.jpg";
-  import fon4 from "../images/photo/fon4.jpg";
-  import fon5 from "../images/photo/fon5.jpg";
-  import fon6 from "../images/photo/fon6.jpg";
-  import machine from "../images/photo/serv8.jpg";
-
-  const benefits = [
-    { title: "Magazijn", text: "Een ruime keuze aan originele en vervangende onderdelen voor uw machines.", image: fon1 },
-    { title: "Levering", text: "Wij bezorgen zelf of via een transportbedrijf. Afhalen kan ook.", image: fon2 },
-    { title: "Montage", text: "Onze monteurs plaatsen of vervangen elk onderdeel dat u bij ons koopt.", image: fon3 },
-    { title: "Advies van specialisten", text: "Hulp bij onderhoud, reparatie en het kiezen van het juiste onderdeel.", image: fon4 },
-    { title: "Garantie op alle onderdelen", text: "Op elk onderdeel geldt de garantie van de fabrikant.", image: fon5 },
-    { title: "Korting", text: "Koopt u uw onderdelen bij ons, dan krijgt u korting op onderhoud en reparatie. Vaste klanten krijgen ook korting.", image: fon6 },
-  ];
 
   let player;
   let paused = true;
@@ -42,345 +27,214 @@
   <video bind:this={player} bind:paused muted loop playsinline preload="metadata" {poster} aria-hidden="true" tabindex="-1">
     <source src={video} type="video/mp4" />
   </video>
-  <div class="panel">
-    <h1>Onderdelen voor zwaar materieel</h1>
-    <p>Zoek onderdelen voor grondverzet, wegenbouw en landbouw.</p>
-    <form action="/shop" role="search">
-      <label class="visually-hidden" for="q">Artikelnummer of merk</label>
-      <input id="q" name="q" type="search" placeholder="Artikelnummer of merk" />
-      <button type="submit">Zoeken</button>
-    </form>
+  <div class="wrap hero-text">
+    <h1>Sterk door samenwerking</h1>
+    <p>Onderdelen en service voor zwaar materieel</p>
+    <a class="button" href="/shop">Bekijk de catalogus</a>
   </div>
-  <button class="playback" type="button" on:click={() => (paused = !paused)}>
-    {paused ? "Video afspelen" : "Video pauzeren"}
+  <a class="down" href="#welkom" aria-label="Naar beneden">
+    <span></span>
+    <span></span>
+    <span></span>
+  </a>
+  <button class="playback" type="button" aria-label={paused ? "Video afspelen" : "Video pauzeren"} on:click={() => (paused = !paused)}>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+      {#if paused}
+        <path d="M7 4v16l13-8z" />
+      {:else}
+        <path d="M6 4h4v16H6zM14 4h4v16h-4z" />
+      {/if}
+    </svg>
   </button>
 </section>
 
-<section class="wrap intro">
-  <h2>Sterk door samenwerking</h2>
-  <div>
-    <p>
-      Uw machines moeten draaien. Kadva Spechtech levert de onderdelen die daarvoor nodig zijn, tegen
-      scherpe prijzen en met snelle levering door heel Rusland.
-    </p>
-    <p>
-      Weet u niet zeker welk onderdeel past? Onze specialisten zoeken het met u uit. Zo bent u niet alleen
-      klant, maar ook partner.
-    </p>
-  </div>
+<section class="wrap block" id="welkom">
+  <h2 class="red">Welkom bij Kadva Spechtech</h2>
+  <p class="lead">
+    Uw machines moeten draaien. Wij leveren de onderdelen die daarvoor nodig zijn, tegen scherpe prijzen en met
+    snelle levering door heel Rusland. Weet u niet zeker welk onderdeel past? Onze specialisten zoeken het met u
+    uit.
+  </p>
+  <FlippingCard />
 </section>
 
-<section class="benefits" aria-labelledby="voordelen">
-  <h2 id="voordelen" class="visually-hidden">Wat wij voor u doen</h2>
-  <ul>
-    {#each benefits as { title, text, image }}
-      <li>
-        <img src={image} alt="" width="600" height="338" loading="lazy" />
-        <div>
-          <h3>{title}</h3>
-          <p>{text}</p>
-        </div>
-      </li>
-    {/each}
-  </ul>
-</section>
-
-<section class="wrap brands">
-  <div class="brands-head">
+<section class="block brands">
+  <div class="wrap">
     <h2>Onderdelen, filters en oliën, rechtstreeks geleverd</h2>
-    <p>Origineel of vervangend, altijd met kwaliteitsgarantie en hulp bij het kiezen.</p>
   </div>
-  <Brands />
+  <Marquee />
+  <div class="wrap">
+    <p>
+      Een ruime keuze aan <b>originele</b> en <b>vervangende</b> onderdelen, met kwaliteitsgarantie en hulp bij het
+      kiezen.
+    </p>
+  </div>
 </section>
 
-<section class="sectors">
-  <img src={machine} alt="Gele graafmachine op een bouwterrein" width="700" height="300" loading="lazy" />
-  <div class="sectors-text">
-    <h2>Van bouwplaats tot akker</h2>
-    <div class="lists">
-      <div>
-        <h3>Wegenbouw en grondverzet</h3>
-        <ul>
-          <li>Graafmachines</li>
-          <li>Bulldozers</li>
-          <li>Wielladers</li>
-          <li>Asfaltspreidmachines</li>
-          <li>Walsen</li>
-          <li>Graders</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Landbouw</h3>
-        <ul>
-          <li>Tractoren</li>
-          <li>Maaidorsers</li>
-          <li>Maaimachines</li>
-        </ul>
-      </div>
-    </div>
-    <a class="button" href="/service">Bekijk onze service</a>
-  </div>
+<section class="wrap block sectors">
+  <h2>Voor elke machine op de bouwplaats en de akker</h2>
+  <p>
+    Voor wegenbouw en grondverzet: <b>graafmachines, bulldozers, wielladers, asfaltspreidmachines, walsen en graders</b>.
+    Voor de landbouw: <b>tractoren, maaidorsers en maaimachines</b>.
+  </p>
 </section>
 
 <style>
   .hero {
-    --snede: clamp(7rem, 17vw, 17rem);
     position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
-    min-height: min(calc(100svh - var(--kop)), 54rem);
+    display: flex;
+    align-items: flex-end;
+    min-height: 100vh;
+    min-height: 100svh;
     background: #000;
+    color: #fff;
     overflow: hidden;
   }
 
   video {
     position: absolute;
-    inset: 0 0 0 auto;
-    width: 72%;
+    inset: 0;
+    width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 60% 50%;
+    object-position: 65% 50%;
   }
 
-  /* De schuine snede onder 45 graden komt uit het logo. */
-  .panel {
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.8), transparent 55%, rgb(0 0 0 / 0.45));
+    pointer-events: none;
+  }
+
+  .hero-text {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 4rem calc(var(--snede) * 0.55) 4rem max(var(--rand), calc((100vw - 100rem) / 2 + var(--rand)));
-    background: var(--rood);
-    color: #fff;
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--snede)), calc(100% - var(--snede)) 100%, 0 100%);
+    z-index: 1;
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+    padding-bottom: clamp(4rem, 7vw, 6rem);
   }
 
-  .panel p {
-    margin-top: 1.5rem;
-    max-width: 38ch;
-    font-size: 1.25rem;
-    line-height: 1.45;
+  .hero h1 {
+    max-width: 14ch;
+    font-size: clamp(2rem, 5vw, 4.25rem);
+    line-height: 1.08;
+    text-transform: none;
   }
 
-  form {
-    display: flex;
-    max-width: 34rem;
-    margin-top: 2.5rem;
+  .hero p {
+    font-size: clamp(1.0625rem, 1.5vw, 1.375rem);
+    font-weight: 500;
   }
 
-  form input {
-    flex: 1;
-    min-width: 0;
-    height: 3.75rem;
-    padding: 0 1.25rem;
-    border: 0;
-    background: #fff;
-    color: var(--tekst);
-    appearance: none;
+  .hero .button {
+    margin-top: 0.75rem;
   }
 
-  form input::placeholder {
-    color: var(--grijs);
-    opacity: 1;
+  .down {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    z-index: 1;
+    width: 3rem;
+    height: 5rem;
+    transform: translateX(-50%);
   }
 
-  form button {
-    padding: 0 1.75rem;
-    border: 0;
-    background: var(--tekst);
-    color: #fff;
-    font-weight: 650;
-    cursor: pointer;
+  .down span {
+    position: absolute;
+    top: 0;
+    left: 0.875rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: solid #fff;
+    border-width: 0 4px 4px 0;
+    opacity: 0;
+    transform: rotate(45deg);
+    animation: move 3s ease-out infinite;
   }
 
-  form button:hover {
-    background: #000;
+  .down span:nth-child(2) {
+    animation-delay: 1s;
+  }
+
+  .down span:nth-child(3) {
+    animation-delay: 2s;
+  }
+
+  @keyframes move {
+    30%,
+    65% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+      transform: translateY(3rem) rotate(45deg);
+    }
   }
 
   .playback {
     position: absolute;
-    right: var(--rand);
+    right: calc(var(--rand) - 0.75rem);
     bottom: 1.5rem;
-    min-height: 2.75rem;
-    padding: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
     border: 0;
     background: none;
-    color: #fff;
-    font-size: 0.9375rem;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
     cursor: pointer;
   }
 
-  .intro {
-    display: grid;
-    grid-template-columns: 5fr 7fr;
-    gap: 1.5rem clamp(2rem, 6vw, 6rem);
-    padding-block: var(--sectie);
+  .block {
+    padding-top: var(--sectie);
+    text-align: center;
   }
 
-  .intro p {
-    font-size: 1.25rem;
-    line-height: 1.55;
+  .block p {
+    margin-inline: auto;
   }
 
-  .intro p + p {
-    margin-top: 1.25rem;
+  .red {
+    color: var(--rood);
+    text-transform: uppercase;
   }
 
-  .benefits {
-    background: var(--staal);
-  }
-
-  .benefits ul {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    padding: 0;
-    list-style: none;
-  }
-
-  .benefits img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-  }
-
-  .benefits div {
-    padding: 1.75rem clamp(1.25rem, 2.5vw, 2.5rem) 3rem;
-  }
-
-  .benefits li:nth-child(3n + 1) div {
-    padding-left: var(--rand);
-  }
-
-  .benefits p {
-    margin-top: 0.5rem;
-    max-width: 40ch;
+  .lead {
+    margin-block: 1.25rem 2.5rem;
+    font-size: 1.125rem;
   }
 
   .brands {
-    padding-block: var(--sectie);
-  }
-
-  .brands-head {
     display: grid;
-    gap: 1.25rem;
-    max-width: 46rem;
-    margin-bottom: 2.5rem;
+    gap: 2.25rem;
   }
 
   .sectors {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    background: var(--staal);
+    padding-bottom: var(--sectie);
   }
 
-  .sectors > img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9rem), calc(100% - 9rem) 100%, 0 100%);
+  .sectors p {
+    margin-top: 1.25rem;
   }
 
-  .sectors-text {
-    padding: var(--sectie) var(--rand);
-  }
-
-  .lists {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-    margin-block: 2.5rem;
-  }
-
-  .lists ul {
-    margin-top: 1rem;
-    padding: 0;
-    list-style: none;
-    line-height: 1.9;
-  }
-
-  @media (max-width: 60rem) {
-    .hero {
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-    }
-
-    video {
-      position: static;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 10;
-    }
-
-    .panel {
-      --snede: 4.5rem;
-      margin-top: calc(var(--snede) * -1);
-      padding: 5rem var(--rand) 3rem;
-      clip-path: polygon(0 0, calc(100% - var(--snede)) 0, 100% var(--snede), 100% 100%, 0 100%);
-    }
-
-    .panel p {
-      margin-top: 1rem;
-      font-size: 1.125rem;
-    }
-
-    form {
-      max-width: none;
-      margin-top: 2rem;
-    }
-
-    form input {
-      padding-inline: 1rem;
-    }
-
-    form button {
-      padding-inline: 1.25rem;
-    }
-
-    .playback {
-      top: 0.75rem;
-      bottom: auto;
-    }
-
-    .intro,
-    .sectors {
-      grid-template-columns: 1fr;
-    }
-
-    .benefits ul {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .benefits li div,
-    .benefits li:nth-child(3n + 1) div {
-      padding: 1.5rem var(--rand) 2.5rem;
-    }
-
-    .sectors > img {
-      aspect-ratio: 16 / 9;
-      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4.5rem), calc(100% - 4.5rem) 100%, 0 100%);
+  @media (prefers-reduced-motion: reduce) {
+    .down span:first-child {
+      opacity: 1;
     }
   }
 
-  @media (max-width: 36rem) {
-    .benefits ul {
-      grid-template-columns: 1fr;
+  @media (max-width: 40rem) {
+    .hero-text {
+      padding-bottom: 7.5rem;
     }
 
-    .lists {
-      gap: 1.25rem;
-    }
-
-    .lists h3 {
-      font-size: 1.0625rem;
-    }
-  }
-
-  @media (max-width: 22rem) {
-    .lists {
-      grid-template-columns: 1fr;
+    .down {
+      bottom: 1rem;
     }
   }
 </style>

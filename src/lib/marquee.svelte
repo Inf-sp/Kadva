@@ -20,56 +20,72 @@
     ...brand,
     src: files[`../images/brands/${brand.id}.svg`],
     // Gelijk oppervlak in plaats van gelijke hoogte, zodat elk logo even zwaar oogt.
-    width: Math.round(66 * Math.sqrt(brand.ratio) * (brand.scale ?? 1)),
+    width: Math.round(70 * Math.sqrt(brand.ratio) * (brand.scale ?? 1)),
   }));
 </script>
 
-<ul>
-  {#each brands as { name, src, width, ratio }}
-    <li><img {src} alt={name} {width} height={Math.round(width / ratio)} loading="lazy" /></li>
-  {/each}
-  <li class="more"><a href="/shop">Zoek in alle merken</a></li>
-</ul>
+<div class="marquee">
+  <div class="track">
+    {#each [false, true] as copy}
+      <ul aria-hidden={copy}>
+        {#each brands as { name, src, width, ratio }}
+          <li><img {src} alt={copy ? "" : name} {width} height={Math.round(width / ratio)} /></li>
+        {/each}
+      </ul>
+    {/each}
+  </div>
+</div>
 
 <style>
+  .marquee {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .track {
+    display: flex;
+    width: max-content;
+    animation: scroll 45s linear infinite;
+  }
+
+  .marquee:hover .track {
+    animation-play-state: paused;
+  }
+
   ul {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    display: flex;
+    align-items: center;
     padding: 0;
     list-style: none;
   }
 
   li {
-    display: grid;
-    place-items: center;
-    height: clamp(5.5rem, 9vw, 8rem);
-    padding-inline: 0.75rem;
+    flex: none;
+    padding-inline: clamp(1.25rem, 2.2vw, 2.25rem);
   }
 
   img {
+    max-width: none;
     height: auto;
-    max-width: 82%;
   }
 
-  .more {
-    grid-column: span 2;
-    font-weight: 650;
-  }
-
-  @media (max-width: 60rem) {
-    ul {
-      grid-template-columns: repeat(3, 1fr);
+  @keyframes scroll {
+    to {
+      transform: translateX(-50%);
     }
   }
 
-  @media (max-width: 36rem) {
+  @media (prefers-reduced-motion: reduce) {
+    .track,
     ul {
-      grid-template-columns: repeat(2, 1fr);
+      flex-wrap: wrap;
+      justify-content: center;
+      width: auto;
+      row-gap: 2rem;
     }
 
-    .more {
-      grid-column: auto;
-      text-align: center;
+    ul[aria-hidden="true"] {
+      display: none;
     }
   }
 </style>

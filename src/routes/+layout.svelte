@@ -1,17 +1,26 @@
 <script>
   import "../app.css";
+  import { page } from "$app/stores";
   import Nav from "$lib/nav.svelte";
   import Footer from "$lib/footer.svelte";
+  import ScrollToTop from "$lib/scrolltotop.svelte";
+
+  $: home = $page.url.pathname === "/";
 </script>
 
 <a class="skip" href="#inhoud">Naar de inhoud</a>
-<Nav />
-<main id="inhoud">
+<Nav transparent={home} />
+<main id="inhoud" class:home>
   <slot />
 </main>
 <Footer />
+<ScrollToTop />
 
 <style>
+  main:not(.home) {
+    padding-top: var(--kop);
+  }
+
   .skip {
     position: fixed;
     top: 0.75rem;

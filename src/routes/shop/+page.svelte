@@ -46,7 +46,7 @@
 </script>
 
 <svelte:head>
-  <title>Onderdelen zoeken | Kadva Spechtech</title>
+  <title>Catalogus | Kadva Spechtech</title>
   <meta
     name="description"
     content="Zoek onderdelen voor zwaar materieel op artikelnummer, naam of merk."
@@ -54,15 +54,13 @@
 </svelte:head>
 
 <div class="wrap page-head">
-  <h1>Onderdelen zoeken</h1>
+  <h1>Catalogus</h1>
   <p>Zoek op artikelnummer, naam of merk. De artikelen, prijzen en voorraad op deze pagina zijn voorbeelden.</p>
 </div>
 
-<div class="search">
-  <div class="wrap">
-    <label for="search">Artikelnummer, naam of merk</label>
-    <input id="search" type="search" autocomplete="off" bind:value={query} />
-  </div>
+<div class="wrap search">
+  <input id="search" type="search" autocomplete="off" placeholder=" " bind:value={query} />
+  <label for="search">Artikelnummer, naam of merk</label>
 </div>
 
 <section class="wrap results" aria-label="Resultaten">
@@ -136,18 +134,7 @@
 
 <style>
   .search {
-    position: sticky;
-    top: var(--kop);
-    z-index: 10;
-    padding-block: 1.25rem;
-    background: var(--rood);
-    color: #fff;
-  }
-
-  .search label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: 550;
+    position: relative;
   }
 
   .search input {
@@ -155,51 +142,86 @@
     width: 100%;
     height: 3.75rem;
     padding: 0 1.25rem;
-    border: 0;
+    border: 1px solid #767676;
+    border-radius: var(--radius);
     background: #fff;
-    color: var(--tekst);
-    font-size: 1.25rem;
+    font-size: 1.0625rem;
+    outline: none;
     appearance: none;
   }
 
-  .search input:focus-visible {
-    outline: 3px solid var(--tekst);
-    outline-offset: 0;
+  .search input:focus {
+    border-color: var(--rood);
+    box-shadow: 0 0 0 1px var(--rood);
+  }
+
+  .search label {
+    position: absolute;
+    top: 50%;
+    left: calc(var(--rand) + 0.875rem);
+    padding-inline: 0.375rem;
+    background: #fff;
+    color: var(--grijs);
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition:
+      top 0.2s,
+      font-size 0.2s;
+  }
+
+  .search input:focus + label,
+  .search input:not(:placeholder-shown) + label {
+    top: 0;
+    color: var(--rood);
+    font-size: 0.8125rem;
+    font-weight: 600;
   }
 
   .results {
     min-height: 24rem;
-    padding-block: 2rem var(--sectie);
+    padding-block: 1.25rem var(--sectie);
   }
 
   .count {
-    min-height: 1.6em;
     margin-bottom: 1rem;
     color: var(--grijs);
   }
 
   table {
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
     font-variant-numeric: tabular-nums;
   }
 
   th,
   td {
-    padding: 0.875rem 1.5rem 0.875rem 0;
-    border-bottom: 1px solid var(--lijn);
+    padding: 0.8125rem 1.25rem;
     text-align: left;
-    vertical-align: top;
   }
 
   th {
-    border-bottom: 2px solid var(--tekst);
-    font-weight: 650;
+    background: #000;
+    color: #fff;
+    font-size: 0.9375rem;
+    font-weight: 600;
     white-space: nowrap;
   }
 
+  th:first-child {
+    border-radius: var(--radius) 0 0 var(--radius);
+  }
+
+  th:last-child {
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+
+  td {
+    border-bottom: 1px solid var(--lijn);
+  }
+
   td:first-child {
-    width: 38%;
+    width: 36%;
     font-weight: 600;
     overflow-wrap: anywhere;
   }
@@ -209,23 +231,19 @@
     white-space: nowrap;
   }
 
-  th:last-child,
-  td:last-child {
-    width: 11rem;
-    padding-inline: 1.5rem 0;
-  }
-
   .order {
-    color: var(--rood-donker);
+    color: var(--rood);
+    font-weight: 600;
   }
 
   mark {
-    background: #ffd84d;
+    background: #ffd9db;
     color: inherit;
   }
 
   .more {
-    margin-top: 2rem;
+    display: flex;
+    margin: 2rem auto 0;
   }
 
   .message {
@@ -235,28 +253,23 @@
     padding-block: 1rem;
   }
 
-  .message h2 {
-    font-size: 1.625rem;
-  }
-
   .range {
-    padding-block: var(--sectie);
-    background: var(--staal);
+    padding-bottom: var(--sectie);
   }
 
   .grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 3rem clamp(2rem, 6vw, 6rem);
+    gap: 2.5rem clamp(2rem, 6vw, 6rem);
   }
 
   .grid h2 + p,
   .grid p + p {
-    margin-top: 1.25rem;
+    margin-top: 1rem;
   }
 
   .grid ul {
-    margin: 0.75rem 0 2rem;
+    margin: 0.5rem 0 1.5rem;
     padding-left: 1.125rem;
   }
 
@@ -265,21 +278,12 @@
   }
 
   .grid h3 + p {
-    margin-top: 0.75rem;
+    margin-top: 0.5rem;
   }
 
-  @media (max-width: 60rem) {
+  @media (max-width: 64rem) {
     .grid {
       grid-template-columns: 1fr;
-    }
-
-    .search {
-      padding-block: 1rem;
-    }
-
-    .search input {
-      height: 3.25rem;
-      font-size: 1.0625rem;
     }
 
     thead {
@@ -291,23 +295,23 @@
     }
 
     table,
-    tbody,
-    tr {
+    tbody {
       display: block;
     }
 
     tr {
-      padding-block: 1.25rem;
-      border-bottom: 1px solid var(--lijn);
+      display: block;
+      margin-bottom: 1rem;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--lijn);
+      border-radius: var(--radius-kaart);
     }
 
     td,
-    td.num,
-    td:last-child {
+    td.num {
       display: grid;
       grid-template-columns: 7rem 1fr;
-      width: auto;
-      padding: 0.125rem 0;
+      padding: 0.1875rem 0;
       border: 0;
       text-align: left;
       white-space: normal;
@@ -322,8 +326,8 @@
     td:first-child {
       display: block;
       width: auto;
-      margin-bottom: 0.5rem;
-      font-size: 1.125rem;
+      margin-bottom: 0.375rem;
+      font-size: 1.0625rem;
     }
 
     td:first-child::before {
