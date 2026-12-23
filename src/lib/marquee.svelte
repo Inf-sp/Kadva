@@ -1,101 +1,91 @@
 <script>
-  import brand1 from "../images/brands/1.svg";
-  import brand2 from "../images/brands/2.svg";
-  import brand3 from "../images/brands/3.svg";
-  import brand4 from "../images/brands/4.svg";
-  import brand5 from "../images/brands/5.svg";
-  import brand6 from "../images/brands/6.svg";
-  import brand7 from "../images/brands/7.svg";
-  import brand8 from "../images/brands/8.svg";
-  import brand9 from "../images/brands/9.svg";
-  import brand10 from "../images/brands/10.svg";
-  import brand11 from "../images/brands/11.svg";
-  import brand12 from "../images/brands/12.svg";
-  import brand13 from "../images/brands/13.svg";
+  const files = import.meta.glob("../images/brands/*.svg", { eager: true, import: "default" });
 
-
-  const logos = [
-    { src: brand1, alt: 'Brand 1' },
-    { src: brand2, alt: 'Brand 2' },
-    { src: brand3, alt: 'Brand 3' },
-    { src: brand4, alt: 'Brand 4' },
-    { src: brand5, alt: 'Brand 5' },
-    { src: brand6, alt: 'Brand 6' },
-    { src: brand7, alt: 'Brand 7' },
-    { src: brand8, alt: 'Brand 8' },
-    { src: brand9, alt: 'Brand 9' },
-    { src: brand10, alt: 'Brand 10' },
-    { src: brand11, alt: 'Brand 11' },
-    { src: brand12, alt: 'Brand 12' },
-    { src: brand13, alt: 'Brand 13' },
-
-  ];
+  // ratio = breedte / hoogte van het beeldmerk, scale = optische correctie voor zware of lichte logo's.
+  const brands = [
+    { id: 1, name: "Caterpillar", ratio: 5.2 },
+    { id: 5, name: "Komatsu", ratio: 5.2 },
+    { id: 3, name: "John Deere", ratio: 5.2, scale: 1.08 },
+    { id: 8, name: "Hitachi", ratio: 4.74, scale: 0.95 },
+    { id: 11, name: "Case IH", ratio: 3.52 },
+    { id: 12, name: "New Holland", ratio: 8.33, scale: 1.2 },
+    { id: 9, name: "Hyundai", ratio: 5.2, scale: 0.95 },
+    { id: 6, name: "Doosan", ratio: 2.57, scale: 0.92 },
+    { id: 7, name: "JCB", ratio: 2.56, scale: 0.8 },
+    { id: 4, name: "XCMG", ratio: 4.45, scale: 0.95 },
+    { id: 2, name: "SDLG", ratio: 5.2 },
+    { id: 10, name: "Shacman", ratio: 5.2, scale: 1.05 },
+    { id: 13, name: "SEM", ratio: 2.88, scale: 0.9 },
+  ].map((brand) => ({
+    ...brand,
+    src: files[`../images/brands/${brand.id}.svg`],
+    // Gelijk oppervlak in plaats van gelijke hoogte, zodat elk logo even zwaar oogt.
+    width: Math.round(70 * Math.sqrt(brand.ratio) * (brand.scale ?? 1)),
+  }));
 </script>
 
-<div class="logo-scroll-wrapper">
-<div class="logo-scroll-container">
-  <div class="logo-scroll-content">
-    {#each [...logos, ...logos] as logo}
-      <div class="logo-item">
-        <img src={logo.src} alt={logo.alt} />
-      </div>
+<div class="marquee">
+  <div class="track">
+    {#each [false, true] as copy}
+      <ul aria-hidden={copy}>
+        {#each brands as { name, src, width, ratio }}
+          <li><img {src} alt={copy ? "" : name} {width} height={Math.round(width / ratio)} /></li>
+        {/each}
+      </ul>
     {/each}
   </div>
-</div></div>
+</div>
 
 <style>
-
-.logo-scroll-wrapper {
-    width: 100vw;
-    margin-left: calc(-50vw + 50%);
-    background: white;
+  .marquee {
     overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   }
 
-  .logo-scroll-container {
-    width: 100%;
-    overflow: hidden;
-    background: white;
-    position: relative;
-    height: 40px;
-    
-  }
-
-  .logo-scroll-content {
+  .track {
     display: flex;
-    position: absolute;
-    animation: scroll 20s linear infinite;
-      }
+    width: max-content;
+    animation: scroll 45s linear infinite;
+  }
 
-  .logo-item {
-    flex: 0 0 auto;
-    margin: 0 20px;
+  .marquee:hover .track {
+    animation-play-state: paused;
+  }
+
+  ul {
     display: flex;
     align-items: center;
-    justify-content: center;
+    padding: 0;
+    list-style: none;
   }
 
-  .logo-item img {
-    height: 40px;
-    width: auto;
+  li {
+    flex: none;
+    padding-inline: clamp(1.25rem, 2.2vw, 2.25rem);
+  }
+
+  img {
+    max-width: none;
+    height: auto;
   }
 
   @keyframes scroll {
-    0% {
-      transform: translateX(0);
-    }
-    100% {
+    to {
       transform: translateX(-50%);
     }
   }
 
-  @media (max-width: 768px) {
-    .logo-scroll-container {
-      height: 50px;
+  @media (prefers-reduced-motion: reduce) {
+    .track,
+    ul {
+      flex-wrap: wrap;
+      justify-content: center;
+      width: auto;
+      row-gap: 2rem;
     }
 
-    .logo-item img {
-      height: 30px;
+    ul[aria-hidden="true"] {
+      display: none;
     }
   }
 </style>

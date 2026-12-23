@@ -1,21 +1,15 @@
-import adapter from '@sveltejs/adapter-netlify';
-
+import adapter from '@sveltejs/adapter-static';
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
 	kit: {
-		// adapter-auto only supports some environments, see https://kit.svelte.dev/docs/adapter-auto for a list.
-		// If your environment is not supported or you settled on a specific environment, switch out the adapter.
-		// See https://kit.svelte.dev/docs/adapters for more information about adapters.
-		adapter: adapter()
-	}, 
-	prerender: {
-		crawl: true,
-		enabled: true,
-		force: true,
-		pages: ['*']
+		// GitHub Pages toont 404.html bij onbekende adressen.
+		adapter: adapter({ fallback: '404.html' }),
+		paths: {
+			// GitHub Pages serveert de site onder /<repository>; de workflow vult dit in.
+			base: process.env.BASE_PATH ?? ''
+		}
 	}
 };
 
 export default config;
-

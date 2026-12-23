@@ -1,4 +1,2 @@
 User-agent: *
-Disallow: /private/
-Allow: /
-Sitemap: https://oookst.com/sitemap.xml
+Disallow:

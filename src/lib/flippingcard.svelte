@@ -1,5 +1,4 @@
 <script>
-  import { onMount } from "svelte";
   import ico1 from "../images/ico1.svg";
   import ico2 from "../images/ico2.svg";
   import ico3 from "../images/ico3.svg";
@@ -14,163 +13,151 @@
   import fon6 from "../images/photo/fon6.jpg";
 
   const cards = [
-    {
-      frontText: "СКЛАД",
-      backText:
-        "Широкий выбор оригинальных и аналоговых деталей для вашей техники.",
-      logoSrc: ico1,
-      backgroundImageSrc: fon1,
-    },
-    {
-      frontText: "ДОСТАВКА",
-      backText: "Доставляем сами, транспортными компаниями или самовывоз.",
-      logoSrc: ico2,
-      backgroundImageSrc: fon2,
-    },
-    {
-      frontText: "СЕРВИС",
-      backText:
-        " Наши механики могут установить или заменить любые детали, купленные у нас.",
-      logoSrc: ico3,
-      backgroundImageSrc: fon3,
-    },
-    {
-      frontText: "ЭКСПЕРТНЫЕ СОВЕТЫ",
-      backText:
-        "Профессиональные консультации по обслуживанию, ремонту и подбору запасных частей.",
-      logoSrc: ico4,
-      backgroundImageSrc: fon4,
-    },
-    {
-      frontText: "ГАРАНТИЯ НА ВСЕ ЗАПЧАСТИ",
-      backText: "На все запасные части действует гарантия завода-производителя.",
-      logoSrc: ico5,
-      backgroundImageSrc: fon5,
-    },
-    {
-      frontText: "СКИДКИ",
-      backText:
-        "Вы получаете скидку на обслуживание и ремонт, при покупке запчастей у нас. Скидка постоянным Заказчикам.",
-      logoSrc: ico6,
-      backgroundImageSrc: fon6,
-    },
+    { title: "Magazijn", text: "Een ruime keuze aan originele en vervangende onderdelen voor uw machines.", icon: ico1, image: fon1 },
+    { title: "Levering", text: "Wij bezorgen zelf of via een transportbedrijf. Afhalen kan ook.", icon: ico2, image: fon2 },
+    { title: "Service", text: "Onze monteurs plaatsen of vervangen elk onderdeel dat u bij ons koopt.", icon: ico3, image: fon3 },
+    { title: "Deskundig advies", text: "Hulp bij onderhoud, reparatie en het kiezen van het juiste onderdeel.", icon: ico4, image: fon4 },
+    { title: "Garantie op alle onderdelen", text: "Op elk onderdeel geldt de garantie van de fabrikant.", icon: ico5, image: fon5 },
+    { title: "Korting", text: "Koopt u onderdelen bij ons, dan krijgt u korting op onderhoud en reparatie. Vaste klanten krijgen ook korting.", icon: ico6, image: fon6 },
   ];
 
-  let flippedStates = Array(cards.length).fill(false);
-
-  function flip(index) {
-    flippedStates[index] = !flippedStates[index];
-    flippedStates = [...flippedStates]; // trigger reactivity
-  }
+  let flipped = cards.map(() => false);
 </script>
 
-<div class="card-grid">
-  {#each cards as card, index}
-    <div
-      class="card"
-      class:flipped={flippedStates[index]}
-      on:click={() => flip(index)}
-    >
-      <div class="card-inner">
-        <div
-          class="card-front"
-          style="background-image: url({card.backgroundImageSrc})"
-        >
-          <img src={card.logoSrc} alt="Logo" class="logo" />
-          <p>{card.frontText}</p>
-        </div>
-        <div class="card-back">
-          <p>{card.backText}</p>
-        </div>
-      </div>
-    </div>
+<ul>
+  {#each cards as { title, text, icon, image }, index}
+    <li>
+      <button type="button" class:flipped={flipped[index]} aria-expanded={flipped[index]} on:click={() => (flipped[index] = !flipped[index])}>
+        <span class="inner">
+          <span class="face front" style="background-image: url({image})">
+            <img src={icon} alt="" height="52" />
+            <span class="title">{title}</span>
+            <svg class="hint" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </span>
+          <span class="face back" aria-hidden={!flipped[index]}>
+            <span class="back-title">{title}</span>
+            <span>{text}</span>
+          </span>
+        </span>
+      </button>
+    </li>
   {/each}
-</div>
-
+</ul>
 
 <style>
-  .card-grid {
+  ul {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin: 0 auto;
+    gap: 1.25rem;
+    padding: 0;
+    list-style: none;
   }
 
-  .card {
-    height: 150px;
-    perspective: 1000px;
+  button {
+    display: block;
+    width: 100%;
+    height: clamp(13rem, 18vw, 16rem);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-kaart);
+    background: none;
+    color: #fff;
+    perspective: 1200px;
     cursor: pointer;
-    width: 100%;
   }
 
-  .card-inner {
+  .inner {
     position: relative;
-    width: 100%;
+    display: block;
     height: 100%;
-    text-align: center;
-    transition: transform 0.6s;
     transform-style: preserve-3d;
+    transition: transform 0.6s;
   }
 
-  .flipped .card-inner {
+  .flipped .inner {
     transform: rotateY(180deg);
   }
 
-  .card-front,
-  .card-back {
+  .face {
     position: absolute;
-    width: 100%;
-    height: 100%;
-    backface-visibility: hidden;
+    inset: 0;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    border-radius: 20px;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
-    }
-
-  .card-front {
-    background-size: cover;
-    background-position: center;
-    color: white;
-    background-repeat: no-repeat;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-radius: var(--radius-kaart);
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
   }
 
-  .card-front p {
-    color: white;
-    font-size: 16px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    word-wrap: break-word;
+  .front {
+    background: #000 center / cover;
   }
 
-  .card-back {
-    background-color: black;
-    color: white;
+  /* Donkere laag, zodat de titel ook op de felrode foto's leesbaar is. */
+  .front::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 0.2);
+    transition: background-color 0.2s;
+  }
+
+  button:hover .front::before {
+    background: rgb(0 0 0 / 0);
+  }
+
+  .front > * {
+    position: relative;
+  }
+
+  .title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  .front .hint {
+    position: absolute;
+    right: 1.125rem;
+    bottom: 1.125rem;
+  }
+
+  .back {
+    gap: 0.5rem;
+    background: #000;
+    line-height: 1.5;
     transform: rotateY(180deg);
   }
 
-  .card-back p {
-    color: white;
-    font-size: 14px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 300;
-    word-wrap: break-word;
-    margin: 0%;
-    padding: 3%;
+  .back > span {
+    max-width: 34ch;
   }
 
-  .logo {
-    width: 50px;
-    height: 50px;
-    margin-bottom: 10px;
+  .back-title {
+    font-weight: 700;
   }
 
-@media only screen and (max-width: 1024px) {
-  .card-grid {
-    grid-template-columns: none;
+  @media (max-width: 64rem) {
+    ul {
+      grid-template-columns: 1fr 1fr;
+    }
   }
-} 
 
+  @media (max-width: 40rem) {
+    ul {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    button {
+      height: 11.5rem;
+    }
+  }
 </style>
