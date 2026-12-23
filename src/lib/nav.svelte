@@ -42,6 +42,19 @@
   }
 </script>
 
+<svelte:head>
+  {#if open}
+    <!-- Voorkomt dat de pagina achter het mobiele menu meescrolt. -->
+    <style>
+      @media (max-width: 64rem) {
+        html {
+          overflow: hidden;
+        }
+      }
+    </style>
+  {/if}
+</svelte:head>
+
 <svelte:window bind:scrollY={y} on:keydown={onKeydown} />
 
 <header class="on-dark" class:solid={!transparent || y > 80 || open} class:hidden={hidden && !open}>

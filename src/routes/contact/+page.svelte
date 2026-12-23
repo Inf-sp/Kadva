@@ -70,6 +70,11 @@
     margin-top: 0.75rem;
   }
 
+  .grid a {
+    display: inline-block;
+    padding-block: 0.25rem;
+  }
+
   .departments {
     display: grid;
     grid-template-columns: 1fr 1fr;

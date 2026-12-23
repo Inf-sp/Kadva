@@ -1,11 +1,22 @@
 <script>
   import { base } from "$app/paths";
   import arrow from "../images/arrow.svg";
+  import { requested } from "$lib/request.js";
 
   const empty = { name: "", email: "", phone: "", message: "", consent: false };
 
   let formData = { ...empty };
   let sent = false;
+
+  $: if ($requested) addToMessage($requested);
+
+  // Vult het bericht aan, zodat een klant meerdere artikelen in één keer kan aanvragen.
+  function addToMessage(item) {
+    const lines = formData.message.split("\n");
+    if (!lines.includes(item)) formData.message = [formData.message.trimEnd(), item].filter(Boolean).join("\n");
+    sent = false;
+    requested.set(null);
+  }
 
   // Portfolioversie: het formulier werkt, maar verstuurt en bewaart niets.
   function handleSubmit() {
