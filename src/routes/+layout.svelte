@@ -1,11 +1,12 @@
 <script>
+  import { base } from "$app/paths";
   import "../app.css";
   import { page } from "$app/stores";
   import Nav from "$lib/nav.svelte";
   import Footer from "$lib/footer.svelte";
   import ScrollToTop from "$lib/scrolltotop.svelte";
 
-  $: home = $page.url.pathname === "/";
+  $: home = $page.url.pathname === `${base}/`;
 </script>
 
 <a class="skip" href="#inhoud">Naar de inhoud</a>

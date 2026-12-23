@@ -1,4 +1,5 @@
 <script>
+  import { base } from "$app/paths";
   import { page } from "$app/stores";
   import { afterNavigate } from "$app/navigation";
   import logo from "../images/logo.svg";
@@ -11,9 +12,9 @@
   export let transparent = false;
 
   const links = [
-    { href: "/shop", label: "Catalogus" },
-    { href: "/service", label: "Service" },
-    { href: "/contact", label: "Contact" },
+    { href: `${base}/shop`, label: "Catalogus" },
+    { href: `${base}/service`, label: "Service" },
+    { href: `${base}/contact`, label: "Contact" },
   ];
 
   let open = false;
@@ -57,7 +58,7 @@
       <img src={open ? close : burger} alt="" height="25" />
     </button>
 
-    <a class="logo" href="/" aria-label="Kadva Spechtech, startpagina">
+    <a class="logo" href="{base}/" aria-label="Kadva Spechtech, startpagina">
       <img src={logo} alt="" width="52" height="51" />
     </a>
 

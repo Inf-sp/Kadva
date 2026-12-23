@@ -1,4 +1,5 @@
 <script>
+  import { base } from "$app/paths";
   import arrow from "../images/arrow.svg";
 
   const empty = { name: "", email: "", phone: "", message: "", consent: false };
@@ -54,7 +55,7 @@
         <input type="checkbox" id="consent" name="consent" required bind:checked={formData.consent} />
         <label for="consent">
           Ik heb gelezen hoe deze demo met gegevens omgaat:
-          <a href="/pd" target="_blank">privacy (opent in nieuw tabblad)</a>.
+          <a href="{base}/pd" target="_blank">privacy (opent in nieuw tabblad)</a>.
         </label>
       </div>
       <div class="wide">
@@ -70,7 +71,7 @@
 
   <div class="wrap legal">
     <p>Portfolioproject, niet de officiële website van Kadva Spechtech. Contactgegevens en artikelen zijn voorbeelden.</p>
-    <a href="/pd">Privacy</a>
+    <a href="{base}/pd">Privacy</a>
   </div>
 </footer>
 

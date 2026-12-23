@@ -1,4 +1,5 @@
 <script>
+  import { base } from "$app/paths";
   import { page } from "$app/stores";
 </script>
 
@@ -15,8 +16,8 @@
     <p>Vernieuw de pagina of probeer het over een paar minuten opnieuw.</p>
   {/if}
   <div class="actions">
-    <a class="button" href="/shop">Naar de catalogus</a>
-    <a href="/">Naar de startpagina</a>
+    <a class="button" href="{base}/shop">Naar de catalogus</a>
+    <a href="{base}/">Naar de startpagina</a>
   </div>
 </div>
 

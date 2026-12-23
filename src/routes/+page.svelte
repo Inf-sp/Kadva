@@ -1,4 +1,5 @@
 <script>
+  import { base } from "$app/paths";
   import { onMount } from "svelte";
   import FlippingCard from "$lib/flippingcard.svelte";
   import Marquee from "$lib/marquee.svelte";
@@ -30,7 +31,7 @@
   <div class="wrap hero-text">
     <h1>Sterk door samenwerking</h1>
     <p>Onderdelen en service voor zwaar materieel</p>
-    <a class="button" href="/shop">Bekijk de catalogus</a>
+    <a class="button" href="{base}/shop">Bekijk de catalogus</a>
   </div>
   <a class="down" href="#welkom" aria-label="Naar beneden">
     <span></span>

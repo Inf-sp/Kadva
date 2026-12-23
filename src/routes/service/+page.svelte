@@ -1,4 +1,5 @@
 <script>
+  import { base } from "$app/paths";
   const photos = import.meta.glob("../../images/photo/serv*.jpg", { eager: true, import: "default" });
   const photo = (id) => photos[`../../images/photo/serv${id}.jpg`];
 
@@ -36,7 +37,7 @@
         "Wij leveren onderdelen voor alle soorten wegenbouw-, hijs- en grondverzetmachines. U kiest uit meer dan 90.000 artikelen.",
         "Onder meer voor Caterpillar, Komatsu, CASE, Hitachi, New Holland, Hyundai en Doosan.",
       ],
-      link: { href: "/shop", label: "Zoek onderdelen" },
+      link: { href: `${base}/shop`, label: "Zoek onderdelen" },
       images: [
         [10, "Startmotor en dynamo"],
         [11, "Verstuiver en hogedrukpomp"],

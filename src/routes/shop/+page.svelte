@@ -1,5 +1,4 @@
 <script>
-  import { page } from "$app/stores";
   import catalog from "$lib/catalog.json";
 
   const PAGE_SIZE = 24;
@@ -9,7 +8,7 @@
 
   const rows = catalog.map(toRow);
 
-  let query = $page.url.searchParams.get("q") ?? "";
+  let query = "";
   let limit = PAGE_SIZE;
 
   $: needle = query.trim().toLowerCase();
