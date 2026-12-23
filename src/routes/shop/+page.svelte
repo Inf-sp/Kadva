@@ -1,12 +1,14 @@
 <script>
   import { afterNavigate, replaceState } from "$app/navigation";
+  import PageHead from "$lib/pagehead.svelte";
+  import image from "../../images/photo/slangen.jpg";
   import catalog from "$lib/catalog.json";
   import { requested } from "$lib/request.js";
 
   const PAGE_SIZE = 24;
   const LOAD_MORE = 72;
-  const headers = ["Artikel", "Merk", "Code", "Eenheid", "Prijs (₽)", "Voorraad"];
-  const number = new Intl.NumberFormat("nl-NL");
+  const headers = ["Artikel", "Merk", "Code", "Eenheid", "Prijs excl. btw", "Voorraad"];
+  const euro = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" });
 
   const SEARCHABLE = 3; // Artikel, merk en code; prijs en voorraad geven valse treffers.
 
@@ -76,7 +78,7 @@
   function toRow(source) {
     const [article, brand, code, unit, price, stock] = source;
     const toOrder = stock === 0;
-    const cells = [article, brand, code, unit, number.format(price), toOrder ? "Op bestelling" : String(stock)];
+    const cells = [article, brand, code, unit, euro.format(price), toOrder ? "Op bestelling" : String(stock)];
     return {
       cells,
       toOrder,
@@ -98,17 +100,16 @@
 </script>
 
 <svelte:head>
-  <title>Catalogus | Kadva Spechtech</title>
+  <title>Catalogus | Kadva</title>
   <meta
     name="description"
     content="Zoek onderdelen voor zwaar materieel op artikelnummer, naam of merk."
   />
 </svelte:head>
 
-<div class="wrap page-head">
-  <h1>Catalogus</h1>
-  <p>Zoek op artikelnummer, naam of merk. De artikelen, prijzen en voorraad op deze pagina zijn voorbeelden.</p>
-</div>
+<PageHead title="Catalogus" {image}>
+  <p>Voor zakelijke klanten. De artikelen, prijzen en voorraad op deze pagina zijn voorbeelden.</p>
+</PageHead>
 
 <div class="wrap search">
   <input id="search" type="search" autocomplete="off" placeholder=" " bind:value={query} on:input={saveToUrl} />
@@ -178,7 +179,7 @@
         Tandpunten, graaftanden en snijmessen voor graafmachines en laders slijten het eerst. Vervangt u ze
         op tijd, dan blijft uw machine veilig en voorkomt u stilstand.
       </p>
-      <p>U kiest uit originele en aftermarket delen, allebei met fabrieksgarantie.</p>
+      <p>U kiest uit originele en aftermarket delen.</p>
     </div>
     <div>
       <h3>In ons assortiment</h3>
@@ -200,6 +201,7 @@
 <style>
   .search {
     position: relative;
+    margin-top: clamp(2rem, 4vw, 3rem);
   }
 
   .search input {

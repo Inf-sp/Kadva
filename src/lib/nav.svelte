@@ -4,12 +4,8 @@
   import { afterNavigate } from "$app/navigation";
   import logo from "../images/logo.svg";
   import envelope from "../images/envelope.svg";
-  import phone from "../images/phone.svg";
   import burger from "../images/buter.svg";
   import close from "../images/close.svg";
-
-  // Op de startpagina ligt de kop doorzichtig over de video.
-  export let transparent = false;
 
   const links = [
     { href: `${base}/shop`, label: "Catalogus" },
@@ -57,7 +53,7 @@
 
 <svelte:window bind:scrollY={y} on:keydown={onKeydown} />
 
-<header class="on-dark" class:solid={!transparent || y > 80 || open} class:hidden={hidden && !open}>
+<header class="on-dark" class:solid={y > 80 || open} class:hidden={hidden && !open}>
   <div class="wrap bar">
     <button
       class="toggle"
@@ -71,8 +67,9 @@
       <img src={open ? close : burger} alt="" height="25" />
     </button>
 
-    <a class="logo" href="{base}/" aria-label="Kadva Spechtech, startpagina">
+    <a class="logo" href="{base}/" aria-label="Kadva, startpagina">
       <img src={logo} alt="" width="52" height="51" />
+      <span>Kadva</span>
     </a>
 
     <nav id="menu" class:open aria-label="Hoofdmenu">
@@ -82,12 +79,8 @@
     </nav>
 
     <div class="contact">
-      <a class="tel" href="tel:+78000000000">
-        <strong>8 800 000-00-00</strong>
-        <span>Gratis bellen binnen Rusland</span>
-      </a>
-      <a class="icon tel-icon" href="tel:+78000000000" aria-label="Bel 8 800 000-00-00"><img src={phone} alt="" height="25" /></a>
-      <a class="icon" href="#offerte" aria-label="Stuur een bericht" on:click={() => (open = false)}>
+      <a class="button offer" href="#offerte">Vraag een offerte aan</a>
+      <a class="icon" href="#offerte" aria-label="Vraag een offerte aan" on:click={() => (open = false)}>
         <img src={envelope} alt="" height="22" />
       </a>
     </div>
@@ -121,7 +114,14 @@
   }
 
   .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     justify-self: start;
+    font-size: 1.375rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-decoration: none;
   }
 
   .toggle {
@@ -137,9 +137,7 @@
     padding-block: 0.5rem;
     font-size: 1.0625rem;
     font-weight: 600;
-    letter-spacing: 0.1em;
     text-decoration: none;
-    text-transform: uppercase;
     border-bottom: 2px solid transparent;
     transition: border-color 0.2s;
   }
@@ -156,31 +154,11 @@
     gap: 1rem;
   }
 
-  .tel {
-    display: grid;
-    line-height: 1.35;
-    text-align: right;
-    text-decoration: none;
-  }
-
-  .tel strong {
-    font-weight: 600;
-  }
-
-  .tel span {
-    color: #d0d0d0;
-    font-size: 0.75rem;
-  }
-
   .icon {
-    display: grid;
+    display: none;
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
-  }
-
-  .tel-icon {
-    display: none;
   }
 
   @media (max-width: 64rem) {
@@ -205,11 +183,11 @@
       margin-right: -0.625rem;
     }
 
-    .tel {
+    .offer {
       display: none;
     }
 
-    .tel-icon {
+    .icon {
       display: grid;
     }
 

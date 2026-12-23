@@ -1,91 +1,98 @@
 <script>
-  const files = import.meta.glob("../images/brands/*.svg", { eager: true, import: "default" });
+  import { base } from "$app/paths";
+  import { onMount } from "svelte";
+  import catalog from "$lib/catalog.json";
 
-  // ratio = breedte / hoogte van het beeldmerk, scale = optische correctie voor zware of lichte logo's.
-  const brands = [
-    { id: 1, name: "Caterpillar", ratio: 5.2 },
-    { id: 5, name: "Komatsu", ratio: 5.2 },
-    { id: 3, name: "John Deere", ratio: 5.2, scale: 1.08 },
-    { id: 8, name: "Hitachi", ratio: 4.74, scale: 0.95 },
-    { id: 11, name: "Case IH", ratio: 3.52 },
-    { id: 12, name: "New Holland", ratio: 8.33, scale: 1.2 },
-    { id: 9, name: "Hyundai", ratio: 5.2, scale: 0.95 },
-    { id: 6, name: "Doosan", ratio: 2.57, scale: 0.92 },
-    { id: 7, name: "JCB", ratio: 2.56, scale: 0.8 },
-    { id: 4, name: "XCMG", ratio: 4.45, scale: 0.95 },
-    { id: 2, name: "SDLG", ratio: 5.2 },
-    { id: 10, name: "Shacman", ratio: 5.2, scale: 1.05 },
-    { id: 13, name: "SEM", ratio: 2.88, scale: 0.9 },
-  ].map((brand) => ({
-    ...brand,
-    src: files[`../images/brands/${brand.id}.svg`],
-    // Gelijk oppervlak in plaats van gelijke hoogte, zodat elk logo even zwaar oogt.
-    width: Math.round(70 * Math.sqrt(brand.ratio) * (brand.scale ?? 1)),
-  }));
+  const counts = new Map();
+  for (const [, brand] of catalog) counts.set(brand, (counts.get(brand) ?? 0) + 1);
+
+  const brands = [...counts].map(([name, count]) => ({ name, count, href: `${base}/shop?merk=${encodeURIComponent(name)}` }));
+  const rows = [brands.filter((_, index) => index % 2 === 0), brands.filter((_, index) => index % 2 === 1)];
+
+  let element;
+  let progress = 0;
+
+  // De regels schuiven alleen mee met het scrollen, dus er beweegt niets uit zichzelf.
+  onMount(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame;
+    const update = () => {
+      const { top, height } = element.getBoundingClientRect();
+      progress = Math.min(1, Math.max(0, 1 - (top + height) / (window.innerHeight + height)));
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
+  });
 </script>
 
-<div class="marquee">
-  <div class="track">
-    {#each [false, true] as copy}
-      <ul aria-hidden={copy}>
-        {#each brands as { name, src, width, ratio }}
-          <li><img {src} alt={copy ? "" : name} {width} height={Math.round(width / ratio)} /></li>
-        {/each}
-      </ul>
-    {/each}
-  </div>
+<div class="marquee" bind:this={element} style="--p: {progress}">
+  {#each rows as row, index}
+    <div class="row" class:reverse={index === 1}>
+      {#each [false, true] as copy}
+        <ul aria-hidden={copy}>
+          {#each row as { name, count, href }}
+            <li><a {href} tabindex={copy ? -1 : undefined} aria-label="{name}, {count} artikelen">{name}<sup>{count}</sup></a></li>
+          {/each}
+        </ul>
+      {/each}
+    </div>
+  {/each}
 </div>
 
 <style>
   .marquee {
     overflow: hidden;
-    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   }
 
-  .track {
+  .row {
     display: flex;
     width: max-content;
-    animation: scroll 45s linear infinite;
+    transform: translateX(calc(var(--p) * -35%));
   }
 
-  .marquee:hover .track {
-    animation-play-state: paused;
+  .row.reverse {
+    transform: translateX(calc(-35% + var(--p) * 35%));
   }
 
   ul {
     display: flex;
-    align-items: center;
     padding: 0;
     list-style: none;
   }
 
-  li {
-    flex: none;
-    padding-inline: clamp(1.25rem, 2.2vw, 2.25rem);
+  a {
+    display: block;
+    padding: 0.08em 0.28em;
+    font-size: clamp(3rem, 8.5vw, 8.5rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s;
   }
 
-  img {
-    max-width: none;
-    height: auto;
+  a:hover,
+  a:focus-visible {
+    color: var(--rood);
+    outline-offset: -4px;
   }
 
-  @keyframes scroll {
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .track,
-    ul {
-      flex-wrap: wrap;
-      justify-content: center;
-      width: auto;
-      row-gap: 2rem;
-    }
-
-    ul[aria-hidden="true"] {
-      display: none;
-    }
+  sup {
+    margin-left: 0.3em;
+    color: var(--rood);
+    font-size: 0.2em;
+    font-weight: 700;
+    letter-spacing: 0;
+    vertical-align: 2.4em;
+    line-height: 0;
   }
 </style>

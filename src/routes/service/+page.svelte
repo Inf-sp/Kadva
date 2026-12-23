@@ -1,47 +1,50 @@
 <script>
   import { base } from "$app/paths";
-  const photos = import.meta.glob("../../images/photo/serv*.jpg", { eager: true, import: "default" });
-  const photo = (id) => photos[`../../images/photo/serv${id}.jpg`];
+  import PageHead from "$lib/pagehead.svelte";
+  import image from "../../images/photo/arm.jpg";
+
+  const photos = import.meta.glob("../../images/photo/*.jpg", { eager: true, import: "default" });
+  const photo = (name) => photos[`../../images/photo/${name}.jpg`];
 
   const services = [
     {
       id: "brandstofpompen",
       title: "Reparatie van brandstofpompen en verstuivers",
       text: [
-        "Het brandstofsysteem is het hart van de motor. Het bepaalt het vermogen, de snelheid en het verbruik van uw voertuig, tractor of maaidorser.",
-        "Daarom zijn wij gespecialiseerd in de reparatie van hogedrukpompen en dieselverstuivers. Onze monteurs hebben jarenlange ervaring met brandstofsystemen.",
+        "Het brandstofsysteem is het hart van de motor. Het bepaalt het vermogen, de snelheid en het verbruik van uw machine.",
+        "Daarom zijn wij gespecialiseerd in de reparatie van hogedrukpompen en dieselverstuivers.",
       ],
       images: [
-        [5, "Tandwielen in een dieselmotor"],
-        [1, "Monteur met steeksleutels bij een motor"],
-        [6, "Detail van metalen motoronderdelen"],
+        ["serv5", "Tandwielen in een dieselmotor"],
+        ["serv1", "Monteur met steeksleutels bij een motor"],
+        ["serv6", "Detail van metalen motoronderdelen"],
       ],
     },
     {
       id: "onderhoud",
       title: "Volledig onderhoud en reparatie",
       text: [
-        "Onze ervaren monteurs sporen de storing op en verhelpen die. Elk jaar halen zij opnieuw hun certificering in een trainingscentrum.",
+        "Onze ervaren monteurs sporen de storing op en verhelpen die. Dat kan in de werkplaats of bij u op locatie.",
         "Bij onderhoud kiest u zelf: originele of aftermarket verbruiksdelen.",
       ],
       images: [
-        [3, "Brandstof- en luchtfilters voor zware machines"],
-        [2, "Brandstoffilter op een rupsband"],
-        [4, "Monteur met een brandstoffilter in de hand"],
+        ["rups", "Rupsband en onderstel van een graafmachine"],
+        ["slangen", "Hydrauliekslangen op de giek"],
+        ["cabine", "Cabine van een graafmachine"],
       ],
     },
     {
       id: "onderdelen",
       title: "Onderdelen, van bout tot compleet aggregaat",
       text: [
-        "Wij leveren onderdelen voor alle soorten wegenbouw-, hijs- en grondverzetmachines. U kiest uit meer dan 90.000 artikelen.",
+        "Wij leveren onderdelen voor alle soorten wegenbouw-, hijs- en grondverzetmachines.",
         "Onder meer voor Caterpillar, Komatsu, CASE, Hitachi, New Holland, Hyundai en Doosan.",
       ],
       link: { href: `${base}/shop`, label: "Zoek onderdelen" },
       images: [
-        [10, "Startmotor en dynamo"],
-        [11, "Verstuiver en hogedrukpomp"],
-        [12, "Brandstofpomp"],
+        ["serv10", "Startmotor en dynamo"],
+        ["serv11", "Verstuiver en hogedrukpomp"],
+        ["serv12", "Brandstofpomp"],
       ],
     },
     {
@@ -52,33 +55,32 @@
         "Wij leveren complete systemen, afgestemd op uw werk en de omstandigheden.",
       ],
       images: [
-        [7, "Hydraulische cilinder op een graafarm"],
-        [8, "Graafmachine met graafbak"],
-        [9, "Hydraulische slang"],
+        ["serv7", "Hydraulische cilinder op een graafarm"],
+        ["bak", "Graafbak met tanden, van onderaf"],
+        ["serv9", "Hydraulische slang"],
       ],
     },
   ];
 </script>
 
 <svelte:head>
-  <title>Service en reparatie | Kadva Spechtech</title>
+  <title>Service en reparatie | Kadva</title>
   <meta
     name="description"
     content="Onderhoud en reparatie van zwaar materieel: brandstofpompen, verstuivers, hydrauliek en complete aggregaten."
   />
 </svelte:head>
 
-<div class="wrap page-head">
-  <h1>Service</h1>
+<PageHead title="Service" {image}>
   <p>
     Wij onderhouden en repareren brandstofsystemen, hydrauliek en grote aggregaten. Filters en veelgebruikte
     verbruiksdelen liggen meestal op voorraad.
   </p>
-</div>
+</PageHead>
 
 <div class="wrap list">
-  {#each services as { id, title, text, images, link }}
-    <details {id} open>
+  {#each services as { id, title, text, images, link }, index}
+    <details {id} open={index === 0}>
       <summary>
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
           <path d="M4 12h16" />
@@ -96,8 +98,8 @@
           {/if}
         </div>
         <div class="images">
-          {#each images as [number, alt]}
-            <img src={photo(number)} {alt} width="700" height="300" loading="lazy" />
+          {#each images as [name, alt]}
+            <img src={photo(name)} {alt} width="700" height="300" loading="lazy" />
           {/each}
         </div>
       </div>
@@ -112,7 +114,11 @@
 </div>
 
 <style>
-  details {
+  .list {
+    padding-top: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  details + details {
     border-top: 1px solid var(--lijn);
   }
 
@@ -120,7 +126,7 @@
     display: flex;
     align-items: center;
     gap: 1rem;
-    padding-block: 1.5rem;
+    padding-block: clamp(1.5rem, 2.5vw, 2.25rem);
     list-style: none;
     cursor: pointer;
   }
@@ -139,7 +145,7 @@
   }
 
   summary h2 {
-    font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+    font-size: clamp(1.375rem, 3vw, 2.5rem);
     transition: color 0.2s;
   }
 
